@@ -34,6 +34,9 @@
   "featureList": [
     "통합 검색바 하나로 검색어·상품 링크·사진 입력",
     "국내 최저가 비교 카드와 구매하기 링크",
+    "평균가 대비 5% 이상 저렴한 상품의 🔥 특가 자동 배지",
+    "홈쇼핑(GS SHOP·현대Hmall·CJ온스타일·롯데홈쇼핑) 특가 검색과 타임딜·쿠폰 바로가기",
+    "당근마켓 중고 매물 바로가기",
     "아마존 US·테무·알리익스프레스 해외직구 바로가기",
     "국내 쇼핑몰 23곳 바로가기",
     "Cloudflare Workers 엔드포인트로 네이버 쇼핑 API 실시간 연동"
@@ -127,6 +130,7 @@ h1 em{font-style:normal;color:var(--brand)}
 .mall .nm{font-size:13px;font-weight:700;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
 .tag{font-size:10px;font-weight:700;line-height:1;padding:3px 5px;border-radius:5px;background:var(--line2);color:var(--muted);white-space:nowrap}
 .tag.best{background:var(--brand);color:#fff}
+.tag.hot{background:var(--brand-t);color:var(--brand-d);border:1px solid var(--brand-t2)}
 .tag.demo{background:#fff;border:1px solid var(--line);color:var(--muted)}
 .price{font-size:21px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.2}
 .price .w{font-size:13px;font-weight:700;margin-left:1px}
@@ -154,8 +158,36 @@ h1 em{font-style:normal;color:var(--brand)}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
 .skel .b{animation:pulse 1.2s ease-in-out infinite}
 
-/* ── 해외직구 ── */
+/* ── 특가 · 홈쇼핑 · 쿠폰 ── */
 .sec{margin-top:22px}
+.dealnote{display:flex;gap:6px;align-items:flex-start;font-size:11.5px;line-height:1.5;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin:0 0 11px}
+.dealnote b{font-weight:700;color:var(--brand-d)}
+.dgroup+.dgroup{margin-top:13px}
+.dgh{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--ink2);margin:0 2px 7px}
+.dgh .n{font-size:10px;font-weight:700;color:var(--muted);background:var(--line2);border-radius:5px;padding:2px 5px}
+.dealgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.dlbtn{display:block;background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 11px;min-width:0}
+.dlbtn:active{border-color:var(--brand);background:var(--brand-t)}
+.dlbtn .dn{display:flex;align-items:center;gap:3px;font-size:13px;font-weight:700;letter-spacing:-.01em;min-width:0}
+.dlbtn .dn b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.dlbtn .dn svg{width:11px;height:11px;flex:none;stroke:var(--brand);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;margin-left:auto}
+.dlbtn .ds{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ── 당근 중고 ── */
+.usedcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.uc-top{display:flex;gap:10px;align-items:flex-start}
+.uc-ic{width:38px;height:38px;border-radius:12px;background:var(--brand-t);display:grid;place-items:center;font-size:19px;flex:none}
+.uc-body{min-width:0;flex:1}
+.uc-ttl{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:3px}
+.uc-ttl b{font-size:14px;font-weight:800;letter-spacing:-.02em}
+.uc-body p{font-size:11.5px;line-height:1.5;color:var(--muted)}
+.uc-body p b{color:var(--ink2);font-weight:600}
+.uc-btn{display:flex;align-items:center;justify-content:center;gap:5px;background:var(--brand);color:#fff;border-radius:12px;padding:11px 12px;font-size:13px;font-weight:700;margin-top:11px;text-align:center}
+.uc-btn:active{background:var(--brand-d)}
+.uc-btn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uc-btn svg{width:12px;height:12px;flex:none;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── 해외직구 ── */
 .seclabel{display:flex;align-items:center;gap:7px;margin:0 2px 9px}
 .seclabel h2{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
 .seclabel span{font-size:11.5px;color:var(--muted);font-weight:500}
@@ -291,6 +323,34 @@ footer a{color:var(--muted);text-decoration:underline}
       <p class="note" id="resNote"></p>
     </section>
 
+    <section class="sec" id="dealSec">
+      <div class="seclabel">
+        <h2>🔥 특가 · 홈쇼핑 · 쿠폰 확인</h2>
+        <span id="dealQ"></span>
+      </div>
+      <p class="dealnote">
+        <span aria-hidden="true">ⓘ</span>
+        <span>실시간 쿠폰·홈쇼핑 <b>방송가는 각 사이트에서 바로 확인</b>하세요. 아래 버튼은 그 사이트의 특가·검색 화면으로 바로 이동합니다.</span>
+      </p>
+      <div id="dealGroups"></div>
+    </section>
+
+    <section class="sec" id="usedSec">
+      <div class="usedcard">
+        <div class="uc-top">
+          <span class="uc-ic" aria-hidden="true">🥕</span>
+          <div class="uc-body">
+            <div class="uc-ttl"><b>당근마켓 중고 매물 확인</b><span class="tag">중고상품</span></div>
+            <p>같은 상품을 중고로 사면 더 쌀 때가 있어요. 당근은 API가 없어 <b>검색어에 맞춘 바로가기</b>로 연결됩니다.</p>
+          </div>
+        </div>
+        <a class="uc-btn" id="usedBtn" href="https://www.daangn.com/search/%EC%97%90%EC%96%B4%ED%8C%9F" target="_blank" rel="noopener">
+          <span id="usedLabel">당근에서 중고 매물 보기</span>
+          <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
+    </section>
+
     <section class="sec" id="globalSec">
       <div class="seclabel">
         <h2>해외직구 바로가기</h2>
@@ -424,7 +484,7 @@ footer a{color:var(--muted);text-decoration:underline}
     { id: 'ssg',        name: 'SSG닷컴',       cat: 'main',   tpl: 'https://www.ssg.com/search.ssg?target=all&query={q}' },
     { id: 'lotteon',    name: '롯데온',        cat: 'main',   tpl: 'https://www.lotteon.com/search/search/search.ecn?render=search&platform=pc&q={q}' },
     { id: 'hmall',      name: '현대Hmall',     cat: 'main',   tpl: 'https://www.hmall.com/md/pde/search?searchTerm={q}' },
-    { id: 'gsshop',     name: 'GS SHOP',       cat: 'main',   tpl: 'https://www.gsshop.com/search/search.gs?keyword={q}' },
+    { id: 'gsshop',     name: 'GS SHOP',       cat: 'main',   tpl: 'https://www.gsshop.com/search/searchSect.gs?tq={q}' },
     { id: 'toss',       name: '토스쇼핑',      cat: 'main',   tpl: 'https://toss.im/service/shopping', app: true },
     { id: 'himart',     name: '롯데하이마트',  cat: 'living', tpl: 'https://www.e-himart.co.kr/app/search/nativeTotalSearch?dispNo=10014993&query={q}' },
     { id: 'ohou',       name: '오늘의집',      cat: 'living', tpl: 'https://ohou.se/search?query={q}' },
@@ -463,6 +523,30 @@ footer a{color:var(--muted);text-decoration:underline}
   ];
   var KEY_PARAMS = ['query', 'q', 'keyword', 'kwd', 'searchTerm', 'search_key', 'SearchText', 'schTxt', 'k'];
 
+  /* ───────── 특가 · 홈쇼핑 · 쿠폰 바로가기 ───────── */
+  var DEALS = [
+    {
+      group: '홈쇼핑 특가',
+      hint: '방송 상품 검색',
+      items: [
+        { name: 'GS SHOP',     sub: '방송·상품 검색', tpl: 'https://www.gsshop.com/search/searchSect.gs?tq={q}' },
+        { name: '현대Hmall',   sub: '방송·상품 검색', tpl: 'https://www.hmall.com/md/pde/search?searchTerm={q}' },
+        { name: 'CJ온스타일',  sub: '방송 상품 검색', tpl: 'https://display.cjonstyle.com/nfront/search/searchAllList?k={q}' },
+        { name: '롯데홈쇼핑',  sub: '방송·상품 검색', tpl: 'https://www.lotteimall.com/search/searchMain.lotte?headerQuery={q}' }
+      ]
+    },
+    {
+      group: '타임딜 · 쿠폰',
+      hint: '특가 페이지',
+      items: [
+        { name: '쿠팡 와우특가',   sub: '와우회원 할인 특가', href: 'https://www.coupang.com/np/campaigns/83' },
+        { name: '11번가 타임딜',   sub: '시간 한정 타임딜',   href: 'https://deal.11st.co.kr/browsing/DealAction.tmall?method=getTimeDeal' },
+        { name: 'G마켓 슈퍼딜',    sub: '오늘의 슈퍼딜',     href: 'https://www.gmarket.co.kr/n/superdeal' },
+        { name: '네이버 핫딜',     sub: '오늘끝딜 특가',     href: 'https://shopping.naver.com/promotion' }
+      ]
+    }
+  ];
+
   /* ───────── 예시 데이터 (가격은 화면 확인용 예시) ───────── */
   var DEMO = [
     {
@@ -471,7 +555,7 @@ footer a{color:var(--muted);text-decoration:underline}
       short: '에어팟 프로 2',
       emoji: '🎧',
       items: [
-        { mall: '11번가', price: 305900, ship: 2500 },
+        { mall: '11번가', price: 282900, ship: 2500 },
         { mall: '다나와', price: 309000, ship: 0 },
         { mall: 'G마켓', price: 312000, ship: 3000 },
         { mall: '쿠팡', price: 319000, ship: 0 },
@@ -484,7 +568,7 @@ footer a{color:var(--muted);text-decoration:underline}
       short: '로보락 S8',
       emoji: '🤖',
       items: [
-        { mall: '11번가', price: 385000, ship: 3000 },
+        { mall: '11번가', price: 352000, ship: 3000 },
         { mall: '네이버쇼핑', price: 389000, ship: 0 },
         { mall: '다나와', price: 392000, ship: 0 },
         { mall: '쿠팡', price: 399000, ship: 0 },
@@ -497,8 +581,8 @@ footer a{color:var(--muted);text-decoration:underline}
       short: '갤럭시 버즈3',
       emoji: '🎵',
       items: [
-        { mall: '11번가', price: 169000, ship: 2500 },
-        { mall: 'G마켓', price: 172000, ship: 3000 },
+        { mall: '11번가', price: 152000, ship: 2500 },
+        { mall: 'G마켓', price: 175000, ship: 3000 },
         { mall: '네이버쇼핑', price: 174500, ship: 0 },
         { mall: '쿠팡', price: 179000, ship: 0 }
       ]
@@ -617,6 +701,33 @@ footer a{color:var(--muted);text-decoration:underline}
     return s || String(q).slice(0, 12);
   }
 
+  /* ───────── 렌더: 특가·홈쇼핑·쿠폰 · 당근 ───────── */
+  function renderDeals(q) {
+    var box = $('#dealGroups');
+    if (!box) return;
+    box.innerHTML = DEALS.map(function (g) {
+      var btns = g.items.map(function (it) {
+        var href = it.tpl ? it.tpl.replace('{q}', encodeURIComponent(q || '')) : it.href;
+        var sub = it.tpl ? (q ? (shortLabel(q) + ' 검색') : it.sub) : it.sub;
+        return '<a class="dlbtn" href="' + esc(href) + '" target="_blank" rel="noopener">' +
+          '<span class="dn"><b>' + esc(it.name) + '</b><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>' +
+          '<span class="ds">' + esc(sub) + '</span></a>';
+      }).join('');
+      return '<div class="dgroup">' +
+        '<div class="dgh">' + esc(g.group) + '<span class="n">' + esc(g.hint) + '</span></div>' +
+        '<div class="dealgrid">' + btns + '</div></div>';
+    }).join('');
+    $('#dealQ').textContent = q ? ('"' + shortLabel(q) + '"') : '';
+  }
+
+  function renderUsed(q) {
+    var btn = $('#usedBtn'), label = $('#usedLabel');
+    if (!btn) return;
+    var kw = q || '에어팟 프로';
+    btn.href = 'https://www.daangn.com/search/' + encodeURIComponent(kw);
+    label.textContent = '당근에서 "' + shortLabel(kw) + '" 중고 매물 보기';
+  }
+
   var activeCat = 'all';
   function renderCats() {
     var box = $('#cats');
@@ -661,8 +772,15 @@ footer a{color:var(--muted);text-decoration:underline}
       return (byTotal ? a.price + a.ship : a.price) - (byTotal ? b.price + b.ship : b.price);
     });
 
+    // 평균가 대비 5% 이상 저렴한 상품을 자동으로 찾아 🔥 특가 배지
+    var basis = sorted.map(function (it) { return byTotal ? it.price + it.ship : it.price; });
+    var sum = basis.reduce(function (a, b) { return a + b; }, 0);
+    var avg = basis.length ? sum / basis.length : 0;
+    var hotCut = avg * 0.95;
+
     box.innerHTML = sorted.map(function (it, i) {
       var best = i === 0;
+      var hot = basis.length > 1 && basis[i] > 0 && basis[i] <= hotCut;
       var demoTip = typeof it.ship === 'number'
         ? (it.ship === 0 ? '배송비 무료' : ('배송비 ' + won(it.ship) + '원 · 총 ' + won(it.price + it.ship) + '원'))
         : '배송비 몰에서 확인';
@@ -671,6 +789,7 @@ footer a{color:var(--muted);text-decoration:underline}
         '<div class="info">' +
           '<div class="mall"><span class="nm">' + esc(it.mall) + '</span>' +
             (best ? '<span class="tag best">최저가</span>' : '') +
+            (hot ? '<span class="tag hot">🔥 특가</span>' : '') +
             (state.mode === 'demo' ? '<span class="tag demo">예시</span>' : '') +
           '</div>' +
           '<div class="price">' + won(it.price) + '<span class="w">원</span></div>' +
@@ -681,10 +800,11 @@ footer a{color:var(--muted);text-decoration:underline}
       '</article>';
     }).join('');
 
+    var legend = ' · <b>🔥 특가</b>는 이 목록 평균가보다 5% 이상 저렴한 상품에 자동으로 붙습니다.';
     $('#resCnt').textContent = sorted.length + '곳';
-    $('#resNote').innerHTML = state.mode === 'demo'
+    $('#resNote').innerHTML = (state.mode === 'demo'
       ? '표시된 가격은 <b>화면 확인용 예시</b>이며 실제 판매가가 아닙니다. 실제 최저가는 ⚙️ 설정에서 네이버 API를 연결하면 바로 표시됩니다.'
-      : '네이버 쇼핑 검색 결과를 가격이 낮은 순으로 정렬했습니다. 배송비·쿠폰에 따라 실제 결제 금액은 달라질 수 있습니다.';
+      : '네이버 쇼핑 검색 결과를 가격이 낮은 순으로 정렬했습니다. 배송비·쿠폰에 따라 실제 결제 금액은 달라질 수 있습니다.') + legend;
   }
 
   function showSkeleton() {
@@ -766,6 +886,8 @@ footer a{color:var(--muted);text-decoration:underline}
     if (demo) renderResults();
     renderGlobals(demo ? demo.name : query);
     renderMalls(demo ? demo.name : query);
+    renderDeals(demo ? demo.name : query);
+    renderUsed(demo ? demo.name : query);
   }
 
   async function fetchLive(params) {
@@ -858,6 +980,8 @@ footer a{color:var(--muted);text-decoration:underline}
         $('#goSettings2').addEventListener('click', openSheet);
         renderGlobals(keyword);
         renderMalls(keyword);
+        renderDeals(keyword);
+        renderUsed(keyword);
         return;
       }
       return;
@@ -876,6 +1000,8 @@ footer a{color:var(--muted);text-decoration:underline}
     state.query = keyword || text;
     renderGlobals(state.query);
     renderMalls(state.query);
+    renderDeals(state.query);
+    renderUsed(state.query);
     $('#resTitle').innerHTML = '<span class="q">' + esc(state.query) + '</span>';
     if (link) {
       showEmpty('링크는 인식했어요 · ' + (siteName || info.host),
@@ -906,6 +1032,8 @@ footer a{color:var(--muted);text-decoration:underline}
     }
     renderGlobals(state.query);
     renderMalls(state.query);
+    renderDeals(state.query);
+    renderUsed(state.query);
   }
 
   function bindGoType() {
