@@ -703,7 +703,7 @@ function renderRows(){
       r.site = sel.value;
       const s = r.site !== 'etc' ? byId(r.site) : null;
       if (s && s.cur) r.cur = s.cur;
-      renderRows(); refreshCurrencySelect(r.id); saveState();
+      renderRows(); saveState();
     });
     const delBtn = el('button', {class:'del', type:'button', 'aria-label':'이 행 삭제', text:'×'});
     delBtn.addEventListener('click', () => {
@@ -722,12 +722,12 @@ function renderRows(){
     const g3 = el('div', {class:'g3'});
     const f1 = el('div', {class:'f'}, [el('small', {text:'가격'})]);
     const price = el('input', {type:'number', inputmode:'decimal', min:'0', step:'10', placeholder:'0', value:r.price, 'aria-label':'가격'});
-    price.addEventListener('input', () => { r.price = price.value; updateCalc(card, r); saveState(); });
+    price.addEventListener('input', () => { r.price = price.value; updateCalc(card, r); renderResult(); saveState(); });
     f1.appendChild(price);
 
     const f2 = el('div', {class:'f'}, [el('small', {text:'배송비'})]);
     const ship = el('input', {type:'number', inputmode:'decimal', min:'0', step:'10', placeholder:'0', value:r.ship, 'aria-label':'배송비'});
-    ship.addEventListener('input', () => { r.ship = ship.value; updateCalc(card, r); saveState(); });
+    ship.addEventListener('input', () => { r.ship = ship.value; updateCalc(card, r); renderResult(); saveState(); });
     f2.appendChild(ship);
 
     const f3 = el('div', {class:'f'}, [el('small', {text:'통화'})]);
@@ -736,7 +736,7 @@ function renderRows(){
       const o = document.createElement('option'); o.value = v; o.textContent = t;
       if (r.cur === v) o.selected = true; cur.appendChild(o);
     });
-    cur.addEventListener('change', () => { r.cur = cur.value; updateCalc(card, r); saveState(); });
+    cur.addEventListener('change', () => { r.cur = cur.value; updateCalc(card, r); renderResult(); saveState(); });
     f3.appendChild(cur);
 
     g3.appendChild(f1); g3.appendChild(f2); g3.appendChild(f3);
