@@ -14,7 +14,10 @@
 </head>
 <body>
 <div class="bar"><b style="color:#fff">390px</b> <span id="rep">measuring…</span></div>
-<div class="stage"><iframe id="f" src="./" title="390px render"></iframe></div>
+<div class="stage"><iframe id="f" title="390px render"></iframe></div>
+<script>
+  document.getElementById('f').src = './?cb=' + Date.now();
+</script>
 <script>
   window.addEventListener('load', function () {
     var f = document.getElementById('f');
