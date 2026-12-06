@@ -999,7 +999,6 @@ footer a{color:var(--muted);text-decoration:underline}
     var demo = matchDemo(keyword || text);
     if (demo) {
       setDemo(demo.name, demo);
-      $('#resNote').innerHTML = '표시된 가격은 <b>화면 확인용 예시</b>이며 실제 판매가가 아닙니다. 실제 최저가는 ⚙️ 설정에서 네이버 API를 연결하면 바로 표시됩니다.';
       if (link) toast(siteName + ' 링크에서 "' + keyword + '" 검색어를 찾았어요');
       return;
     }
