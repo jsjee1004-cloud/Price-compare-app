@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="가격비교 계산기">
 <meta property="og:title" content="가격비교 계산기 — 국내·해외 쇼핑몰 원클릭 검색·총액 비교">
-<meta property="og:description" content="상품명 하나로 20개 쇼핑몰을 한 번에 검색하고, 가격·배송비·환율·관부가세를 넣어 총 예상가 순으로 자동 정렬. 최저가를 한눈에.">
+<meta property="og:description" content="상품명 하나로 국내·해외 23개 쇼핑몰을 한 번에 검색하고, 가격·배송비·환율·관부가세를 넣어 총 예상가 순으로 자동 정렬. 최저가를 한눈에.">
 <meta property="og:url" content="https://jsjee1004-cloud.github.io/Price-compare-app/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
@@ -32,7 +32,7 @@
   "description": "상품명으로 국내·해외 쇼핑몰을 원클릭 검색하고, 사이트별 가격·배송비·환율·예상 관부가세를 합산해 총 예상가 순으로 자동 정렬하는 무료 가격비교 웹앱.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
   "featureList": [
-    "국내 20개 쇼핑몰 원클릭 검색",
+    "국내·해외 23개 쇼핑몰 원클릭 검색",
     "상품 링크에서 사이트·검색어 자동 추출",
     "가격·배송비·환율·예상 관부가세 자동 계산",
     "총 예상가 오름차순 정렬과 최저가 배지",
@@ -232,7 +232,7 @@ footer a{color:#4b5563;text-decoration:underline;text-underline-offset:2px}
     <h1>상품명 하나로<br>국내·해외 쇼핑몰 가격 한눈에</h1>
     <p>원클릭 검색 → 총 예상가 자동 정렬 → 최저가 확인</p>
     <div class="topstats">
-      <span>쇼핑몰 20곳</span><span>환율·관부가세 자동</span><span>관심상품 저장</span>
+      <span>쇼핑몰 23곳</span><span>환율·관부가세 자동</span><span>관심상품 저장</span>
     </div>
   </div>
 </header>
@@ -242,7 +242,7 @@ footer a{color:#4b5563;text-decoration:underline;text-underline-offset:2px}
   <section class="card" id="searchCard">
     <div class="card-head">
       <h2>상품 검색</h2>
-      <span class="hint" id="siteCount">20개 사이트</span>
+      <span class="hint" id="siteCount">23개 사이트</span>
     </div>
 
     <label class="lb" for="q">상품명·모델명</label>
@@ -458,8 +458,8 @@ function renderSites(){
     const grid = el('div', {class:'sites'});
     list.forEach(site => {
       count++;
-      const b = el('button', {class:'site', type:'button', 'data-site':site.id,
-        'aria-label': site.name + '에서 검색 (새 창)'}, [
+      const b = el('a', {class:'site', href: searchUrl(site, $('#q').value || ''), target:'_blank', rel:'noopener',
+        'data-site':site.id, 'aria-label': site.name + '에서 검색 (새 창)'}, [
         el('span', {class:'nm'}, [document.createTextNode(site.name)].concat(
           badgesFor(site).map(([label, cls]) => {
             const span = el('span', {class:'badge ' + cls, text:label});
@@ -493,8 +493,24 @@ function openSite(siteId){
 
 $('#siteList').addEventListener('click', e => {
   const btn = e.target.closest('.site');
-  if (btn) openSite(btn.dataset.site);
+  if (!btn) return;
+  const site = byId(btn.dataset.site);
+  if (site && site.tpl.includes('{q}') && !$('#q').value.trim()){
+    e.preventDefault();
+    toast('상품명을 먼저 입력해 주세요');
+    $('#q').focus();
+    return;
+  }
+  if (site && site.app) toast('토스쇼핑은 앱 전용이에요 · 앱에서 검색해 주세요');
 });
+
+function updateSiteLinks(){
+  const q = $('#q').value || '';
+  document.querySelectorAll('#siteList .site').forEach(a => {
+    const site = byId(a.dataset.site);
+    if (site) a.href = searchUrl(site, q);
+  });
+}
 
 $('#catChips').addEventListener('click', e => {
   const chip = e.target.closest('.chip');
@@ -504,7 +520,7 @@ $('#catChips').addEventListener('click', e => {
   renderSites();
 });
 
-$('#q').addEventListener('input', e => { state.q = e.target.value; saveState(); });
+$('#q').addEventListener('input', e => { state.q = e.target.value; updateSiteLinks(); saveState(); });
 
 $('#copyQ').addEventListener('click', async () => {
   const q = $('#q').value.trim();
