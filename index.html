@@ -126,7 +126,7 @@ input::placeholder{color:#9ca3af}
   min-width:0;text-align:left;
 }
 .site:active{background:var(--brand-soft)}
-.site .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:anywhere}
 .site .go{font-size:11px;color:var(--brand);flex:0 0 auto}
 .badge{
   display:inline-block;font-size:10px;font-weight:800;line-height:1.5;
@@ -577,33 +577,6 @@ $('#parseBtn').addEventListener('click', () => {
 });
 
 /* ================= 이미지 ================= */
-$('#imgFile').addEventListener('change', ev => {
-  const f = ev.target.files && ev.target.files[0];
-  if (!f) return;
-  if (!/^image\//.test(f.type)){ toast('이미지 파일만 올릴 수 있어요'); return; }
-  const reader = new FileReader();
-  reader.onload = () => {
-    const img = new Image();
-    img.onload = () => {
-      const max = 720;
-      const scale = Math.min(1, max / Math.max(img.width, img.height));
-      const c = document.createElement('canvas');
-      c.width = Math.round(img.width * scale);
-      c.height = Math.round(img.height * scale);
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      let data;
-      try { data = c.toDataURL('image/jpeg', 0.82); } catch { data = reader.result; }
-      state.img = data;
-      state.imgName = f.name || '상품 이미지';
-      renderImage(); saveState();
-      toast('이미지를 저장했어요');
-    };
-    img.onerror = () => toast('이미지를 읽지 못했어요');
-    img.src = reader.result;
-  };
-  reader.readAsDataURL(f);
-});
-
 function renderImage(){
   const thumb = $('#thumb'), name = $('#fileName'), guide = $('#lensGuide');
   if (state.img){
@@ -614,7 +587,7 @@ function renderImage(){
     guide.innerHTML =
       '<b>이미지로 상품 찾기</b><br>' +
       '1) 아래 <b>이미지 저장</b>을 누르면 사진이 휴대폰에 저장됩니다.<br>' +
-      '2) <b>구글 렌즈</b>·<b>네이버 렌즈</b>를 열어 저장한 사진을 올리면 같은 상품과 최저가를 찾을 수 있어요.<br>' +
+      '2) <b>구글 렌즈</b>를 열어 저장한 사진을 올리면 같은 상품과 최저가를 찾을 수 있어요. 네이버 앱은 아래쪽 <b>렌즈(카메라)</b>에서 저장한 사진을 불러올 수 있어요.<br>' +
       '3) 한국 쇼핑몰 가격까지 같이 보려면 렌즈로 찾은 <b>상품명</b>을 위 검색칸에 넣어 다시 검색하세요.';
   } else {
     thumb.removeAttribute('src');
@@ -640,7 +613,13 @@ function renderImage(){
       toast('사진을 저장했어요 · 렌즈에서 불러오세요');
     });
     const g = el('a', {class:'btn ghost small', href:'https://lens.google.com/', target:'_blank', rel:'noopener', text:'구글 렌즈'});
-    const n = el('a', {class:'btn ghost small', href:'https://lens.naver.com/', target:'_blank', rel:'noopener', text:'네이버 렌즈'});
+    const n = el('a', {class:'btn ghost small', target:'_blank', rel:'noopener', text:'네이버 이미지검색'});
+    const naverHref = () => {
+      const q = $('#q').value.trim();
+      return 'https://search.naver.com/search.naver?where=image' + (q ? '&query=' + encodeURIComponent(q) : '');
+    };
+    n.href = naverHref();
+    n.addEventListener('click', () => { n.href = naverHref(); });
     const del = el('button', {class:'btn line small', type:'button', text:'삭제'});
     del.addEventListener('click', () => { state.img = ''; state.imgName = ''; renderImage(); saveState(); });
     btns.appendChild(dl); btns.appendChild(g); btns.appendChild(n); btns.appendChild(del);
@@ -649,6 +628,7 @@ function renderImage(){
 function onImgChange(ev){
   const f = ev.target.files && ev.target.files[0];
   if (!f) return;
+  if (!/^image\//.test(f.type)){ toast('이미지 파일만 올릴 수 있어요'); return; }
   const reader = new FileReader();
   reader.onload = () => {
     const img = new Image();
@@ -733,9 +713,11 @@ function renderRows(){
     top.appendChild(sel); top.appendChild(delBtn);
 
     const site = r.site !== 'etc' ? byId(r.site) : null;
-    const badges = el('span', {style:'display:inline-flex;gap:4px;flex-wrap:wrap'});
-    if (site) badgesFor(site).forEach(([label, cls]) => badges.appendChild(el('span', {class:'badge ' + cls, text:label})));
-    if (site && site.used) top.insertBefore(badges, sel) || null;
+    if (site && badgesFor(site).length){
+      const badges = el('span', {style:'display:inline-flex;gap:4px;flex-wrap:wrap;flex:0 0 auto'});
+      badgesFor(site).forEach(([label, cls]) => badges.appendChild(el('span', {class:'badge ' + cls, text:label})));
+      top.insertBefore(badges, sel);
+    }
 
     const g3 = el('div', {class:'g3'});
     const f1 = el('div', {class:'f'}, [el('small', {text:'가격'})]);
