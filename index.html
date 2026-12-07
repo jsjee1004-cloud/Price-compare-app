@@ -35,7 +35,7 @@
     "통합 검색바 하나로 검색어·상품 링크·사진 입력",
     "국내 최저가 비교 카드와 구매하기 링크",
     "평균가 대비 5% 이상 저렴한 상품의 🔥 특가 자동 배지",
-    "홈쇼핑(GS SHOP·현대Hmall·CJ온스타일·롯데홈쇼핑) 특가 검색과 타임딜·쿠폰 바로가기",
+    "검색어 그대로 열리는 최저가·낮은가격순 비교(네이버·쿠팡·G마켓·다나와·11번가·에누리)와 홈쇼핑(GS SHOP·현대Hmall·CJ온스타일·롯데홈쇼핑) 특가 검색",
     "당근마켓 중고 매물 바로가기",
     "아마존 US·테무·알리익스프레스 해외직구 바로가기",
     "국내 쇼핑몰 23곳 바로가기",
@@ -326,12 +326,12 @@ footer a{color:var(--muted);text-decoration:underline}
 
     <section class="sec" id="dealSec">
       <div class="seclabel">
-        <h2>🔥 특가 · 홈쇼핑 · 쿠폰 확인</h2>
+        <h2>🔥 특가 · 최저가 · 홈쇼핑</h2>
         <span id="dealQ"></span>
       </div>
       <p class="dealnote">
         <span aria-hidden="true">ⓘ</span>
-        <span>실시간 쿠폰·홈쇼핑 <b>방송가는 각 사이트에서 바로 확인</b>하세요. 아래 버튼은 그 사이트의 특가·검색 화면으로 바로 이동합니다.</span>
+        <span>아래 버튼은 <b>지금 검색한 상품명 그대로</b> 각 사이트의 검색 결과를 엽니다. 최저가·낮은가격순으로 정렬된 결과를 바로 보고, 카드할인·쿠폰을 적용한 <b>최종 결제 금액은 각 사이트에서 확인</b>하세요. 낮은가격순은 케이스·호환품이 먼저 나올 수 있습니다.</span>
       </p>
       <div id="dealGroups"></div>
     </section>
@@ -524,26 +524,28 @@ footer a{color:var(--muted);text-decoration:underline}
   ];
   var KEY_PARAMS = ['query', 'q', 'keyword', 'kwd', 'searchTerm', 'search_key', 'SearchText', 'schTxt', 'k'];
 
-  /* ───────── 특가 · 홈쇼핑 · 쿠폰 바로가기 ───────── */
+  /* ───────── 특가 · 최저가 · 홈쇼핑 바로가기 ───────── */
   var DEALS = [
+    {
+      group: '최저가 · 할인 비교',
+      hint: '낮은가격순',
+      items: [
+        { name: '네이버 최저가', sub: '쇼핑 검색',    s: '낮은가격순',   tpl: 'https://search.shopping.naver.com/search/all?query={q}&sort=price_asc' },
+        { name: '쿠팡 최저가',   sub: '쿠팡 검색',    s: '낮은가격순',   tpl: 'https://www.coupang.com/np/search?q={q}&sorter=salePriceAsc' },
+        { name: 'G마켓 최저가',  sub: 'G마켓 검색',   s: '낮은가격순',   tpl: 'https://www.gmarket.co.kr/n/search?keyword={q}&s=1' },
+        { name: '다나와 최저가', sub: '가격비교',     s: '낮은가격순',   tpl: 'https://search.danawa.com/dsearch.php?query={q}&sort=priceASC' },
+        { name: '11번가 검색',   sub: '11번가 검색',  s: '검색 결과',   tpl: 'https://search.11st.co.kr/pc/total-search?kwd={q}' },
+        { name: '에누리 최저가', sub: '최저가 비교',  s: '최저가 비교', tpl: 'https://price.enuri.com/search?keyword={q}' }
+      ]
+    },
     {
       group: '홈쇼핑 특가',
       hint: '방송 상품 검색',
       items: [
-        { name: 'GS SHOP',     sub: '방송·상품 검색', tpl: 'https://www.gsshop.com/search/searchSect.gs?tq={q}' },
-        { name: '현대Hmall',   sub: '방송·상품 검색', tpl: 'https://www.hmall.com/md/pde/search?searchTerm={q}' },
-        { name: 'CJ온스타일',  sub: '방송 상품 검색', tpl: 'https://display.cjonstyle.com/nfront/search/searchAllList?k={q}' },
-        { name: '롯데홈쇼핑',  sub: '방송·상품 검색', tpl: 'https://www.lotteimall.com/search/searchMain.lotte?headerQuery={q}' }
-      ]
-    },
-    {
-      group: '타임딜 · 쿠폰',
-      hint: '특가 페이지',
-      items: [
-        { name: '쿠팡 와우특가',   sub: '와우회원 할인 특가', href: 'https://www.coupang.com/np/campaigns/83' },
-        { name: '11번가 타임딜',   sub: '시간 한정 타임딜',   href: 'https://deal.11st.co.kr/browsing/DealAction.tmall?method=getTimeDeal' },
-        { name: 'G마켓 슈퍼딜',    sub: '오늘의 슈퍼딜',     href: 'https://www.gmarket.co.kr/n/superdeal' },
-        { name: '네이버 핫딜',     sub: '오늘끝딜 특가',     href: 'https://shopping.naver.com/promotion' }
+        { name: 'GS SHOP',    sub: '방송·상품 검색', s: '검색 결과',   tpl: 'https://www.gsshop.com/search/searchSect.gs?tq={q}' },
+        { name: '현대Hmall',  sub: '방송·상품 검색', s: '낮은가격순', tpl: 'https://www.hmall.com/md/pde/search?searchTerm={q}&sort=SELL_PRC%40ASC' },
+        { name: 'CJ온스타일', sub: '방송 상품 검색', s: '검색 결과',   tpl: 'https://display.cjonstyle.com/p/search/searchAllList?k={q}' },
+        { name: '롯데홈쇼핑', sub: '방송·상품 검색', s: '검색 결과',   tpl: 'https://www.lotteimall.com/search/searchMain.lotte?slog=00101_1&headerQuery={q}' }
       ]
     }
   ];
@@ -715,7 +717,7 @@ footer a{color:var(--muted);text-decoration:underline}
     box.innerHTML = DEALS.map(function (g) {
       var btns = g.items.map(function (it) {
         var href = it.tpl ? it.tpl.replace('{q}', encodeURIComponent(kw)) : it.href;
-        var sub = it.tpl ? (kw ? (shortLabel(kw) + ' 검색') : it.sub) : it.sub;
+        var sub = it.tpl ? (kw ? (shortLabel(kw) + ' · ' + (it.s || it.sub)) : it.sub) : it.sub;
         return '<a class="dlbtn" href="' + esc(href) + '" target="_blank" rel="noopener">' +
           '<span class="dn"><b>' + esc(it.name) + '</b><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>' +
           '<span class="ds">' + esc(sub) + '</span></a>';
