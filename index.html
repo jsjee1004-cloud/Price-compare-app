@@ -1001,6 +1001,14 @@ footer a{color:var(--muted);text-decoration:underline}
     var demo = matchDemo(keyword || text);
     if (demo) {
       setDemo(demo.name, demo);
+      // 결과 카드는 예시 상품명으로 보여주되, 바로가기 링크는 사용자가 입력한 검색어 그대로 전달
+      var typed = String(keyword || text).replace(/\s+/g, ' ').trim();
+      if (typed && norm(typed) !== norm(demo.name)) {
+        renderGlobals(typed);
+        renderMalls(typed);
+        renderDeals(typed);
+        renderUsed(typed);
+      }
       if (link) toast(siteName + ' 링크에서 "' + keyword + '" 검색어를 찾았어요');
       return;
     }
