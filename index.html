@@ -35,7 +35,8 @@
     "통합 검색바 하나로 검색어·상품 링크·사진 입력",
     "국내 최저가 비교 카드와 구매하기 링크",
     "평균가 대비 5% 이상 저렴한 상품의 🔥 특가 자동 배지",
-    "검색어 그대로 열리는 최저가·낮은가격순 비교(네이버·쿠팡·G마켓·다나와·11번가·에누리)와 홈쇼핑(GS SHOP·현대Hmall·CJ온스타일·롯데홈쇼핑) 특가 검색",
+    "상품 이미지와 함께 보는 비교 카드(실시간 네이버 쇼핑 API 이미지 연동)",
+    "검색어 그대로 열리는 홈쇼핑(GS SHOP·현대Hmall·CJ온스타일·롯데홈쇼핑) 특가 검색",
     "당근마켓 중고 매물 바로가기",
     "아마존 US·테무·알리익스프레스 해외직구 바로가기",
     "국내 쇼핑몰 23곳 바로가기",
@@ -123,8 +124,26 @@ h1 em{font-style:normal;color:var(--brand)}
 .cards{display:flex;flex-direction:column;gap:9px}
 .card{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 13px}
 .card.best{border-color:#c7cbfb;box-shadow:0 0 0 3px var(--brand-t)}
-.thumb{width:56px;height:56px;border-radius:13px;overflow:hidden;background:var(--brand-t);display:grid;place-items:center;font-size:26px;flex:none}
-.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb{width:56px;height:56px;border-radius:13px;overflow:hidden;background:#fff;border:1px solid var(--line2);display:grid;place-items:center;font-size:26px;flex:none}
+.thumb img{width:100%;height:100%;object-fit:contain;padding:2px}
+
+/* ── 비교 상품 요약 (상품 이미지) ── */
+.pcard{display:grid;grid-template-columns:84px minmax(0,1fr);gap:13px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:10px}
+.pcard .pimg{width:84px;height:84px;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line2);display:grid;place-items:center;flex:none;font-size:34px}
+.pcard .pimg img{width:100%;height:100%;object-fit:contain;padding:5px}
+.pcard .pmeta{min-width:0}
+.pcard .plabel{display:inline-block;font-size:10.5px;font-weight:700;line-height:1;color:var(--brand-d);background:var(--brand-t);border-radius:5px;padding:4px 6px;margin-bottom:5px}
+.pcard .pname{font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcard .pbest{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:5px}
+.pcard .pbest strong{font-size:15px;font-weight:800;color:var(--brand);letter-spacing:-.02em}
+.pcard .pbest .pw{font-size:11px;font-weight:700;margin-left:-2px}
+.pcard .pacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pcard .pacts a,.pcard .pacts button{font-size:12px;font-weight:700;padding:6px 10px;border-radius:9px;border:1px solid var(--line);color:var(--ink2);background:#fff}
+.pcard .pacts a.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+@media (min-width:420px){
+  .pcard{grid-template-columns:96px minmax(0,1fr)}
+  .pcard .pimg{width:96px;height:96px}
+}
 .info{min-width:0}
 .mall{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:1px}
 .mall .nm{font-size:13px;font-weight:700;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
@@ -302,36 +321,38 @@ footer a{color:var(--muted);text-decoration:underline}
       <button type="button" id="modeBtn">연결하기</button>
     </div>
 
-    <div class="photo" id="photoBox" hidden>
-      <img id="photoImg" alt="선택한 상품 사진 미리보기">
-      <div class="pt">
-        <b>사진을 불러왔어요</b>
-        <p>사진만으로 가격을 자동 비교하려면 이미지 인식 API가 필요합니다. 지금은 구글 렌즈로 상품명을 확인한 뒤 검색어로 넣으면 가장 정확해요.</p>
-        <div class="acts">
-          <a class="primary" href="https://lens.google.com/" target="_blank" rel="noopener">구글 렌즈로 찾기</a>
-          <button type="button" id="photoName">상품명 입력</button>
-          <button type="button" id="photoDel">사진 지우기</button>
-        </div>
-      </div>
-    </div>
-
     <section id="resultSection" aria-live="polite">
       <div class="sechead">
         <h2 id="resTitle">최저가 비교</h2>
         <span class="cnt" id="resCnt"></span>
       </div>
+
+      <div class="photo" id="photoBox" hidden>
+        <img id="photoImg" alt="선택한 상품 사진 미리보기">
+        <div class="pt">
+          <b>사진을 불러왔어요</b>
+          <p>사진만으로 가격을 자동 비교하려면 이미지 인식 API가 필요합니다. 지금은 구글 렌즈로 상품명을 확인한 뒤 검색어로 넣으면 가장 정확해요.</p>
+          <div class="acts">
+            <a class="primary" href="https://lens.google.com/" target="_blank" rel="noopener">구글 렌즈로 찾기</a>
+            <button type="button" id="photoName">상품명 입력</button>
+            <button type="button" id="photoDel">사진 지우기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard" id="pcard" hidden></div>
       <div class="cards" id="cards"></div>
       <p class="note" id="resNote"></p>
     </section>
 
     <section class="sec" id="dealSec">
       <div class="seclabel">
-        <h2>🔥 특가 · 최저가 · 홈쇼핑</h2>
+        <h2>📺 홈쇼핑 특가</h2>
         <span id="dealQ"></span>
       </div>
       <p class="dealnote">
         <span aria-hidden="true">ⓘ</span>
-        <span>아래 버튼은 <b>지금 검색한 상품명 그대로</b> 각 사이트의 검색 결과를 엽니다. 최저가·낮은가격순으로 정렬된 결과를 바로 보고, 카드할인·쿠폰을 적용한 <b>최종 결제 금액은 각 사이트에서 확인</b>하세요. 낮은가격순은 케이스·호환품이 먼저 나올 수 있습니다.</span>
+        <span>아래 버튼은 <b>지금 검색한 상품명 그대로</b> 홈쇼핑 4곳의 방송 상품 검색을 엽니다. 방송가·카드할인·쿠폰을 적용한 <b>최종 결제 금액은 각 사이트에서 확인</b>하세요.</span>
       </p>
       <div id="dealGroups"></div>
     </section>
@@ -524,20 +545,8 @@ footer a{color:var(--muted);text-decoration:underline}
   ];
   var KEY_PARAMS = ['query', 'q', 'keyword', 'kwd', 'searchTerm', 'search_key', 'SearchText', 'schTxt', 'k'];
 
-  /* ───────── 특가 · 최저가 · 홈쇼핑 바로가기 ───────── */
+  /* ───────── 홈쇼핑 특가 바로가기 ───────── */
   var DEALS = [
-    {
-      group: '최저가 · 할인 비교',
-      hint: '낮은가격순',
-      items: [
-        { name: '네이버 최저가', sub: '쇼핑 검색',    s: '낮은가격순',   tpl: 'https://search.shopping.naver.com/search/all?query={q}&sort=price_asc' },
-        { name: '쿠팡 최저가',   sub: '쿠팡 검색',    s: '낮은가격순',   tpl: 'https://www.coupang.com/np/search?q={q}&sorter=salePriceAsc' },
-        { name: 'G마켓 최저가',  sub: 'G마켓 검색',   s: '낮은가격순',   tpl: 'https://www.gmarket.co.kr/n/search?keyword={q}&s=1' },
-        { name: '다나와 최저가', sub: '가격비교',     s: '낮은가격순',   tpl: 'https://search.danawa.com/dsearch.php?query={q}&sort=priceASC' },
-        { name: '11번가 검색',   sub: '11번가 검색',  s: '검색 결과',   tpl: 'https://search.11st.co.kr/pc/total-search?kwd={q}' },
-        { name: '에누리 최저가', sub: '최저가 비교',  s: '최저가 비교', tpl: 'https://price.enuri.com/search?keyword={q}' }
-      ]
-    },
     {
       group: '홈쇼핑 특가',
       hint: '방송 상품 검색',
@@ -557,6 +566,7 @@ footer a{color:var(--muted);text-decoration:underline}
       name: '에어팟 프로 2세대 (USB-C)',
       short: '에어팟 프로 2',
       emoji: '🎧',
+      img: 'assets/airpods-pro-2.png',
       items: [
         { mall: '11번가', price: 282900, ship: 2500 },
         { mall: '다나와', price: 309000, ship: 0 },
@@ -570,6 +580,7 @@ footer a{color:var(--muted);text-decoration:underline}
       name: '로보락 S8 로봇청소기',
       short: '로보락 S8',
       emoji: '🤖',
+      img: 'assets/roborock-s8.png',
       items: [
         { mall: '11번가', price: 352000, ship: 3000 },
         { mall: '네이버쇼핑', price: 389000, ship: 0 },
@@ -583,6 +594,7 @@ footer a{color:var(--muted);text-decoration:underline}
       name: '갤럭시 버즈3 프로',
       short: '갤럭시 버즈3',
       emoji: '🎵',
+      img: 'assets/galaxy-buds3-pro.png',
       items: [
         { mall: '11번가', price: 152000, ship: 2500 },
         { mall: 'G마켓', price: 175000, ship: 3000 },
@@ -595,6 +607,7 @@ footer a{color:var(--muted);text-decoration:underline}
       name: '다이슨 에어랩 멀티 스타일러',
       short: '다이슨 에어랩',
       emoji: '💨',
+      img: 'assets/dyson-airwrap.png',
       items: [
         { mall: '네이버쇼핑', price: 559000, ship: 0 },
         { mall: '롯데온', price: 569000, ship: 2500 },
@@ -606,7 +619,7 @@ footer a{color:var(--muted);text-decoration:underline}
 
   /* ───────── 상태 ───────── */
   var LS_EP = 'pca2_endpoint';
-  var state = { query: '', mode: 'demo', items: [], live: false };
+  var state = { query: '', mode: 'demo', items: [], live: false, pname: '', pimg: '', pemoji: '' };
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -723,7 +736,7 @@ footer a{color:var(--muted);text-decoration:underline}
           '<span class="ds">' + esc(sub) + '</span></a>';
       }).join('');
       return '<div class="dgroup">' +
-        '<div class="dgh">' + esc(g.group) + '<span class="n">' + esc(g.hint) + '</span></div>' +
+        (DEALS.length > 1 ? '<div class="dgh">' + esc(g.group) + '<span class="n">' + esc(g.hint) + '</span></div>' : '') +
         '<div class="dealgrid">' + btns + '</div></div>';
     }).join('');
     $('#dealQ').textContent = kw ? ('"' + shortLabel(kw) + '"') : '';
@@ -764,15 +777,55 @@ footer a{color:var(--muted);text-decoration:underline}
 
   /* ───────── 렌더: 결과 ───────── */
   function thumbHTML(item) {
-    if (item.image && /^https?:\/\//i.test(item.image)) {
-      return '<img src="' + esc(item.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">';
+    if (item.image && /^(https?:\/\/|assets\/)/i.test(item.image)) {
+      return '<img src="' + esc(item.image) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">';
     }
     return '<span aria-hidden="true">' + (item.emoji || '🛍️') + '</span>';
+  }
+
+  /* ───────── 상품 요약 카드 (상품 이미지 + 최저가) ───────── */
+  function renderProductCard() {
+    var box = $('#pcard');
+    if (!box) return;
+    var items = state.items || [];
+    if (!items.length) { box.hidden = true; box.innerHTML = ''; return; }
+
+    var byTotal = items.every(function (i) { return typeof i.ship === 'number'; });
+    var best = items.slice().sort(function (a, b) {
+      return (byTotal ? a.price + a.ship : a.price) - (byTotal ? b.price + b.ship : b.price);
+    })[0];
+    var img = state.pimg || (best && best.image) || '';
+    var name = state.pname || state.query || (best && best.title) || '';
+
+    box.hidden = false;
+    box.innerHTML =
+      '<div class="pimg"></div>' +
+      '<div class="pmeta">' +
+        '<span class="plabel">비교 상품</span>' +
+        '<div class="pname">' + esc(name) + '</div>' +
+        '<div class="pbest">최저 <strong>' + won(best.price) + '</strong><span class="pw">원</span>' +
+          '<span>· ' + esc(best.mall) + (state.mode === 'demo' ? ' (예시)' : '') + '</span></div>' +
+      '</div>';
+
+    var slot = box.querySelector('.pimg');
+    if (img) {
+      var im = document.createElement('img');
+      im.alt = name ? (name + ' 상품 이미지') : '상품 이미지';
+      im.loading = 'eager';
+      im.referrerPolicy = 'no-referrer';
+      im.onerror = function () { slot.textContent = state.pemoji || '🛍️'; };
+      im.src = img;
+      slot.appendChild(im);
+    } else {
+      slot.textContent = state.pemoji || '🛍️';
+    }
   }
 
   function renderResults() {
     var box = $('#cards');
     var items = state.items;
+
+    renderProductCard();
 
     if (!items.length) { box.innerHTML = ''; return; }
 
@@ -828,6 +881,8 @@ footer a{color:var(--muted);text-decoration:underline}
   }
 
   function showEmpty(title, desc, actionsHTML) {
+    $('#pcard').hidden = true;
+    $('#pcard').innerHTML = '';
     $('#cards').innerHTML =
       '<div class="empty"><div class="ic">🔎</div><h3>' + esc(title) + '</h3><p>' + desc + '</p>' +
       (actionsHTML ? '<div class="row">' + actionsHTML + '</div>' : '') + '</div>';
@@ -877,6 +932,7 @@ footer a{color:var(--muted);text-decoration:underline}
         price: it.price,
         ship: it.ship,
         emoji: d.emoji,
+        image: d.img || '',
         link: mallUrl(site ? site.id : guessSiteId(it.mall), q || d.name)
       };
     });
@@ -890,6 +946,9 @@ footer a{color:var(--muted);text-decoration:underline}
     state.mode = 'demo';
     state.query = query;
     state.items = demo ? demoItems(demo, query) : [];
+    state.pname = demo ? demo.name : '';
+    state.pimg = demo ? (demo.img || '') : '';
+    state.pemoji = demo ? (demo.emoji || '') : '';
     $('#resTitle').innerHTML = demo
       ? '<span class="q">' + esc(demo.name) + '</span> 비교 결과'
       : '최저가 비교';
@@ -1040,6 +1099,10 @@ footer a{color:var(--muted);text-decoration:underline}
     state.mode = 'live';
     state.query = r.query || '';
     state.items = r.items;
+    var best = r.items.slice().sort(function (a, b) { return a.price - b.price; })[0];
+    state.pname = state.query || (best && best.title) || '';
+    state.pimg = (best && best.image) || '';
+    state.pemoji = '🛍️';
     $('#resTitle').innerHTML = '<span class="q">' + esc(state.query) + '</span> 최저가 비교';
     if (!r.items.length) {
       showEmpty('검색 결과가 없어요', '상품명을 조금 더 짧게 바꿔 보세요. 예: "에어팟 프로 2" 대신 "에어팟 프로"',
@@ -1072,9 +1135,27 @@ footer a{color:var(--muted);text-decoration:underline}
     reader.onload = function () {
       $('#photoImg').src = String(reader.result);
       $('#photoBox').hidden = false;
+      showPhotoState();
       $('#photoBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
     reader.readAsDataURL(file);
+  }
+
+  /* 사진을 올렸을 때: 결과 영역에 미리보기를 두고, 관계없는 예시 결과는 지운다 */
+  function showPhotoState() {
+    $('#pcard').hidden = true;
+    $('#pcard').innerHTML = '';
+    state.items = [];
+    state.pname = '';
+    state.pimg = '';
+    $('#resTitle').textContent = '사진으로 상품 찾기';
+    $('#resCnt').textContent = '';
+    $('#resNote').textContent = '';
+    $('#cards').innerHTML = '<div class="empty"><div class="ic">📷</div><h3>사진을 불러왔어요</h3>' +
+      '<p>구글 렌즈로 상품명을 확인한 뒤 검색어로 넣으면, 이 사진과 함께 국내 쇼핑몰 최저가를 비교해 드립니다.</p>' +
+      '<div class="row"><a class="primary" href="https://lens.google.com/" target="_blank" rel="noopener">구글 렌즈로 찾기</a>' +
+      '<button type="button" id="goType">상품명 입력하기</button></div></div>';
+    bindGoType();
   }
 
   /* ───────── 설정 시트 ───────── */
@@ -1164,6 +1245,7 @@ footer a{color:var(--muted);text-decoration:underline}
     $('#photoDel').addEventListener('click', function () {
       $('#photoBox').hidden = true;
       $('#photoImg').removeAttribute('src');
+      if (!state.items.length) setDemo(DEMO[0].name, DEMO[0]);
     });
     $('#photoName').addEventListener('click', function () {
       $('#q').focus();
