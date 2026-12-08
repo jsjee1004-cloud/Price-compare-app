@@ -11,6 +11,8 @@ html,body{margin:0;background:#222;font:13px/1.4 -apple-system,'Malgun Gothic',s
 <div id="bar">
   <button data-tab="shop">shop</button><button data-tab="flight">flight</button><button data-tab="transit">transit</button>
   <button id="run">measure all</button>
+  <button id="tall">tall 1800</button>
+  <button id="norm">normal 844</button>
 </div>
 <iframe id="frame" src="index.html" width="390" height="844"></iframe>
 <div id="out">loading…</div>
@@ -58,6 +60,9 @@ window.__scrollTo = function (sel) {
 document.querySelectorAll('#bar [data-tab]').forEach(function (b) {
   b.addEventListener('click', function () { window.__setTab(b.getAttribute('data-tab')); });
 });
+
+document.getElementById('tall').addEventListener('click', function () { frame.style.height = '1800px'; });
+document.getElementById('norm').addEventListener('click', function () { frame.style.height = '844px'; });
 
 document.getElementById('run').addEventListener('click', async function () {
   var res = [];
