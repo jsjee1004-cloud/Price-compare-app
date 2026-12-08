@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>390px 테스트 하네스</title>
+<style>
+html,body{margin:0;background:#222;font:13px/1.4 -apple-system,'Malgun Gothic',sans-serif;color:#eee}
+#bar{padding:8px 10px}
+#bar button{font-size:12px;margin-right:6px;padding:5px 9px;border-radius:8px;border:1px solid #555;background:#333;color:#eee}
+#frame{width:390px;height:844px;border:0;background:#fff;display:block;margin:0 auto}
+#out{white-space:pre-wrap;padding:8px 10px;background:#111;color:#8f8;font-family:monospace;font-size:12px}
+</style></head>
+<body>
+<div id="bar">
+  <button data-tab="shop">shop</button><button data-tab="flight">flight</button><button data-tab="transit">transit</button>
+  <button id="run">measure all</button>
+</div>
+<iframe id="frame" src="index.html" width="390" height="844"></iframe>
+<div id="out">loading…</div>
+<script>
+var frame = document.getElementById('frame');
+var out = document.getElementById('out');
+
+function doc() { return frame.contentDocument; }
+function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+function measure(tab) {
+  var d = doc(), w = frame.clientWidth, bad = [];
+  d.querySelectorAll('body *').forEach(function (el) {
+    var r = el.getBoundingClientRect();
+    if (r.width === 0 && r.height === 0) return;
+    if (r.right > w + 0.5 || r.left < -0.5) {
+      bad.push(el.tagName + '.' + String(el.className || '').slice(0, 30) + ' [L' + Math.round(r.left) + ' R' + Math.round(r.right) + ']');
+    }
+  });
+  return {
+    tab: tab,
+    vw: w,
+    docScrollW: d.documentElement.scrollWidth,
+    bodyScrollW: d.body.scrollWidth,
+    overflowPx: Math.max(d.documentElement.scrollWidth - w, d.body.scrollWidth - w, 0),
+    offenders: bad.length,
+    list: bad.slice(0, 6)
+  };
+}
+
+window.__setTab = function (name) {
+  var d = doc();
+  var b = d.querySelector('.tab[data-tab="' + name + '"]');
+  if (b) b.click();
+  return wait(350);
+};
+window.__scrollTo = function (sel) {
+  var d = doc();
+  var el = sel ? d.querySelector(sel) : null;
+  if (el) el.scrollIntoView({ block: 'start' });
+  else d.defaultView.scrollTo(0, 0);
+  return wait(250);
+};
+
+document.querySelectorAll('#bar [data-tab]').forEach(function (b) {
+  b.addEventListener('click', function () { window.__setTab(b.getAttribute('data-tab')); });
+});
+
+document.getElementById('run').addEventListener('click', async function () {
+  var res = [];
+  for (var t of ['shop', 'flight', 'transit']) {
+    await window.__setTab(t);
+    await wait(250);
+    res.push(measure(t));
+  }
+  await window.__setTab('shop');
+  out.textContent = res.map(function (r) {
+    return r.tab + ' | vw=' + r.vw + ' docScrollW=' + r.docScrollW + ' bodyScrollW=' + r.bodyScrollW +
+      ' overflow=' + r.overflowPx + 'px offenders=' + r.offenders +
+      (r.list.length ? '\n   ' + r.list.join('\n   ') : '');
+  }).join('\n');
+});
+
+frame.addEventListener('load', async function () {
+  await wait(600);
+  var res = [];
+  for (var t of ['shop', 'flight', 'transit']) {
+    await window.__setTab(t);
+    await wait(250);
+    res.push(measure(t));
+  }
+  out.textContent = res.map(function (r) {
+    return r.tab + ' | vw=' + r.vw + ' docScrollW=' + r.docScrollW + ' bodyScrollW=' + r.bodyScrollW +
+      ' overflow=' + r.overflowPx + 'px offenders=' + r.offenders +
+      (r.list.length ? '\n   ' + r.list.join('\n   ') : '');
+  }).join('\n');
+});
+</script>
+</body></html>
