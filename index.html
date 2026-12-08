@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>가격비교 2.0 — 검색 한 번으로 국내 최저가·구매링크</title>
-<meta name="description" content="상품명이나 상품 링크를 한 번 넣으면 네이버쇼핑·쿠팡·11번가·G마켓·다나와 등 국내 최저가를 카드로 비교하고 바로 구매링크로 연결합니다. 아마존·테무·알리익스프레스 해외직구 바로가기와 23개 쇼핑몰 검색을 무료로 제공합니다."
+<meta name="description" content="상품명이나 상품 링크 하나만 넣으면 국내 쇼핑몰 23곳과 홈쇼핑 4곳, 당근 중고, 아마존·테무·알리익스프레스 검색을 한 화면에서 바로 열어 주는 무료 가격비교 웹앱입니다. 회원가입 없이 0원으로 씁니다."
 <meta name="keywords" content="가격비교, 최저가, 네이버쇼핑, 쿠팡, 11번가, G마켓, 다나와, 에누리, 당근 중고, 토스쇼핑, 아마존 직구, 테무, 알리익스프레스">
 <meta name="robots" content="index,follow">
 <meta name="author" content="jsjee1004-cloud">
@@ -13,12 +13,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="가격비교 2.0">
 <meta property="og:title" content="가격비교 2.0 — 검색 한 번으로 국내 최저가·구매링크">
-<meta property="og:description" content="상품명 또는 상품 링크 하나로 국내 쇼핑몰 최저가를 카드로 비교하고 바로 구매링크로. 아마존·테무·알리 바로가기까지.">
+<meta property="og:description" content="상품명 또는 상품 링크 하나로 국내 쇼핑몰 23곳·홈쇼핑·당근·아마존 검색을 한 번에. 무료, 회원가입 없음.">
 <meta property="og:url" content="https://jsjee1004-cloud.github.io/Price-compare-app/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="가격비교 2.0 — 검색 한 번으로 최저가">
-<meta name="twitter:description" content="상품명·링크·사진 하나로 국내 최저가 비교 + 구매링크">
+<meta name="twitter:description" content="상품명·링크·사진 하나로 국내 23개 몰·홈쇼핑·당근·아마존 검색">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234338ca'/%3E%3Cpath d='M20 26h24M24 34h16M28 42h8' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -29,18 +29,16 @@
   "applicationCategory": "ShoppingApplication",
   "operatingSystem": "Web",
   "inLanguage": "ko",
-  "description": "상품명·상품 링크·사진 하나로 국내 쇼핑몰 최저가를 카드로 비교하고 구매링크로 연결하는 무료 가격비교 웹앱.",
+  "description": "상품명·상품 링크·사진 하나로 국내 쇼핑몰 23곳과 홈쇼핑·당근·해외직구 검색을 바로 여는 무료 가격비교 웹앱.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
   "featureList": [
     "통합 검색바 하나로 검색어·상품 링크·사진 입력",
-    "국내 최저가 비교 카드와 구매하기 링크",
+    "검색어 그대로 국내 쇼핑몰 23곳 검색 결과 열기",
     "평균가 대비 5% 이상 저렴한 상품의 🔥 특가 자동 배지",
-    "상품 이미지와 함께 보는 비교 카드(실시간 네이버 쇼핑 API 이미지 연동)",
+    "인기 상품 4종의 예시 카드로 최저가 비교 화면 미리보기",
     "검색어 그대로 열리는 홈쇼핑(GS SHOP·현대Hmall·CJ온스타일·롯데홈쇼핑) 특가 검색",
     "당근마켓 중고 매물 바로가기",
-    "아마존 US·테무·알리익스프레스 해외직구 바로가기",
-    "국내 쇼핑몰 23곳 바로가기",
-    "Cloudflare Workers 엔드포인트로 네이버 쇼핑 API 실시간 연동"
+    "아마존 US·테무·알리익스프레스 해외직구 바로가기"
   ]
 }
 </script>
@@ -75,8 +73,6 @@ h1,h2,h3,p{margin:0}
 .logo .mark{width:28px;height:28px;border-radius:9px;background:var(--brand);display:grid;place-items:center}
 .logo .mark svg{width:16px;height:16px;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round}
 .logo .v{font-size:10.5px;font-weight:700;color:var(--brand);background:var(--brand-t);border-radius:6px;padding:2px 5px;letter-spacing:0}
-.iconbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ink2)}
-.iconbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
 h1{font-size:22px;line-height:1.3;font-weight:800;letter-spacing:-.035em;margin:0 0 3px}
 h1 em{font-style:normal;color:var(--brand)}
@@ -97,13 +93,7 @@ h1 em{font-style:normal;color:var(--brand)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .chip{font-size:12.5px;font-weight:600;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 11px;white-space:nowrap}
 .chip:active{border-color:var(--brand);color:var(--brand)}
-
-/* ── 모드 배지 ── */
-.modebar{display:flex;align-items:center;gap:8px;margin:14px 0 10px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px 12px}
-.modebar .dot{width:7px;height:7px;border-radius:99px;background:#98a2b3;flex:none}
-.modebar.live .dot{background:#079455}
-.modebar .txt{font-size:12.5px;color:var(--ink2);font-weight:600;flex:1;min-width:0;line-height:1.35}
-.modebar button{font-size:12.5px;font-weight:700;color:var(--brand);flex:none;padding:4px 2px}
+.chipslbl{font-size:11.5px;font-weight:700;color:var(--muted);margin:12px 2px 0;letter-spacing:-.01em}
 
 /* ── 사진 미리보기 ── */
 .photo{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:12px}
@@ -170,14 +160,6 @@ h1 em{font-style:normal;color:var(--brand)}
 .empty .row a,.empty .row button{font-size:12.5px;font-weight:700;padding:8px 11px;border-radius:10px;border:1px solid var(--line);color:var(--ink2);background:#fff}
 .empty .row .primary{background:var(--brand);border-color:var(--brand);color:#fff}
 
-.skel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 13px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:11px;align-items:center}
-.skel .b{background:var(--line2);border-radius:8px}
-.skel .b1{width:56px;height:56px;border-radius:13px}
-.skel .b2{height:12px;width:60%;margin-bottom:7px}
-.skel .b3{height:18px;width:45%}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
-.skel .b{animation:pulse 1.2s ease-in-out infinite}
-
 /* ── 특가 · 홈쇼핑 · 쿠폰 ── */
 .sec{margin-top:22px}
 .dealnote{display:flex;gap:6px;align-items:flex-start;font-size:11.5px;line-height:1.5;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin:0 0 11px}
@@ -238,38 +220,14 @@ h1 em{font-style:normal;color:var(--brand)}
 .mallbtn .mn b{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mallbtn .mb{font-size:9.5px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:4px;padding:1px 3px;white-space:nowrap;flex:none}
 .mallbtn .ms{font-size:10.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mallbtn.allbtn{grid-column:1/-1;text-align:center;font-size:12.5px;font-weight:700;color:var(--brand-d);background:var(--brand-t);border-color:var(--brand-t2);padding:11px}
 
 .fine{font-size:11.5px;color:var(--muted);line-height:1.55;margin:22px 2px 0}
 .fine b{color:var(--ink2)}
 footer{margin-top:18px;padding-top:14px;border-top:1px solid var(--line2);font-size:11.5px;color:var(--muted);text-align:center;line-height:1.7}
 footer a{color:var(--muted);text-decoration:underline}
 
-/* ── 설정 시트 ── */
-.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
-.sheet .bg{position:absolute;inset:0;background:rgba(16,24,40,.45)}
-.sheet .body{position:relative;width:100%;max-width:520px;background:#fff;border-radius:20px 20px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow-y:auto}
-.sheet .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
-.sheet h2{font-size:18px;font-weight:800;letter-spacing:-.02em}
-.sheet .x{width:34px;height:34px;border-radius:10px;background:var(--line2);display:grid;place-items:center;font-size:15px;color:var(--ink2)}
-.sheet p.d{font-size:12.5px;color:var(--muted);line-height:1.5;margin:6px 0 14px}
-.sheet label{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:6px}
-.sheet input[type=url]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;font-size:14px;outline:none;background:#fff}
-.sheet input[type=url]:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-t)}
-.srow{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
-.srow button{font-size:13px;font-weight:700;padding:10px 14px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink2)}
-.srow button.p{background:var(--brand);border-color:var(--brand);color:#fff}
-.srow button.q{color:var(--muted)}
-.stat{font-size:12.5px;line-height:1.5;margin-top:10px;padding:9px 11px;border-radius:10px;background:var(--line2);color:var(--ink2);display:none}
-.stat.on{display:block}
-.stat.ok{background:#edfbf3;color:#05603a}
-.stat.err{background:#fff1f0;color:#912018}
-.sheet details{margin-top:16px;border-top:1px solid var(--line2);padding-top:14px}
-.sheet details summary{font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer;list-style:none}
-.sheet details summary::-webkit-details-marker{display:none}
-.sheet pre{background:#0f172a;color:#e2e8f0;font-size:11px;line-height:1.5;border-radius:12px;padding:12px;overflow-x:auto;margin:10px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.sheet .cp{font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:9px;background:var(--brand-t);color:var(--brand-d);margin-top:8px}
-.sheet .tip{font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:12px}
-
+/* ── 토스트 ── */
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#101828;color:#fff;font-size:13px;font-weight:600;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.22s;z-index:60;max-width:calc(100vw - 40px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (min-width:420px){
@@ -289,13 +247,10 @@ footer a{color:var(--muted);text-decoration:underline}
         </span>
         가격비교 <span class="v">2.0</span>
       </span>
-      <button class="iconbtn" id="btnSettings" aria-label="설정 — 네이버 API 연결">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
-      </button>
     </div>
 
     <h1>어디가 제일 쌀까?<br><em>한 번에 비교</em>하세요</h1>
-    <p class="sub">국내 쇼핑몰 23곳 · 해외직구까지 한 화면에</p>
+    <p class="sub">검색어 하나로 국내 23개 몰 · 홈쇼핑 · 당근 · 아마존까지</p>
 
     <form class="searchbar" id="searchForm" role="search" autocomplete="off">
       <input id="q" type="text" inputmode="search" enterkeyhint="search"
@@ -309,18 +264,13 @@ footer a{color:var(--muted);text-decoration:underline}
     </form>
     <p class="hint"><b>검색어</b> · <b>상품 링크</b> · <b>📷 사진</b> 무엇이든 하나만 넣으면 됩니다</p>
 
+    <p class="chipslbl">인기 상품 예시</p>
     <div class="chips" id="chips" aria-label="인기 상품 예시"></div>
   </div>
 </header>
 
 <main>
   <div class="wrap">
-    <div class="modebar" id="modeBar">
-      <span class="dot"></span>
-      <span class="txt" id="modeTxt">현재 예시 화면 · 네이버 API 연결 전</span>
-      <button type="button" id="modeBtn">연결하기</button>
-    </div>
-
     <section id="resultSection" aria-live="polite">
       <div class="sechead">
         <h2 id="resTitle">최저가 비교</h2>
@@ -331,7 +281,7 @@ footer a{color:var(--muted);text-decoration:underline}
         <img id="photoImg" alt="선택한 상품 사진 미리보기">
         <div class="pt">
           <b>사진을 불러왔어요</b>
-          <p>사진만으로 가격을 자동 비교하려면 이미지 인식 API가 필요합니다. 지금은 구글 렌즈로 상품명을 확인한 뒤 검색어로 넣으면 가장 정확해요.</p>
+          <p>사진에서 상품명을 바로 알아내지는 못해요. 구글 렌즈로 상품명을 확인한 뒤 검색어로 넣으면 가장 정확합니다.</p>
           <div class="acts">
             <a class="primary" href="https://lens.google.com/" target="_blank" rel="noopener">구글 렌즈로 찾기</a>
             <button type="button" id="photoName">상품명 입력</button>
@@ -363,7 +313,7 @@ footer a{color:var(--muted);text-decoration:underline}
           <span class="uc-ic" aria-hidden="true">🥕</span>
           <div class="uc-body">
             <div class="uc-ttl"><b>당근마켓 중고 매물 확인</b><span class="tag">중고상품</span></div>
-            <p>같은 상품을 중고로 사면 더 쌀 때가 있어요. 당근은 API가 없어 <b>검색어에 맞춘 바로가기</b>로 연결됩니다.</p>
+            <p>같은 상품을 중고로 사면 더 쌀 때가 있어요. 당근은 앱 밖으로 상품 목록을 넘겨주지 않아 <b>검색어에 맞춘 바로가기</b>로 연결됩니다.</p>
           </div>
         </div>
         <a class="uc-btn" id="usedBtn" href="https://www.daangn.com/search/%EC%97%90%EC%96%B4%ED%8C%9F" target="_blank" rel="noopener">
@@ -396,8 +346,7 @@ footer a{color:var(--muted);text-decoration:underline}
     </section>
 
     <p class="fine" id="fine">
-      <b>화면에 보이는 가격은 예시</b>입니다. 실제 판매가가 아니며, ⚙️에서 네이버 쇼핑 API를 연결하면 실시간 최저가로 바뀝니다.
-      쇼핑몰 가격·재고는 수시로 변하니 구매 전 해당 몰에서 최종 금액을 확인하세요.
+      <b>화면에 보이는 가격은 인기 상품 예시</b>입니다. 실제 판매가가 아니며, 각 쇼핑몰의 가격·재고·배송비는 수시로 변하니 구매 전 해당 몰에서 최종 금액을 확인하세요.
     </p>
 
     <footer>
@@ -406,86 +355,6 @@ footer a{color:var(--muted);text-decoration:underline}
     </footer>
   </div>
 </main>
-
-<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-  <div class="bg" data-close></div>
-  <div class="body">
-    <div class="hd">
-      <h2 id="sheetTitle">설정</h2>
-      <button class="x" data-close aria-label="닫기">✕</button>
-    </div>
-    <p class="d">네이버 쇼핑 API를 중계하는 Cloudflare Workers 주소를 넣으면, 검색할 때마다 <b>실시간 최저가와 구매링크</b>가 바로 뜹니다. 주소는 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
-
-    <label for="epInput">Cloudflare Workers 엔드포인트 URL</label>
-    <input id="epInput" type="url" inputmode="url" placeholder="https://price-api.내계정.workers.dev" spellcheck="false">
-    <div class="srow">
-      <button type="button" class="p" id="btnSave">저장</button>
-      <button type="button" id="btnTest">연결 테스트</button>
-      <button type="button" class="q" id="btnClear">연결 해제</button>
-    </div>
-    <p class="stat" id="epStat"></p>
-
-    <details>
-      <summary>워커 코드 보기 (복사해서 붙여넣으면 끝)</summary>
-      <pre id="workerCode">export default {
-  async fetch(request, env) {
-    const cors = {
-      'Access-Control-Allow-Origin': '*',
-      'Content-Type': 'application/json; charset=utf-8'
-    };
-    if (request.method === 'OPTIONS') return new Response(null, { headers: cors });
-
-    const u = new URL(request.url);
-    let query = (u.searchParams.get('query') || '').trim();
-    const link = u.searchParams.get('url');
-
-    // 상품 링크만 넘어오면 페이지 제목(og:title)에서 상품명 추출
-    if (!query && link) {
-      try {
-        const r = await fetch(link, { headers: { 'user-agent': 'Mozilla/5.0' } });
-        const html = await r.text();
-        const m = html.match(/property=["']og:title["'][^>]*content=["']([^"']+)/i)
-               || html.match(/<title[^>]*>([^<]+)/i);
-        if (m) query = m[1].replace(/\s*[|:-].*$/, '').trim();
-      } catch (e) {}
-    }
-    if (!query) {
-      return new Response(JSON.stringify({ error: '상품명을 찾지 못했습니다' }), { status: 422, headers: cors });
-    }
-
-    const api = 'https://openapi.naver.com/v1/search/shop.json?display=30&sort=asc&query='
-              + encodeURIComponent(query);
-    const r = await fetch(api, {
-      headers: {
-        'X-Naver-Client-Id': env.NAVER_CLIENT_ID,
-        'X-Naver-Client-Secret': env.NAVER_CLIENT_SECRET
-      }
-    });
-    if (!r.ok) {
-      return new Response(JSON.stringify({ error: '네이버 API 오류 ' + r.status }), { status: r.status, headers: cors });
-    }
-    const data = await r.json();
-    const items = (data.items || []).map(function (i) {
-      return {
-        title: String(i.title || '').replace(/&lt;[^&gt;]+&gt;/g, ''),
-        link: i.link,
-        price: Number(i.lprice),
-        mall: i.mallName,
-        image: i.image
-      };
-    });
-    return new Response(JSON.stringify({ query: query, items: items }), { headers: cors });
-  }
-};</pre>
-      <button type="button" class="cp" id="btnCopy">코드 복사</button>
-      <p class="tip">1) Cloudflare 계정 → Workers &amp; Pages → Create Worker → 위 코드 붙여넣기<br>
-      2) Settings → Variables에 <b>NAVER_CLIENT_ID</b>, <b>NAVER_CLIENT_SECRET</b> 추가 (네이버 개발자센터 → 사용 API: 검색)<br>
-      3) 배포 후 나온 주소를 위 칸에 넣고 저장 → 연결 테스트</p>
-    </details>
-
-    <p class="tip">아직 연결하지 않아도 화면·버튼은 모두 동작합니다. 그때는 예시 상품 카드로 2.0 화면을 미리 볼 수 있어요.</p>
-  </div>
-</div>
 
 <input type="file" id="photoInput" accept="image/*" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -544,6 +413,8 @@ footer a{color:var(--muted);text-decoration:underline}
     { host: 'aliexpress.us', site: 'aliexpress' }
   ];
   var KEY_PARAMS = ['query', 'q', 'keyword', 'kwd', 'searchTerm', 'search_key', 'SearchText', 'schTxt', 'k'];
+  /* 검색 결과 영역에 바로 띄우는 대표 6곳 */
+  var QUICK_MALLS = ['naver', 'coupang', 'danawa', 'enuri', '11st', 'gmarket'];
 
   /* ───────── 홈쇼핑 특가 바로가기 ───────── */
   var DEALS = [
@@ -559,7 +430,7 @@ footer a{color:var(--muted);text-decoration:underline}
     }
   ];
 
-  /* ───────── 예시 데이터 (가격은 화면 확인용 예시) ───────── */
+  /* ───────── 인기 상품 예시 (가격은 화면 확인용 예시) ───────── */
   var DEMO = [
     {
       keys: ['에어팟프로2', '에어팟프로2세대', 'airpodspro2', '에어팟'],
@@ -618,8 +489,7 @@ footer a{color:var(--muted);text-decoration:underline}
   ];
 
   /* ───────── 상태 ───────── */
-  var LS_EP = 'pca2_endpoint';
-  var state = { query: '', mode: 'demo', items: [], live: false, pname: '', pimg: '', pemoji: '' };
+  var state = { query: '', items: [], pname: '', pimg: '', pemoji: '' };
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -645,8 +515,7 @@ footer a{color:var(--muted);text-decoration:underline}
 
   /* ───────── 쇼핑몰 URL ───────── */
   function mallUrl(id, q) {
-    var s = null;
-    for (var i = 0; i < SITES.length; i++) if (SITES[i].id === id) s = SITES[i];
+    var s = siteById(id);
     if (!s) return '#';
     if (s.app) return s.tpl;
     return s.tpl.replace('{q}', encodeURIComponent(q || ''));
@@ -682,8 +551,13 @@ footer a{color:var(--muted);text-decoration:underline}
     }
     return { site: site, q: q, host: host };
   }
+  function shortLabel(q) {
+    var s = String(q).replace(/\([^)]*\)|\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
+    if (s.length > 16) s = s.slice(0, 16).replace(/[\s·,\-]+$/, '') + '…';
+    return s || String(q).slice(0, 12);
+  }
 
-  /* ───────── 렌더: 상단 예시 칩 ───────── */
+  /* ───────── 렌더: 상단 인기 상품 칩 ───────── */
   function renderChips() {
     var box = $('#chips');
     box.innerHTML = DEMO.map(function (d) {
@@ -711,13 +585,8 @@ footer a{color:var(--muted);text-decoration:underline}
     }).join('');
     $('#globalQ').textContent = q ? ('"' + shortLabel(q) + '"로 바로 검색') : '관부가세 별도';
   }
-  function shortLabel(q) {
-    var s = String(q).replace(/\([^)]*\)|\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
-    if (s.length > 16) s = s.slice(0, 16).replace(/[\s·,\-]+$/, '') + '…';
-    return s || String(q).slice(0, 12);
-  }
 
-  /* ───────── 렌더: 특가·홈쇼핑·쿠폰 · 당근 ───────── */
+  /* ───────── 렌더: 특가·홈쇼핑 · 당근 ───────── */
   function dealQuery(q) {
     var s = String(q || '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim();
     return s || String(q || '').replace(/\s+/g, ' ').trim();
@@ -774,6 +643,12 @@ footer a{color:var(--muted);text-decoration:underline}
         '<span class="ms">' + sub + ' ↗</span></a>';
     }).join('');
   }
+  function updateShortcuts(q) {
+    renderGlobals(q);
+    renderMalls(q);
+    renderDeals(q);
+    renderUsed(q);
+  }
 
   /* ───────── 렌더: 결과 ───────── */
   function thumbHTML(item) {
@@ -783,7 +658,7 @@ footer a{color:var(--muted);text-decoration:underline}
     return '<span aria-hidden="true">' + (item.emoji || '🛍️') + '</span>';
   }
 
-  /* ───────── 상품 요약 카드 (상품 이미지 + 최저가) ───────── */
+  /* ───────── 상품 요약 카드 (상품 이미지 + 최저가 예시) ───────── */
   function renderProductCard() {
     var box = $('#pcard');
     if (!box) return;
@@ -801,10 +676,10 @@ footer a{color:var(--muted);text-decoration:underline}
     box.innerHTML =
       '<div class="pimg"></div>' +
       '<div class="pmeta">' +
-        '<span class="plabel">비교 상품</span>' +
+        '<span class="plabel">인기 상품 예시</span>' +
         '<div class="pname">' + esc(name) + '</div>' +
         '<div class="pbest">최저 <strong>' + won(best.price) + '</strong><span class="pw">원</span>' +
-          '<span>· ' + esc(best.mall) + (state.mode === 'demo' ? ' (예시)' : '') + '</span></div>' +
+          '<span>· ' + esc(best.mall) + ' (예시)</span></div>' +
       '</div>';
 
     var slot = box.querySelector('.pimg');
@@ -843,7 +718,7 @@ footer a{color:var(--muted);text-decoration:underline}
     box.innerHTML = sorted.map(function (it, i) {
       var best = i === 0;
       var hot = basis.length > 1 && basis[i] > 0 && basis[i] <= hotCut;
-      var demoTip = typeof it.ship === 'number'
+      var deliv = typeof it.ship === 'number'
         ? (it.ship === 0 ? '배송비 무료' : ('배송비 ' + won(it.ship) + '원 · 총 ' + won(it.price + it.ship) + '원'))
         : '배송비 몰에서 확인';
       return '<article class="card' + (best ? ' best' : '') + '">' +
@@ -851,33 +726,21 @@ footer a{color:var(--muted);text-decoration:underline}
         '<div class="info">' +
           '<div class="mall"><span class="nm">' + esc(it.mall) + '</span>' +
             (best ? '<span class="tag best">최저가</span>' : '') +
-            (state.mode === 'demo' ? '<span class="tag demo">예시</span>' : '') +
+            '<span class="tag demo">예시</span>' +
           '</div>' +
           '<div class="price"><span class="pn">' + won(it.price) + '<span class="w">원</span></span>' +
             (hot ? '<span class="tag hot">🔥 특가</span>' : '') +
           '</div>' +
-          '<div class="deliv">' + esc(demoTip) + '</div>' +
+          '<div class="deliv">' + esc(deliv) + '</div>' +
         '</div>' +
-        '<a class="buy" href="' + esc(it.link) + '" target="_blank" rel="noopener nofollow sponsored">구매하기' +
+        '<a class="buy" href="' + esc(it.link) + '" target="_blank" rel="noopener nofollow sponsored">최저가 확인' +
           '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>' +
       '</article>';
     }).join('');
 
     var legend = ' · <b>🔥 특가</b>는 이 목록 평균가보다 5% 이상 저렴한 상품에 자동으로 붙습니다.';
-    $('#resCnt').textContent = sorted.length + '곳';
-    $('#resNote').innerHTML = (state.mode === 'demo'
-      ? '표시된 가격은 <b>화면 확인용 예시</b>이며 실제 판매가가 아닙니다. 실제 최저가는 ⚙️ 설정에서 네이버 API를 연결하면 바로 표시됩니다.'
-      : '네이버 쇼핑 검색 결과를 가격이 낮은 순으로 정렬했습니다. 배송비·쿠폰에 따라 실제 결제 금액은 달라질 수 있습니다.') + legend;
-  }
-
-  function showSkeleton() {
-    $('#resTitle').innerHTML = '가격 불러오는 중…';
-    $('#resCnt').textContent = '';
-    $('#resNote').textContent = '';
-    $('#cards').innerHTML =
-      '<div class="skel"><div class="b b1"></div><div><div class="b b2"></div><div class="b b3"></div></div></div>' +
-      '<div class="skel"><div class="b b1"></div><div><div class="b b2"></div><div class="b b3"></div></div></div>' +
-      '<div class="skel"><div class="b b1"></div><div><div class="b b2"></div><div class="b b3"></div></div></div>';
+    $('#resCnt').textContent = sorted.length + '곳 · 예시';
+    $('#resNote').innerHTML = '표시된 가격은 <b>화면 확인용 예시</b>이며 실제 판매가가 아닙니다. 실제 가격은 각 쇼핑몰에서 확인하세요.' + legend;
   }
 
   function showEmpty(title, desc, actionsHTML) {
@@ -890,24 +753,7 @@ footer a{color:var(--muted);text-decoration:underline}
     $('#resNote').textContent = '';
   }
 
-  /* ───────── 모드 표시 ───────── */
-  function endpoint() {
-    try { return localStorage.getItem(LS_EP) || ''; } catch (e) { return ''; }
-  }
-  function renderMode() {
-    var ep = endpoint();
-    var bar = $('#modeBar');
-    bar.classList.toggle('live', !!ep);
-    $('#modeTxt').textContent = ep
-      ? '실시간 · 네이버 쇼핑 API 연결됨'
-      : '현재 예시 화면 · 네이버 API 연결 전';
-    $('#modeBtn').textContent = ep ? '설정' : '연결하기';
-    $('#fine').innerHTML = ep
-      ? '<b>가격은 네이버 쇼핑 API 실시간 검색 결과</b>입니다. 쇼핑몰 가격·재고는 수시로 변하니 구매 전 해당 몰에서 최종 금액을 확인하세요. 아마존·테무·알리 가격은 각 사이트에서 직접 확인됩니다.'
-      : '<b>화면에 보이는 가격은 예시</b>입니다. 실제 판매가가 아니며, ⚙️에서 네이버 쇼핑 API를 연결하면 실시간 최저가로 바뀝니다. 쇼핑몰 가격·재고는 수시로 변하니 구매 전 해당 몰에서 최종 금액을 확인하세요.';
-  }
-
-  /* ───────── 검색 ───────── */
+  /* ───────── 검색 결과: 인기 상품 예시 / 바로 검색 ───────── */
   function matchDemo(q) {
     var n = norm(q);
     if (!n) return null;
@@ -925,15 +771,14 @@ footer a{color:var(--muted);text-decoration:underline}
 
   function demoItems(d, q) {
     return d.items.map(function (it) {
-      var site = null;
-      SITES.forEach(function (s) { if (s.name === it.mall) site = s; });
+      var site = siteById(guessSiteId(it.mall));
       return {
         mall: it.mall,
         price: it.price,
         ship: it.ship,
         emoji: d.emoji,
         image: d.img || '',
-        link: mallUrl(site ? site.id : guessSiteId(it.mall), q || d.name)
+        link: mallUrl(site ? site.id : 'naver', q || d.name)
       };
     });
   }
@@ -942,178 +787,85 @@ footer a{color:var(--muted);text-decoration:underline}
     return map[name] || 'naver';
   }
 
-  function setDemo(query, demo) {
-    state.mode = 'demo';
-    state.query = query;
-    state.items = demo ? demoItems(demo, query) : [];
-    state.pname = demo ? demo.name : '';
-    state.pimg = demo ? (demo.img || '') : '';
-    state.pemoji = demo ? (demo.emoji || '') : '';
-    $('#resTitle').innerHTML = demo
-      ? '<span class="q">' + esc(demo.name) + '</span> 비교 결과'
-      : '최저가 비교';
-    if (demo) renderResults();
-    renderGlobals(demo ? demo.name : query);
-    renderMalls(demo ? demo.name : query);
-    renderDeals(demo ? demo.name : query);
-    renderUsed(demo ? demo.name : query);
+  /* 인기 상품 예시 카드 + 현재 검색어로 여는 바로가기 */
+  function showDemo(demo, q) {
+    var kw = String(q || demo.name).replace(/\s+/g, ' ').trim();
+    state.query = demo.name;
+    state.items = demoItems(demo, kw);
+    state.pname = demo.name;
+    state.pimg = demo.img || '';
+    state.pemoji = demo.emoji || '';
+    $('#resTitle').textContent = '인기 상품 예시';
+    renderResults();
+    updateShortcuts(kw);
   }
 
-  async function fetchLive(params) {
-    var ep = endpoint();
-    var u;
-    try { u = new URL(ep); } catch (e) { throw new Error('엔드포인트 주소 형식이 올바르지 않습니다.'); }
-    if (params.query) u.searchParams.set('query', params.query);
-    if (params.link) u.searchParams.set('url', params.link);
+  /* 예시에 없는 검색어: 가격을 지어내지 않고, 그 검색어로 바로 여는 버튼만 보여준다 */
+  function showSearch(q) {
+    state.query = q;
+    state.items = [];
+    state.pname = ''; state.pimg = ''; state.pemoji = '';
+    $('#pcard').hidden = true;
+    $('#pcard').innerHTML = '';
+    $('#resTitle').innerHTML = '<span class="q">' + esc(shortLabel(q)) + '</span> 바로 검색';
+    $('#resCnt').textContent = '6곳';
+    $('#cards').innerHTML = QUICK_MALLS.map(function (id) {
+      var s = siteById(id);
+      return '<a class="mallbtn" href="' + esc(mallUrl(id, q)) + '" target="_blank" rel="noopener">' +
+        '<span class="mn"><b>' + esc(s.name) + '</b></span>' +
+        '<span class="ms">"' + esc(shortLabel(q)) + '" 검색 ↗</span></a>';
+    }).join('') +
+      '<button type="button" class="mallbtn allbtn" id="openMalls">국내 쇼핑몰 23곳 전체 보기</button>';
+    $('#resNote').innerHTML = '아래 버튼을 누르면 <b>' + esc(q) + '</b> 검색 결과가 새 창으로 열립니다. 가격·배송비·쿠폰은 각 쇼핑몰에서 바로 확인하세요.';
+    var om = $('#openMalls');
+    if (om) om.addEventListener('click', function () {
+      var panel = $('#mallPanel');
+      if (panel) { panel.open = true; panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+    updateShortcuts(q);
+  }
 
-    var ctrl = new AbortController();
-    var timer = setTimeout(function () { ctrl.abort(); }, 15000);
-    var res;
-    try {
-      res = await fetch(u.toString(), { signal: ctrl.signal, headers: { Accept: 'application/json' } });
-    } catch (e) {
-      clearTimeout(timer);
-      throw new Error(e && e.name === 'AbortError' ? '응답이 15초 안에 오지 않았습니다.' : '네트워크 오류 — 주소와 CORS 설정을 확인하세요.');
-    }
-    clearTimeout(timer);
-
-    var data = null;
-    try { data = await res.json(); } catch (e) { data = null; }
-    if (!res.ok) throw new Error((data && data.error) || ('서버 오류 ' + res.status));
-    var raw = (data && data.items) || [];
-    var items = raw.map(function (i) {
-      var rawPrice = i.price != null ? i.price : i.lprice;
-      // 원화가 아닌 값(달러·엔 표기)이 섞여 들어오면 순위가 뒤틀리므로 제외
-      if (typeof rawPrice === 'string' && /[a-z$€¥£]/i.test(rawPrice)) return null;
-      var price = Number(rawPrice);
-      return {
-        title: String(i.title || '').replace(/<[^>]+>/g, ''),
-        mall: i.mall || i.mallName || '쇼핑몰',
-        price: price,
-        ship: typeof i.shipping === 'number' ? i.shipping : undefined,
-        image: i.image || '',
-        link: i.link
-      };
-    }).filter(function (i) { return i && i.price > 0 && i.link; });
-
-    return { query: (data && data.query) || params.query || '', items: items };
+  function clearPhotoPreview() {
+    var box = $('#photoBox');
+    if (box) box.hidden = true;
+    var img = $('#photoImg');
+    if (img) img.removeAttribute('src');
   }
 
   async function doSearch(raw) {
     var text = String(raw == null ? $('#q').value : raw).trim();
     if (!text) { toast('상품명이나 링크를 넣어 주세요'); $('#q').focus(); return; }
 
-    var ep = endpoint();
     var link = isUrl(text) ? text : '';
     var info = link ? parseLink(link) : null;
-    var keyword = info ? info.q : text;
-    var siteName = info && info.site ? (siteById(info.site) || {}).name || info.host : '';
+    var keyword = info ? info.q : '';
+    var siteName = info && (info.site ? (siteById(info.site) || {}).name || info.host : info.host) || '';
 
-    // 1) 실시간 모드
-    if (ep) {
-      if (!link && !keyword) { return; }
-      if (link && !keyword) {
-        // 상품명을 URL에서 못 뽑았을 때: 워커가 페이지 제목으로 찾아봄
-        showSkeleton();
-        $('#resTitle').innerHTML = esc(siteName || '상품 링크') + ' 분석 중…';
-        try {
-          var r0 = await fetchLive({ link: link });
-          if (!r0.items.length) throw new Error('결과 없음');
-          finishLive(r0);
-        } catch (e) {
-          state.mode = 'live';
-          state.query = '';
-          $('#resTitle').textContent = '링크에서 상품명을 찾지 못했어요';
-          showEmpty('상품명을 함께 넣어 주세요',
-            esc(siteName || '이 링크') + ' 주소에는 상품명이 들어 있지 않습니다. 상품 이름을 검색어로 넣으면 바로 가격을 비교해 드릴게요.',
-            '<button type="button" class="primary" id="goType">상품명 입력하기</button>' +
-            '<a href="' + esc(link) + '" target="_blank" rel="noopener">링크 열기</a>');
-          bindGoType();
-          return;
-        }
-        return;
-      }
-      showSkeleton();
-      $('#resTitle').innerHTML = '<span class="q">' + esc(keyword) + '</span> 가격 비교 중…';
-      try {
-        var r = await fetchLive({ query: keyword });
-        finishLive(r);
-      } catch (e) {
-        state.mode = 'live';
-        state.query = keyword;
-        $('#resTitle').textContent = '실시간 가격을 못 불러왔어요';
-        showEmpty('연결을 확인해 주세요', esc(e.message || '알 수 없는 오류') +
-          '<br>아래에서 바로 검색해 볼 수는 있습니다.',
-          '<a class="primary" href="' + esc(mallUrl('naver', keyword)) + '" target="_blank" rel="noopener">네이버쇼핑에서 검색</a>' +
-          '<button type="button" id="goSettings2">설정 열기</button>');
-        $('#goSettings2').addEventListener('click', openSheet);
-        renderGlobals(keyword);
-        renderMalls(keyword);
-        renderDeals(keyword);
-        renderUsed(keyword);
-        return;
-      }
+    clearPhotoPreview();
+
+    // 링크인데 상품명을 못 찾은 경우
+    if (link && !keyword) {
+      state.query = '';
+      state.items = [];
+      state.pname = ''; state.pimg = ''; state.pemoji = '';
+      $('#resTitle').textContent = '링크에서 상품명을 찾지 못했어요';
+      showEmpty('상품명을 함께 넣어 주세요',
+        esc(siteName || '이 링크') + ' 주소에는 상품명이 들어 있지 않습니다. 상품 이름을 검색어로 넣으면 바로 비교할 수 있어요.',
+        '<button type="button" class="primary" id="goType">상품명 입력하기</button>' +
+        '<a href="' + esc(link) + '" target="_blank" rel="noopener">링크 열기</a>');
+      bindGoType();
+      updateShortcuts('');
       return;
     }
 
-    // 2) 예시 모드
-    var demo = matchDemo(keyword || text);
+    var q = keyword || text;
+    var demo = matchDemo(q);
     if (demo) {
-      setDemo(demo.name, demo);
-      // 결과 카드는 예시 상품명으로 보여주되, 바로가기 링크는 사용자가 입력한 검색어 그대로 전달
-      var typed = String(keyword || text).replace(/\s+/g, ' ').trim();
-      if (typed && norm(typed) !== norm(demo.name)) {
-        renderGlobals(typed);
-        renderMalls(typed);
-        renderDeals(typed);
-        renderUsed(typed);
-      }
-      if (link) toast(siteName + ' 링크에서 "' + keyword + '" 검색어를 찾았어요');
-      return;
-    }
-
-    state.mode = 'demo';
-    state.query = keyword || text;
-    renderGlobals(state.query);
-    renderMalls(state.query);
-    renderDeals(state.query);
-    renderUsed(state.query);
-    $('#resTitle').innerHTML = '<span class="q">' + esc(state.query) + '</span>';
-    if (link) {
-      showEmpty('링크는 인식했어요 · ' + (siteName || info.host),
-        '주소에는 상품명이 들어 있지 않아 가격을 바로 비교할 수 없습니다. 상품 이름을 넣거나, 아래 쇼핑몰에서 직접 확인해 보세요.',
-        '<a class="primary" href="' + esc(mallUrl(info.site || 'naver', '')) + '" target="_blank" rel="noopener">' + esc(siteName || '쇼핑몰') + ' 열기</a>' +
-        '<button type="button" id="goType">상품명 입력하기</button>');
+      showDemo(demo, q);
     } else {
-      showEmpty('예시 화면에서는 인기 상품만 보여드려요',
-        '<b>' + esc(state.query) + '</b>의 실제 가격은 네이버 쇼핑 API를 연결하면 바로 뜹니다. 그전에는 아래 쇼핑몰에서 직접 검색해 보세요.',
-        '<a class="primary" href="' + esc(mallUrl('naver', state.query)) + '" target="_blank" rel="noopener">네이버쇼핑에서 검색</a>' +
-        '<button type="button" id="goSettings2">API 연결하기</button>');
-      var gs = $('#goSettings2');
-      if (gs) gs.addEventListener('click', openSheet);
+      showSearch(q);
     }
-    bindGoType();
-  }
-
-  function finishLive(r) {
-    state.mode = 'live';
-    state.query = r.query || '';
-    state.items = r.items;
-    var best = r.items.slice().sort(function (a, b) { return a.price - b.price; })[0];
-    state.pname = state.query || (best && best.title) || '';
-    state.pimg = (best && best.image) || '';
-    state.pemoji = '🛍️';
-    $('#resTitle').innerHTML = '<span class="q">' + esc(state.query) + '</span> 최저가 비교';
-    if (!r.items.length) {
-      showEmpty('검색 결과가 없어요', '상품명을 조금 더 짧게 바꿔 보세요. 예: "에어팟 프로 2" 대신 "에어팟 프로"',
-        '<a class="primary" href="' + esc(mallUrl('naver', state.query)) + '" target="_blank" rel="noopener">네이버쇼핑에서 검색</a>');
-    } else {
-      renderResults();
-    }
-    renderGlobals(state.query);
-    renderMalls(state.query);
-    renderDeals(state.query);
-    renderUsed(state.query);
+    if (link) toast((siteName || '링크') + '에서 "' + shortLabel(q) + '" 검색어를 찾았어요');
   }
 
   function bindGoType() {
@@ -1141,10 +893,11 @@ footer a{color:var(--muted);text-decoration:underline}
     reader.readAsDataURL(file);
   }
 
-  /* 사진을 올렸을 때: 결과 영역에 미리보기를 두고, 관계없는 예시 결과는 지운다 */
+  /* 사진을 올렸을 때: 미리보기를 두고, 관계없는 예시 결과는 지운다 */
   function showPhotoState() {
     $('#pcard').hidden = true;
     $('#pcard').innerHTML = '';
+    state.query = '';
     state.items = [];
     state.pname = '';
     state.pimg = '';
@@ -1152,86 +905,17 @@ footer a{color:var(--muted);text-decoration:underline}
     $('#resCnt').textContent = '';
     $('#resNote').textContent = '';
     $('#cards').innerHTML = '<div class="empty"><div class="ic">📷</div><h3>사진을 불러왔어요</h3>' +
-      '<p>구글 렌즈로 상품명을 확인한 뒤 검색어로 넣으면, 이 사진과 함께 국내 쇼핑몰 최저가를 비교해 드립니다.</p>' +
+      '<p>사진에서 상품명을 알아내지는 못해요. 구글 렌즈로 상품명을 확인한 뒤 검색어로 넣으면 23개 쇼핑몰에서 바로 비교할 수 있습니다.</p>' +
       '<div class="row"><a class="primary" href="https://lens.google.com/" target="_blank" rel="noopener">구글 렌즈로 찾기</a>' +
       '<button type="button" id="goType">상품명 입력하기</button></div></div>';
     bindGoType();
-  }
-
-  /* ───────── 설정 시트 ───────── */
-  function openSheet() {
-    $('#epInput').value = endpoint();
-    $('#sheet').hidden = false;
-    document.body.style.overflow = 'hidden';
-  }
-  function closeSheet() {
-    $('#sheet').hidden = true;
-    document.body.style.overflow = '';
-  }
-  function setStat(msg, kind) {
-    var el = $('#epStat');
-    el.textContent = msg;
-    el.className = 'stat on' + (kind ? ' ' + kind : '');
-  }
-
-  function saveEndpoint(silent) {
-    var v = $('#epInput').value.trim();
-    if (v && !/^https?:\/\//i.test(v)) v = 'https://' + v;
-    if (v) {
-      try { new URL(v); } catch (e) { setStat('주소 형식이 올바르지 않습니다.', 'err'); return false; }
-    }
-    try {
-      if (v) localStorage.setItem(LS_EP, v.replace(/\/+$/, ''));
-      else localStorage.removeItem(LS_EP);
-    } catch (e) {
-      setStat('이 브라우저에서 저장이 막혀 있습니다 (시크릿 모드).', 'err');
-      return false;
-    }
-    renderMode();
-    if (!silent) {
-      setStat(v ? '저장했습니다. \'연결 테스트\'로 응답을 확인해 보세요.' : '연결을 해제했습니다. 예시 화면으로 돌아갑니다.', 'ok');
-      if (state.query) doSearch(state.query);
-      else setDemo(DEMO[0].name, DEMO[0]);
-    }
-    return true;
-  }
-
-  async function testEndpoint() {
-    var v = $('#epInput').value.trim();
-    if (!v) { setStat('주소를 먼저 넣어 주세요.', 'err'); return; }
-    if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
-    var prev = endpoint();
-    try { localStorage.setItem(LS_EP, v.replace(/\/+$/, '')); } catch (e) {}
-    setStat('확인 중…');
-    try {
-      var r = await fetchLive({ query: '에어팟' });
-      if (!r.items.length) throw new Error('응답은 왔지만 상품이 0개입니다.');
-      setStat('연결 성공 · 테스트 검색에서 상품 ' + r.items.length + '개를 받았습니다.', 'ok');
-      renderMode();
-    } catch (e) {
-      setStat('실패: ' + (e.message || '알 수 없는 오류'), 'err');
-      try {
-        if (prev) localStorage.setItem(LS_EP, prev); else localStorage.removeItem(LS_EP);
-      } catch (e2) {}
-    }
-  }
-
-  async function copyWorker() {
-    var txt = $('#workerCode').textContent;
-    try {
-      await navigator.clipboard.writeText(txt);
-      toast('워커 코드를 복사했어요');
-    } catch (e) {
-      toast('복사가 막혀 있어요 — 코드를 길게 눌러 복사해 주세요');
-    }
   }
 
   /* ───────── 초기화 ───────── */
   function init() {
     renderChips();
     renderCats();
-    renderMode();
-    setDemo(DEMO[0].name, DEMO[0]);
+    showDemo(DEMO[0], DEMO[0].name);
 
     $('#searchForm').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -1243,27 +927,13 @@ footer a{color:var(--muted);text-decoration:underline}
       e.target.value = '';
     });
     $('#photoDel').addEventListener('click', function () {
-      $('#photoBox').hidden = true;
-      $('#photoImg').removeAttribute('src');
-      if (!state.items.length) setDemo(DEMO[0].name, DEMO[0]);
+      clearPhotoPreview();
+      showDemo(DEMO[0], DEMO[0].name);
     });
     $('#photoName').addEventListener('click', function () {
       $('#q').focus();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-
-    $('#btnSettings').addEventListener('click', openSheet);
-    $('#modeBtn').addEventListener('click', openSheet);
-    $$('[data-close]').forEach(function (b) { b.addEventListener('click', closeSheet); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet(); });
-
-    $('#btnSave').addEventListener('click', function () { saveEndpoint(false); });
-    $('#btnTest').addEventListener('click', testEndpoint);
-    $('#btnClear').addEventListener('click', function () {
-      $('#epInput').value = '';
-      saveEndpoint(false);
-    });
-    $('#btnCopy').addEventListener('click', copyWorker);
 
     // 링크를 붙여넣으면 자동 인식 안내
     $('#q').addEventListener('paste', function () {
@@ -1272,7 +942,7 @@ footer a{color:var(--muted);text-decoration:underline}
         if (isUrl(v)) {
           var inf = parseLink(v);
           var nm = inf.site ? (siteById(inf.site) || {}).name || inf.host : inf.host;
-          toast(nm + ' 링크 인식 · 검색을 누르면 비교합니다');
+          toast(nm + ' 링크 인식 · 검색을 누르면 바로 비교합니다');
         }
       }, 40);
     });
@@ -1281,6 +951,7 @@ footer a{color:var(--muted);text-decoration:underline}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
 </script>
 </body>
 </html>
