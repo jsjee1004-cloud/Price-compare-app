@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>가격비교 2.0 — 검색 한 번으로 국내 최저가·구매링크</title>
-<meta name="description" content="상품명이나 상품 링크 하나만 넣으면 국내 쇼핑몰 23곳과 홈쇼핑 4곳, 당근 중고, 아마존·테무·알리익스프레스 검색을 한 화면에서 바로 열어 주는 무료 가격비교 웹앱입니다. 회원가입 없이 0원으로 씁니다."
-<meta name="keywords" content="가격비교, 최저가, 네이버쇼핑, 쿠팡, 11번가, G마켓, 다나와, 에누리, 당근 중고, 토스쇼핑, 아마존 직구, 테무, 알리익스프레스">
+<title>가격비교 2.0 — 쇼핑 최저가·항공권·기차버스 한 번에</title>
+<meta name="description" content="상품명 하나로 국내 쇼핑몰 23곳·패션 전문몰·홈쇼핑·당근·아마존 검색을 한 화면에서 열고, 항공권 가격비교·예약처·항공사 공식 예매와 KTX·SRT·고속버스 예매처까지 한 번에 여는 무료 웹앱입니다. 회원가입 없이 0원으로 씁니다.">
+<meta name="keywords" content="가격비교, 최저가, 네이버쇼핑, 쿠팡, 11번가, G마켓, 다나와, 무신사, 지그재그, 29CM, 크림, 항공권 비교, 스카이스캐너, 네이버 항공권, KTX 예매, SRT, 고속버스 예매">
 <meta name="robots" content="index,follow">
 <meta name="author" content="jsjee1004-cloud">
 <meta name="theme-color" content="#4338ca">
 <link rel="canonical" href="https://jsjee1004-cloud.github.io/Price-compare-app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="가격비교 2.0">
-<meta property="og:title" content="가격비교 2.0 — 검색 한 번으로 국내 최저가·구매링크">
-<meta property="og:description" content="상품명 또는 상품 링크 하나로 국내 쇼핑몰 23곳·홈쇼핑·당근·아마존 검색을 한 번에. 무료, 회원가입 없음.">
+<meta property="og:title" content="가격비교 2.0 — 쇼핑 최저가·항공권·기차버스 한 번에">
+<meta property="og:description" content="상품·항공권·기차·버스까지, 검색 한 번으로 공식 최저가·예매처를 여는 무료 웹앱. 회원가입 없음.">
 <meta property="og:url" content="https://jsjee1004-cloud.github.io/Price-compare-app/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="가격비교 2.0 — 검색 한 번으로 최저가">
-<meta name="twitter:description" content="상품명·링크·사진 하나로 국내 23개 몰·홈쇼핑·당근·아마존 검색">
+<meta name="twitter:title" content="가격비교 2.0 — 쇼핑·항공권·기차버스">
+<meta name="twitter:description" content="상품명 하나로 국내 23개 몰·패션몰·항공권·기차버스 예매처까지">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234338ca'/%3E%3Cpath d='M20 26h24M24 34h16M28 42h8' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -29,16 +29,14 @@
   "applicationCategory": "ShoppingApplication",
   "operatingSystem": "Web",
   "inLanguage": "ko",
-  "description": "상품명·상품 링크·사진 하나로 국내 쇼핑몰 23곳과 홈쇼핑·당근·해외직구 검색을 바로 여는 무료 가격비교 웹앱.",
+  "description": "상품명·항공권·기차·버스 검색을 한 화면에서 각 공식 사이트의 검색·예매 페이지로 연결하는 무료 웹앱.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
   "featureList": [
     "통합 검색바 하나로 검색어·상품 링크·사진 입력",
-    "검색어 그대로 국내 쇼핑몰 23곳 검색 결과 열기",
+    "검색어 그대로 국내 쇼핑몰 23곳·패션 전문몰 검색 결과 열기",
     "평균가 대비 5% 이상 저렴한 상품의 🔥 특가 자동 배지",
-    "인기 상품 4종의 예시 카드로 최저가 비교 화면 미리보기",
-    "검색어 그대로 열리는 홈쇼핑(GS SHOP·현대Hmall·CJ온스타일·롯데홈쇼핑) 특가 검색",
-    "당근마켓 중고 매물 바로가기",
-    "아마존 US·테무·알리익스프레스 해외직구 바로가기"
+    "왕복·편도 항공권을 가격비교 사이트·예약처·항공사 공식 페이지에서 바로 검색",
+    "KTX·SRT·고속버스·시외버스 공식 예매처 바로가기"
   ]
 }
 </script>
@@ -60,7 +58,7 @@ body{
 }
 img,svg{max-width:100%;display:block}
 [hidden]{display:none !important}
-input,button,textarea{font:inherit;color:inherit;max-width:100%}
+input,button,textarea,select{font:inherit;color:inherit;max-width:100%}
 button{cursor:pointer;border:0;background:none;padding:0}
 a{color:var(--brand-d);text-decoration:none}
 h1,h2,h3,p{margin:0}
@@ -68,11 +66,27 @@ h1,h2,h3,p{margin:0}
 
 /* ── 상단 ── */
 .top{background:#fff;padding:calc(12px + env(safe-area-inset-top)) 0 14px;border-bottom:1px solid var(--line2)}
-.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
 .logo{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:16px;color:var(--ink);letter-spacing:-.02em}
 .logo .mark{width:28px;height:28px;border-radius:9px;background:var(--brand);display:grid;place-items:center}
 .logo .mark svg{width:16px;height:16px;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round}
 .logo .v{font-size:10.5px;font-weight:700;color:var(--brand);background:var(--brand-t);border-radius:6px;padding:2px 5px;letter-spacing:0}
+
+/* ── 모드 탭 ── */
+.tabbar{
+  position:sticky;top:0;z-index:30;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px;
+  box-shadow:0 8px 18px -18px rgba(16,24,40,.7);
+  margin:0 0 14px;
+}
+.tab{
+  font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink2);
+  border-radius:10px;padding:9px 2px;text-align:center;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+}
+.tab.on{background:var(--brand);color:#fff}
+.tab:active{background:var(--brand-t2);color:var(--brand-d)}
 
 h1{font-size:22px;line-height:1.3;font-weight:800;letter-spacing:-.035em;margin:0 0 3px}
 h1 em{font-style:normal;color:var(--brand)}
@@ -88,12 +102,18 @@ h1 em{font-style:normal;color:var(--brand)}
 .go{width:44px;height:44px;border-radius:12px;background:var(--brand);display:grid;place-items:center;flex:none}
 .go svg{width:21px;height:21px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .go:active{background:var(--brand-d)}
-.hint{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin:8px 2px 0}
+.hint{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:8px 2px 0}
 .hint b{font-weight:600;color:var(--ink2)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .chip{font-size:12.5px;font-weight:600;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 11px;white-space:nowrap}
 .chip:active{border-color:var(--brand);color:var(--brand)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .chipslbl{font-size:11.5px;font-weight:700;color:var(--muted);margin:12px 2px 0;letter-spacing:-.01em}
+
+/* ── 검색어 배지 ── */
+.qbadge{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--brand-t);border:1px solid var(--brand-t2);border-radius:12px;padding:9px 11px;margin:0 0 11px;font-size:12px;color:var(--brand-d);font-weight:700;letter-spacing:-.01em}
+.qbadge .qt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qbadge b{font-weight:800}
 
 /* ── 사진 미리보기 ── */
 .photo{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:12px}
@@ -107,8 +127,8 @@ h1 em{font-style:normal;color:var(--brand)}
 
 /* ── 결과 ── */
 .sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:0 2px 10px}
-.sechead h2{font-size:17px;font-weight:800;letter-spacing:-.02em;min-width:0}
-.sechead h2 .q{color:var(--brand)}
+.sechead h2{font-size:16.5px;font-weight:800;letter-spacing:-.02em;min-width:0;line-height:1.3}
+.sechead h2 .q{color:var(--brand);overflow-wrap:anywhere}
 .sechead .cnt{font-size:12px;color:var(--muted);flex:none}
 
 .cards{display:flex;flex-direction:column;gap:9px}
@@ -117,7 +137,7 @@ h1 em{font-style:normal;color:var(--brand)}
 .thumb{width:56px;height:56px;border-radius:13px;overflow:hidden;background:#fff;border:1px solid var(--line2);display:grid;place-items:center;font-size:26px;flex:none}
 .thumb img{width:100%;height:100%;object-fit:contain;padding:2px}
 
-/* ── 비교 상품 요약 (상품 이미지) ── */
+/* ── 비교 상품 요약 ── */
 .pcard{display:grid;grid-template-columns:84px minmax(0,1fr);gap:13px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:10px}
 .pcard .pimg{width:84px;height:84px;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line2);display:grid;place-items:center;flex:none;font-size:34px}
 .pcard .pimg img{width:100%;height:100%;object-fit:contain;padding:5px}
@@ -127,9 +147,6 @@ h1 em{font-style:normal;color:var(--brand)}
 .pcard .pbest{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:5px}
 .pcard .pbest strong{font-size:15px;font-weight:800;color:var(--brand);letter-spacing:-.02em}
 .pcard .pbest .pw{font-size:11px;font-weight:700;margin-left:-2px}
-.pcard .pacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.pcard .pacts a,.pcard .pacts button{font-size:12px;font-weight:700;padding:6px 10px;border-radius:9px;border:1px solid var(--line);color:var(--ink2);background:#fff}
-.pcard .pacts a.primary{background:var(--brand);border-color:var(--brand);color:#fff}
 @media (min-width:420px){
   .pcard{grid-template-columns:96px minmax(0,1fr)}
   .pcard .pimg{width:96px;height:96px}
@@ -160,7 +177,7 @@ h1 em{font-style:normal;color:var(--brand)}
 .empty .row a,.empty .row button{font-size:12.5px;font-weight:700;padding:8px 11px;border-radius:10px;border:1px solid var(--line);color:var(--ink2);background:#fff}
 .empty .row .primary{background:var(--brand);border-color:var(--brand);color:#fff}
 
-/* ── 특가 · 홈쇼핑 · 쿠폰 ── */
+/* ── 특가 · 홈쇼핑 ── */
 .sec{margin-top:22px}
 .dealnote{display:flex;gap:6px;align-items:flex-start;font-size:11.5px;line-height:1.5;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin:0 0 11px}
 .dealnote b{font-weight:700;color:var(--brand-d)}
@@ -190,7 +207,7 @@ h1 em{font-style:normal;color:var(--brand)}
 .uc-btn svg{width:12px;height:12px;flex:none;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 
 /* ── 해외직구 ── */
-.seclabel{display:flex;align-items:center;gap:7px;margin:0 2px 9px}
+.seclabel{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 2px 9px}
 .seclabel h2{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
 .seclabel span{font-size:11.5px;color:var(--muted);font-weight:500}
 .globals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -221,7 +238,50 @@ h1 em{font-style:normal;color:var(--brand)}
 .mallbtn .mb{font-size:9.5px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:4px;padding:1px 3px;white-space:nowrap;flex:none}
 .mallbtn .ms{font-size:10.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .quickgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.qgroup+.qgroup{margin-top:13px}
 .mallbtn.allbtn{display:block;width:100%;margin-top:7px;text-align:center;font-size:12.5px;font-weight:700;color:var(--brand-d);background:var(--brand-t);border-color:var(--brand-t2);padding:11px}
+
+/* ── 항공권 폼 ── */
+.fcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--line2);border-radius:12px;padding:4px;margin-bottom:10px}
+.seg button{font-size:13px;font-weight:800;color:var(--ink2);padding:8px 4px;border-radius:9px}
+.seg button.on{background:#fff;color:var(--brand);box-shadow:0 1px 5px rgba(16,24,40,.13)}
+.frow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.frow.one{grid-template-columns:minmax(0,1fr)}
+.fld{display:block;border:1.5px solid var(--line);border-radius:12px;padding:7px 10px;min-width:0;background:#fff}
+.fld:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-t)}
+.fld .lb{display:block;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em;margin-bottom:1px}
+.fld input,.fld select{width:100%;min-width:0;border:0;background:none;outline:none;font-size:15px;font-weight:700;padding:1px 0 0;color:var(--ink);letter-spacing:-.02em;appearance:none;-webkit-appearance:none;border-radius:0}
+.fld input[type=date]{font-size:13.5px;font-weight:700;letter-spacing:-.02em}
+.fld select{background:transparent}
+.fbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;background:var(--brand);color:#fff;border-radius:12px;padding:12px;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.fbtn:active{background:var(--brand-d)}
+.fbtn svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.fhint{font-size:11.5px;color:var(--muted);line-height:1.5;margin:9px 2px 0}
+.fhint b{color:var(--ink2);font-weight:700}
+
+/* ── 항공권 결과 ── */
+.fsum{background:#fff;border:1px solid #c7cbfb;border-radius:var(--r);padding:13px;margin-bottom:12px;box-shadow:0 0 0 3px var(--brand-t)}
+.fsum .fr{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:15.5px;font-weight:800;letter-spacing:-.02em}
+.fsum .fr .ar{color:var(--brand);font-size:13px}
+.fsum .fm{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.fsum .fm b{color:var(--ink2)}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.tagx{font-size:9.5px;font-weight:700;color:var(--muted);background:var(--line2);border-radius:4px;padding:1px 4px;white-space:nowrap;flex:none}
+
+/* ── 기차·버스 ── */
+.tnote{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:14px;padding:11px 12px;margin-bottom:12px}
+.tnote .ic{font-size:17px;line-height:1.2;flex:none}
+.tnote p{font-size:11.5px;line-height:1.55;color:var(--ink2)}
+.tnote p b{font-weight:800;color:var(--brand-d)}
+.tnote p span{display:block;color:var(--muted);margin-top:3px}
+.cityrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:9px}
+.citybtn{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 11px;min-width:0}
+.citybtn .cl{font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.citybtn select{flex:1;min-width:0;border:0;background:none;outline:none;font-size:14.5px;font-weight:800;letter-spacing:-.02em;text-align:right;appearance:none;-webkit-appearance:none;color:var(--ink)}
+.troute{display:flex;align-items:center;gap:6px;justify-content:center;font-size:13px;font-weight:800;color:var(--brand-d);background:var(--brand-t);border:1px solid var(--brand-t2);border-radius:12px;padding:10px;margin-bottom:11px;letter-spacing:-.02em;overflow:hidden}
+.troute span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 
 .fine{font-size:11.5px;color:var(--muted);line-height:1.55;margin:22px 2px 0}
 .fine b{color:var(--ink2)}
@@ -234,6 +294,7 @@ footer a{color:var(--muted);text-decoration:underline}
 @media (min-width:420px){
   .card{grid-template-columns:60px minmax(0,1fr) auto}
   .thumb{width:60px;height:60px}
+  .tab{font-size:13px}
 }
 </style>
 </head>
@@ -250,33 +311,142 @@ footer a{color:var(--muted);text-decoration:underline}
       </span>
     </div>
 
-    <h1>어디가 제일 쌀까?<br><em>한 번에 비교</em>하세요</h1>
-    <p class="sub">검색어 하나로 국내 23개 몰 · 홈쇼핑 · 당근 · 아마존까지</p>
-
-    <form class="searchbar" id="searchForm" role="search" autocomplete="off">
-      <input id="q" type="text" inputmode="search" enterkeyhint="search"
-             placeholder="상품명 또는 상품 링크 붙여넣기" aria-label="상품명 또는 상품 링크">
-      <button type="button" class="cam" id="btnPhoto" aria-label="사진으로 찾기">
-        <svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l.9-1.4A1.5 1.5 0 0 1 9.9 4h4.2c.55 0 1.06.3 1.33.78L16.3 6h1.2A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg>
-      </button>
-      <button type="submit" class="go" aria-label="가격 비교하기">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
-      </button>
-    </form>
-    <p class="hint"><b>검색어</b> · <b>상품 링크</b> · <b>📷 사진</b> 무엇이든 하나만 넣으면 됩니다</p>
-
-    <p class="chipslbl">인기 상품 예시</p>
-    <div class="chips" id="chips" aria-label="인기 상품 예시"></div>
+    <nav class="tabbar" id="tabbar" role="tablist" aria-label="비교 종류 선택">
+      <button type="button" class="tab on" data-tab="shop" role="tab" aria-selected="true">🛒 쇼핑몰</button>
+      <button type="button" class="tab" data-tab="flight" role="tab" aria-selected="false">✈️ 항공권</button>
+      <button type="button" class="tab" data-tab="transit" role="tab" aria-selected="false">🚄 기차·버스</button>
+    </nav>
   </div>
 </header>
 
 <main>
   <div class="wrap">
-    <section id="resultSection" aria-live="polite">
+
+    <!-- ══════════ 1. 쇼핑몰 ══════════ -->
+    <section id="panelShop" role="tabpanel" aria-label="쇼핑몰 가격비교">
+      <h1>어디가 제일 쌀까?<br><em>한 번에 비교</em>하세요</h1>
+      <p class="sub">검색어 하나로 국내 쇼핑몰 33곳 · 홈쇼핑 · 당근 · 아마존까지</p>
+
+      <form class="searchbar" id="searchForm" role="search" autocomplete="off">
+        <input id="q" type="text" inputmode="search" enterkeyhint="search"
+               placeholder="상품명 또는 상품 링크 붙여넣기" aria-label="상품명 또는 상품 링크">
+        <button type="button" class="cam" id="btnPhoto" aria-label="사진으로 찾기">
+          <svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l.9-1.4A1.5 1.5 0 0 1 9.9 4h4.2c.55 0 1.06.3 1.33.78L16.3 6h1.2A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg>
+        </button>
+        <button type="submit" class="go" id="btnGo" aria-label="가격 비교하기">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+        </button>
+      </form>
+      <p class="hint"><b>검색어</b> · <b>상품 링크</b> · <b>📷 사진</b> 무엇이든 하나만 넣으면 됩니다</p>
+
+      <p class="chipslbl">인기 상품 예시</p>
+      <div class="chips" id="chips" aria-label="인기 상품 예시"></div>
+    </section>
+
+    <!-- ══════════ 2. 항공권 ══════════ -->
+    <section id="panelFlight" role="tabpanel" aria-label="항공권 비교" hidden>
+      <h1>어디로 떠날까요?<br><em>항공권 한 번에</em> 비교</h1>
+      <p class="sub">가격비교 사이트 · 예약처 · 항공사 공식 예매까지</p>
+
+      <div class="fcard">
+        <div class="seg" id="tripSeg" role="group" aria-label="여정 종류">
+          <button type="button" class="on" data-trip="rt" aria-pressed="true">왕복</button>
+          <button type="button" data-trip="ow" aria-pressed="false">편도</button>
+        </div>
+
+        <form id="flightForm" autocomplete="off">
+          <div class="frow">
+            <label class="fld">
+              <span class="lb">출발지</span>
+              <input id="fromCity" type="text" inputmode="text" placeholder="서울 SEL" aria-label="출발지">
+            </label>
+            <label class="fld">
+              <span class="lb">도착지</span>
+              <input id="toCity" type="text" inputmode="text" placeholder="도쿄 TYO" aria-label="도착지">
+            </label>
+          </div>
+
+          <div class="frow" id="dateRow">
+            <label class="fld">
+              <span class="lb">출발일</span>
+              <input id="depDate" type="date" aria-label="출발일">
+            </label>
+            <label class="fld" id="retField">
+              <span class="lb">귀국일</span>
+              <input id="retDate" type="date" aria-label="귀국일">
+            </label>
+          </div>
+
+          <div class="frow one">
+            <label class="fld">
+              <span class="lb">성인 인원</span>
+              <select id="adults" aria-label="성인 인원">
+                <option value="1">성인 1명</option>
+                <option value="2">성인 2명</option>
+                <option value="3">성인 3명</option>
+                <option value="4">성인 4명</option>
+              </select>
+            </label>
+          </div>
+
+          <button type="submit" class="fbtn">
+            <svg viewBox="0 0 24 24"><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+            항공권 검색
+          </button>
+        </form>
+      </div>
+
+      <p class="chipslbl">출발지 빠른 선택</p>
+      <div class="chips" id="fromChips"></div>
+      <p class="chipslbl">인기 노선</p>
+      <div class="chips" id="routeChips"></div>
+      <p class="fhint">도착지는 <b>한글 도시명</b>(도쿄, 오사카, 다낭…)이나 <b>공항 코드</b>(NRT, KIX…)로 넣어도 됩니다.</p>
+
+      <section id="flightOut" class="sec" aria-live="polite"></section>
+    </section>
+
+    <!-- ══════════ 3. 기차·버스 ══════════ -->
+    <section id="panelTransit" role="tabpanel" aria-label="기차 버스 예매" hidden>
+      <h1>기차 · 버스는<br><em>공식 예매처</em>로 바로</h1>
+      <p class="sub">KTX · SRT · 고속버스 · 시외버스 좌석 확인</p>
+
+      <div class="tnote">
+        <span class="ic" aria-hidden="true">ⓘ</span>
+        <p><b>기차·버스 요금은 어느 앱에서 사도 같습니다.</b> 대신 좌석은 빨리 마감되니, 이 화면에서 공식 예매처를 바로 열어 남은 좌석을 확인하세요.
+          <span>요금 차이를 비교하는 화면이 아니라, 예매처를 한 번에 여는 바로가기입니다.</span></p>
+      </div>
+
+      <div class="cityrow">
+        <div class="citybtn">
+          <span class="cl">출발</span>
+          <select id="trFrom" aria-label="출발 도시"></select>
+        </div>
+        <div class="citybtn">
+          <span class="cl">도착</span>
+          <select id="trTo" aria-label="도착 도시"></select>
+        </div>
+      </div>
+      <div class="troute" aria-live="polite"><span id="trRoute">서울 → 부산</span></div>
+
+      <div class="seclabel"><h2>🚄 기차 예매</h2><span>KTX · SRT · 열차</span></div>
+      <div class="tgrid" id="trainGrid"></div>
+
+      <div class="seclabel" style="margin-top:16px"><h2>🚌 고속·시외버스 예매</h2><span>터미널 좌석 확인</span></div>
+      <div class="tgrid" id="busGrid"></div>
+
+      <div class="seclabel" style="margin-top:16px"><h2>🗺️ 길찾기 · 터미널 확인</h2><span>대중교통 경로</span></div>
+      <div class="tgrid" id="mapGrid"></div>
+
+      <p class="note">표시된 예매처는 모두 공식 사이트입니다. 좌석·요금은 예매처에서 직접 확인하세요.</p>
+    </section>
+
+    <!-- ══════════ 쇼핑 결과 ══════════ -->
+    <section id="resultSection" class="sec" aria-live="polite" hidden>
       <div class="sechead">
         <h2 id="resTitle">최저가 비교</h2>
         <span class="cnt" id="resCnt"></span>
       </div>
+      <div class="qbadge" id="qbadge" hidden><span aria-hidden="true">🔍</span><span class="qt">검색어: <b id="qbadgeVal"></b></span></div>
 
       <div class="photo" id="photoBox" hidden>
         <img id="photoImg" alt="선택한 상품 사진 미리보기">
@@ -296,59 +466,62 @@ footer a{color:var(--muted);text-decoration:underline}
       <p class="note" id="resNote"></p>
     </section>
 
-    <section class="sec" id="dealSec">
-      <div class="seclabel">
-        <h2>📺 홈쇼핑 특가</h2>
-        <span id="dealQ"></span>
-      </div>
-      <p class="dealnote">
-        <span aria-hidden="true">ⓘ</span>
-        <span>아래 버튼은 <b>지금 검색한 상품명 그대로</b> 홈쇼핑 4곳의 방송 상품 검색을 엽니다. 방송가·카드할인·쿠폰을 적용한 <b>최종 결제 금액은 각 사이트에서 확인</b>하세요.</span>
-      </p>
-      <div id="dealGroups"></div>
-    </section>
+    <!-- ══════════ 쇼핑 부가 섹션 ══════════ -->
+    <div id="shopExtras">
+      <section class="sec" id="dealSec">
+        <div class="seclabel">
+          <h2>📺 홈쇼핑 특가</h2>
+          <span id="dealQ"></span>
+        </div>
+        <p class="dealnote">
+          <span aria-hidden="true">ⓘ</span>
+          <span>아래 버튼은 <b>지금 검색한 상품명 그대로</b> 홈쇼핑 4곳의 방송 상품 검색을 엽니다. 방송가·카드할인·쿠폰을 적용한 <b>최종 결제 금액은 각 사이트에서 확인</b>하세요.</span>
+        </p>
+        <div id="dealGroups"></div>
+      </section>
 
-    <section class="sec" id="usedSec">
-      <div class="usedcard">
-        <div class="uc-top">
-          <span class="uc-ic" aria-hidden="true">🥕</span>
-          <div class="uc-body">
-            <div class="uc-ttl"><b>당근마켓 중고 매물 확인</b><span class="tag">중고상품</span></div>
-            <p>같은 상품을 중고로 사면 더 쌀 때가 있어요. 당근은 앱 밖으로 상품 목록을 넘겨주지 않아 <b>검색어에 맞춘 바로가기</b>로 연결됩니다.</p>
+      <section class="sec" id="usedSec">
+        <div class="usedcard">
+          <div class="uc-top">
+            <span class="uc-ic" aria-hidden="true">🥕</span>
+            <div class="uc-body">
+              <div class="uc-ttl"><b>당근마켓 중고 매물 확인</b><span class="tag">중고상품</span></div>
+              <p>같은 상품을 중고로 사면 더 쌀 때가 있어요. 당근은 앱 밖으로 상품 목록을 넘겨주지 않아 <b>검색어에 맞춘 바로가기</b>로 연결됩니다.</p>
+            </div>
           </div>
+          <a class="uc-btn" id="usedBtn" href="https://www.daangn.com/search/%EC%97%90%EC%96%B4%ED%8C%9F" target="_blank" rel="noopener">
+            <span id="usedLabel">당근에서 중고 매물 보기</span>
+            <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
         </div>
-        <a class="uc-btn" id="usedBtn" href="https://www.daangn.com/search/%EC%97%90%EC%96%B4%ED%8C%9F" target="_blank" rel="noopener">
-          <span id="usedLabel">당근에서 중고 매물 보기</span>
-          <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </a>
-      </div>
-    </section>
+      </section>
 
-    <section class="sec" id="globalSec">
-      <div class="seclabel">
-        <h2>해외직구 바로가기</h2>
-        <span id="globalQ">관부가세 별도</span>
-      </div>
-      <div class="globals" id="globals"></div>
-    </section>
-
-    <section class="sec">
-      <details class="panel" id="mallPanel">
-        <summary>
-          <span class="t">국내 쇼핑몰 바로가기</span>
-          <span class="c">23곳</span>
-          <svg class="arw" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-        </summary>
-        <div class="pbody">
-          <div class="cats" id="cats"></div>
-          <div class="grid" id="mallGrid"></div>
+      <section class="sec" id="globalSec">
+        <div class="seclabel">
+          <h2>해외직구 바로가기</h2>
+          <span id="globalQ">관부가세 별도</span>
         </div>
-      </details>
-    </section>
+        <div class="globals" id="globals"></div>
+      </section>
 
-    <p class="fine" id="fine">
-      <b>화면에 보이는 가격은 인기 상품 예시</b>입니다. 실제 판매가가 아니며, 각 쇼핑몰의 가격·재고·배송비는 수시로 변하니 구매 전 해당 몰에서 최종 금액을 확인하세요.
-    </p>
+      <section class="sec">
+        <details class="panel" id="mallPanel">
+          <summary>
+            <span class="t">쇼핑몰 바로가기</span>
+            <span class="c" id="mallCount">23곳</span>
+            <svg class="arw" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="pbody">
+            <div class="cats" id="cats"></div>
+            <div class="grid" id="mallGrid"></div>
+          </div>
+        </details>
+      </section>
+
+      <p class="fine" id="fine">
+        <b>화면에 보이는 가격은 인기 상품 예시</b>입니다. 실제 판매가가 아니며, 각 쇼핑몰의 가격·재고·배송비는 수시로 변하니 구매 전 해당 몰에서 최종 금액을 확인하세요.
+      </p>
+    </div>
 
     <footer>
       무료 · 회원가입 없음 · 광고비 없음<br>
@@ -364,7 +537,31 @@ footer a{color:var(--muted);text-decoration:underline}
 (function () {
   'use strict';
 
-  /* ───────── 쇼핑몰 목록 ───────── */
+  /* ═════════ 탭 ═════════ */
+  var TAB_PANELS = { shop: 'panelShop', flight: 'panelFlight', transit: 'panelTransit' };
+  var currentTab = 'shop';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  function setTab(name) {
+    if (!TAB_PANELS[name]) return;
+    currentTab = name;
+    Object.keys(TAB_PANELS).forEach(function (k) {
+      var p = document.getElementById(TAB_PANELS[k]);
+      if (p) p.hidden = (k !== name);
+    });
+    $$('.tab').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === name;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $('#shopExtras').hidden = (name !== 'shop');
+    var rs = $('#resultSection');
+    if (rs) rs.hidden = (name !== 'shop');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ═════════ 쇼핑몰 목록 ═════════ */
   var SITES = [
     { id: 'naver',      name: '네이버쇼핑',    cat: 'main',   tpl: 'https://search.shopping.naver.com/search/all?query={q}' },
     { id: 'coupang',    name: '쿠팡',          cat: 'main',   tpl: 'https://www.coupang.com/np/search?q={q}' },
@@ -383,7 +580,17 @@ footer a{color:var(--muted);text-decoration:underline}
     { id: 'daiso',      name: '다이소몰',      cat: 'living', tpl: 'https://www.daisomall.co.kr/ds/dst/SCR_DST_0015?searchTerm={q}' },
     { id: 'kurly',      name: '마켓컬리',      cat: 'living', tpl: 'https://www.kurly.com/search?sword={q}' },
     { id: 'oliveyoung', name: '올리브영',      cat: 'beauty', tpl: 'https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query={q}' },
-    { id: 'musinsa',    name: '무신사',        cat: 'beauty', tpl: 'https://www.musinsa.com/search/goods?keyword={q}' },
+    { id: 'musinsa',    name: '무신사',        cat: 'fashion', tpl: 'https://www.musinsa.com/search/goods?keyword={q}' },
+    { id: 'zigzag',     name: '지그재그',      cat: 'fashion', tpl: 'https://zigzag.kr/search?keyword={q}' },
+    { id: 'c29cm',      name: '29CM',          cat: 'fashion', tpl: 'https://www.29cm.co.kr/store/search?keyword={q}' },
+    { id: 'wconcept',   name: 'W컨셉',         cat: 'fashion', tpl: 'https://www.wconcept.co.kr/Search?keyword={q}' },
+    { id: 'kream',      name: '크림',          cat: 'fashion', tpl: 'https://kream.co.kr/search?keyword={q}' },
+    { id: 'ssfshop',    name: 'SSF샵',         cat: 'fashion', tpl: 'https://m.ssfshop.com/search?searchWord={q}' },
+    { id: 'ably',       name: '에이블리',      cat: 'fashion', tpl: 'https://m.a-bly.com/', home: true },
+    { id: 'lfmall',     name: 'LF몰',          cat: 'fashion', tpl: 'https://www.lfmall.co.kr/', home: true },
+    { id: 'trenbe',     name: '트렌비',        cat: 'fashion', tpl: 'https://www.trenbe.com/', home: true },
+    { id: 'mustit',     name: '머스트잇',      cat: 'fashion', tpl: 'https://mustit.co.kr/', home: true },
+    { id: 'balaan',     name: '발란',          cat: 'fashion', tpl: 'https://www.balaan.co.kr/', home: true },
     { id: 'daangn',     name: '당근',          cat: 'used',   tpl: 'https://www.daangn.com/kr/search/buy-sell/?q={q}', used: true },
     { id: 'amazon_us',  name: '아마존 US',     cat: 'global', tpl: 'https://www.amazon.com/s?k={q}',  global: true },
     { id: 'amazon_jp',  name: '아마존 JP',     cat: 'global', tpl: 'https://www.amazon.co.jp/s?k={q}', global: true },
@@ -391,12 +598,13 @@ footer a{color:var(--muted);text-decoration:underline}
     { id: 'aliexpress', name: '알리익스프레스', cat: 'global', tpl: 'https://ko.aliexpress.com/w/wholesale-.html?SearchText={q}', global: true }
   ];
   var CATS = [
-    { id: 'all',    name: '전체' },
-    { id: 'main',   name: '종합몰·가격비교' },
-    { id: 'living', name: '가전·리빙' },
-    { id: 'beauty', name: '패션·뷰티' },
-    { id: 'used',   name: '중고' },
-    { id: 'global', name: '해외직구' }
+    { id: 'all',     name: '전체' },
+    { id: 'main',    name: '종합몰·가격비교' },
+    { id: 'fashion', name: '패션·의류·잡화' },
+    { id: 'living',  name: '가전·리빙' },
+    { id: 'beauty',  name: '뷰티' },
+    { id: 'used',    name: '중고' },
+    { id: 'global',  name: '해외직구' }
   ];
   var HOUSES = [
     { host: 'shopping.naver.com', site: 'naver' }, { host: 'naver.com', site: 'naver' },
@@ -408,16 +616,38 @@ footer a{color:var(--muted);text-decoration:underline}
     { host: 'toss.im', site: 'toss' }, { host: 'e-himart.co.kr', site: 'himart' },
     { host: 'ohou.se', site: 'ohou' }, { host: 'daisomall.co.kr', site: 'daiso' },
     { host: 'kurly.com', site: 'kurly' }, { host: 'oliveyoung.co.kr', site: 'oliveyoung' },
-    { host: 'musinsa.com', site: 'musinsa' }, { host: 'daangn.com', site: 'daangn' },
+    { host: 'musinsa.com', site: 'musinsa' }, { host: 'zigzag.kr', site: 'zigzag' },
+    { host: '29cm.co.kr', site: 'c29cm' }, { host: 'wconcept.co.kr', site: 'wconcept' },
+    { host: 'kream.co.kr', site: 'kream' }, { host: 'ssfshop.com', site: 'ssfshop' },
+    { host: 'a-bly.com', site: 'ably' }, { host: 'lfmall.co.kr', site: 'lfmall' },
+    { host: 'trenbe.com', site: 'trenbe' }, { host: 'mustit.co.kr', site: 'mustit' },
+    { host: 'balaan.co.kr', site: 'balaan' }, { host: 'daangn.com', site: 'daangn' },
     { host: 'amazon.com', site: 'amazon_us' }, { host: 'amazon.co.jp', site: 'amazon_jp' },
     { host: 'temu.com', site: 'temu' }, { host: 'aliexpress.com', site: 'aliexpress' },
     { host: 'aliexpress.us', site: 'aliexpress' }
   ];
-  var KEY_PARAMS = ['query', 'q', 'keyword', 'kwd', 'searchTerm', 'search_key', 'SearchText', 'schTxt', 'k'];
-  /* 검색 결과 영역에 바로 띄우는 대표 6곳 */
-  var QUICK_MALLS = ['naver', 'coupang', 'danawa', 'enuri', '11st', 'gmarket'];
+  var KEY_PARAMS = ['query', 'q', 'keyword', 'kwd', 'searchTerm', 'searchWord', 'search_key', 'SearchText', 'schTxt', 'k'];
 
-  /* ───────── 홈쇼핑 특가 바로가기 ───────── */
+  /* 검색 결과 영역에 바로 띄우는 3개 묶음 */
+  var QUICK_GROUPS = [
+    { title: '주요 종합몰', hint: '가격비교', ids: ['naver', 'coupang', '11st', 'gmarket', 'danawa', 'enuri'] },
+    { title: '패션·의류·잡화 전문몰', hint: '의류·신발·가방', ids: ['musinsa', 'zigzag', 'ably', 'c29cm', 'wconcept', 'kream', 'lfmall', 'ssfshop'] },
+    {
+      title: '홈쇼핑 · 중고 · 해외직구', hint: '방송·중고·직구',
+      extra: [
+        { name: 'GS SHOP',   tpl: 'https://www.gsshop.com/search/searchSect.gs?tq={q}' },
+        { name: '현대Hmall', tpl: 'https://www.hmall.com/md/pde/search?searchTerm={q}' },
+        { name: 'CJ온스타일', tpl: 'https://display.cjonstyle.com/p/search/searchAllList?k={q}' },
+        { name: '롯데홈쇼핑', tpl: 'https://www.lotteimall.com/search/searchMain.lotte?slog=00101_1&headerQuery={q}' },
+        { name: '당근 중고',  tpl: 'https://www.daangn.com/search/{q}' },
+        { name: '아마존 US',  tpl: 'https://www.amazon.com/s?k={q}' },
+        { name: '테무',       tpl: 'https://www.temu.com/search_result.html?search_key={q}' },
+        { name: '알리익스프레스', tpl: 'https://ko.aliexpress.com/w/wholesale-.html?SearchText={q}' }
+      ]
+    }
+  ];
+
+  /* ═════════ 홈쇼핑 특가 바로가기 ═════════ */
   var DEALS = [
     {
       group: '홈쇼핑 특가',
@@ -431,7 +661,7 @@ footer a{color:var(--muted);text-decoration:underline}
     }
   ];
 
-  /* ───────── 인기 상품 예시 (가격은 화면 확인용 예시) ───────── */
+  /* ═════════ 인기 상품 예시 ═════════ */
   var DEMO = [
     {
       keys: ['에어팟프로2', '에어팟프로2세대', 'airpodspro2', '에어팟'],
@@ -489,11 +719,8 @@ footer a{color:var(--muted);text-decoration:underline}
     }
   ];
 
-  /* ───────── 상태 ───────── */
+  /* ═════════ 상태 ═════════ */
   var state = { query: '', items: [], pname: '', pimg: '', pemoji: '' };
-
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   function norm(s) {
     return String(s || '').toLowerCase()
@@ -508,23 +735,26 @@ footer a{color:var(--muted);text-decoration:underline}
   }
   function toast(msg) {
     var t = $('#toast');
+    if (!t) return;
     t.textContent = msg;
     t.classList.add('on');
     clearTimeout(toast._t);
-    toast._t = setTimeout(function () { t.classList.remove('on'); }, 2000);
+    toast._t = setTimeout(function () { t.classList.remove('on'); }, 2200);
   }
 
-  /* ───────── 쇼핑몰 URL ───────── */
-  function mallUrl(id, q) {
-    var s = siteById(id);
-    if (!s) return '#';
-    if (s.app) return s.tpl;
-    return s.tpl.replace('{q}', encodeURIComponent(q || ''));
-  }
+  /* ═════════ 쇼핑몰 URL ═════════ */
   function siteById(id) {
     for (var i = 0; i < SITES.length; i++) if (SITES[i].id === id) return SITES[i];
     return null;
   }
+  function mallUrl(id, q) {
+    var s = siteById(id);
+    if (!s) return '#';
+    if (s.app || s.home) return s.tpl;
+    return s.tpl.replace('{q}', encodeURIComponent(q || ''));
+  }
+  function tplUrl(tpl, q) { return tpl.replace('{q}', encodeURIComponent(q || '')); }
+
   function isUrl(text) {
     var t = String(text || '').trim();
     if (/^https?:\/\/\S+$/i.test(t)) return true;
@@ -552,13 +782,14 @@ footer a{color:var(--muted);text-decoration:underline}
     }
     return { site: site, q: q, host: host };
   }
-  function shortLabel(q) {
+  function shortLabel(q, max) {
     var s = String(q).replace(/\([^)]*\)|\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
-    if (s.length > 16) s = s.slice(0, 16).replace(/[\s·,\-]+$/, '') + '…';
+    var lim = max || 16;
+    if (s.length > lim) s = s.slice(0, lim).replace(/[\s·,\-]+$/, '') + '…';
     return s || String(q).slice(0, 12);
   }
 
-  /* ───────── 렌더: 상단 인기 상품 칩 ───────── */
+  /* ═════════ 렌더: 인기 상품 칩 ═════════ */
   function renderChips() {
     var box = $('#chips');
     box.innerHTML = DEMO.map(function (d) {
@@ -572,7 +803,7 @@ footer a{color:var(--muted);text-decoration:underline}
     });
   }
 
-  /* ───────── 렌더: 해외직구 · 쇼핑몰 ───────── */
+  /* ═════════ 렌더: 해외직구 · 쇼핑몰 ═════════ */
   function renderGlobals(q) {
     var ids = ['amazon_us', 'temu', 'aliexpress'];
     var box = $('#globals');
@@ -587,20 +818,19 @@ footer a{color:var(--muted);text-decoration:underline}
     $('#globalQ').textContent = q ? ('"' + shortLabel(q) + '"로 바로 검색') : '관부가세 별도';
   }
 
-  /* ───────── 렌더: 특가·홈쇼핑 · 당근 ───────── */
+  /* ═════════ 렌더: 특가·홈쇼핑 · 당근 ═════════ */
   function dealQuery(q) {
     var s = String(q || '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim();
     return s || String(q || '').replace(/\s+/g, ' ').trim();
   }
-
   function renderDeals(q) {
     var box = $('#dealGroups');
     if (!box) return;
     var kw = dealQuery(q);
     box.innerHTML = DEALS.map(function (g) {
       var btns = g.items.map(function (it) {
-        var href = it.tpl ? it.tpl.replace('{q}', encodeURIComponent(kw)) : it.href;
-        var sub = it.tpl ? (kw ? (shortLabel(kw) + ' · ' + (it.s || it.sub)) : it.sub) : it.sub;
+        var href = tplUrl(it.tpl, kw);
+        var sub = kw ? (shortLabel(kw) + ' · ' + (it.s || it.sub)) : it.sub;
         return '<a class="dlbtn" href="' + esc(href) + '" target="_blank" rel="noopener">' +
           '<span class="dn"><b>' + esc(it.name) + '</b><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>' +
           '<span class="ds">' + esc(sub) + '</span></a>';
@@ -611,7 +841,6 @@ footer a{color:var(--muted);text-decoration:underline}
     }).join('');
     $('#dealQ').textContent = kw ? ('"' + shortLabel(kw) + '"') : '';
   }
-
   function renderUsed(q) {
     var btn = $('#usedBtn'), label = $('#usedLabel');
     if (!btn) return;
@@ -633,12 +862,19 @@ footer a{color:var(--muted);text-decoration:underline}
         renderMalls(state.query);
       });
     });
+    var c = $('#mallCount');
+    if (c) c.textContent = SITES.length + '곳';
   }
   function renderMalls(q) {
     var list = SITES.filter(function (s) { return activeCat === 'all' || s.cat === activeCat; });
     $('#mallGrid').innerHTML = list.map(function (s) {
-      var badge = s.used ? '<span class="mb">중고상품</span>' : (s.app ? '<span class="mb">앱 전용</span>' : '');
-      var sub = s.used ? '중고 상품 검색' : (s.app ? '앱에서 검색' : (s.global ? '해외직구' : '검색'));
+      var badge = s.used ? '<span class="mb">중고상품</span>'
+        : (s.app ? '<span class="mb">앱 전용</span>'
+        : (s.home ? '<span class="mb">공식몰</span>' : ''));
+      var sub = s.used ? '중고 상품 검색'
+        : (s.app ? '앱에서 검색'
+        : (s.home ? '몰에서 검색'
+        : (s.global ? '해외직구' : '검색')));
       return '<a class="mallbtn" href="' + esc(mallUrl(s.id, q)) + '" target="_blank" rel="noopener">' +
         '<span class="mn"><b>' + esc(s.name) + '</b>' + badge + '</span>' +
         '<span class="ms">' + sub + ' ↗</span></a>';
@@ -651,7 +887,7 @@ footer a{color:var(--muted);text-decoration:underline}
     renderUsed(q);
   }
 
-  /* ───────── 렌더: 결과 ───────── */
+  /* ═════════ 렌더: 결과 ═════════ */
   function thumbHTML(item) {
     if (item.image && /^(https?:\/\/|assets\/)/i.test(item.image)) {
       return '<img src="' + esc(item.image) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">';
@@ -659,7 +895,6 @@ footer a{color:var(--muted);text-decoration:underline}
     return '<span aria-hidden="true">' + (item.emoji || '🛍️') + '</span>';
   }
 
-  /* ───────── 상품 요약 카드 (상품 이미지 + 최저가 예시) ───────── */
   function renderProductCard() {
     var box = $('#pcard');
     if (!box) return;
@@ -710,7 +945,6 @@ footer a{color:var(--muted);text-decoration:underline}
       return (byTotal ? a.price + a.ship : a.price) - (byTotal ? b.price + b.ship : b.price);
     });
 
-    // 평균가 대비 5% 이상 저렴한 상품을 자동으로 찾아 🔥 특가 배지
     var basis = sorted.map(function (it) { return byTotal ? it.price + it.ship : it.price; });
     var sum = basis.reduce(function (a, b) { return a + b; }, 0);
     var avg = basis.length ? sum / basis.length : 0;
@@ -754,7 +988,15 @@ footer a{color:var(--muted);text-decoration:underline}
     $('#resNote').textContent = '';
   }
 
-  /* ───────── 검색 결과: 인기 상품 예시 / 바로 검색 ───────── */
+  function setBadge(q) {
+    var b = $('#qbadge');
+    if (!b) return;
+    if (!q) { b.hidden = true; return; }
+    $('#qbadgeVal').textContent = q;
+    b.hidden = false;
+  }
+
+  /* ═════════ 검색 결과: 인기 상품 예시 / 바로 검색 ═════════ */
   function matchDemo(q) {
     var n = norm(q);
     if (!n) return null;
@@ -788,7 +1030,6 @@ footer a{color:var(--muted);text-decoration:underline}
     return map[name] || 'naver';
   }
 
-  /* 인기 상품 예시 카드 + 현재 검색어로 여는 바로가기 */
   function showDemo(demo, q) {
     var kw = String(q || demo.name).replace(/\s+/g, ' ').trim();
     state.query = demo.name;
@@ -796,7 +1037,8 @@ footer a{color:var(--muted);text-decoration:underline}
     state.pname = demo.name;
     state.pimg = demo.img || '';
     state.pemoji = demo.emoji || '';
-    $('#resTitle').textContent = '인기 상품 예시';
+    $('#resTitle').innerHTML = '<span class="q">' + esc(shortLabel(kw, 22)) + '</span> 최저가 예시';
+    setBadge(kw);
     renderResults();
     updateShortcuts(kw);
   }
@@ -808,16 +1050,41 @@ footer a{color:var(--muted);text-decoration:underline}
     state.pname = ''; state.pimg = ''; state.pemoji = '';
     $('#pcard').hidden = true;
     $('#pcard').innerHTML = '';
-    $('#resTitle').innerHTML = '<span class="q">' + esc(shortLabel(q)) + '</span> 바로 검색';
-    $('#resCnt').textContent = '6곳';
-    $('#cards').innerHTML = '<div class="quickgrid">' + QUICK_MALLS.map(function (id) {
-      var s = siteById(id);
-      return '<a class="mallbtn" href="' + esc(mallUrl(id, q)) + '" target="_blank" rel="noopener">' +
-        '<span class="mn"><b>' + esc(s.name) + '</b></span>' +
-        '<span class="ms">"' + esc(shortLabel(q)) + '" 검색 ↗</span></a>';
-    }).join('') + '</div>' +
-      '<button type="button" class="mallbtn allbtn" id="openMalls">국내 쇼핑몰 23곳 전체 보기</button>';
-    $('#resNote').innerHTML = '아래 버튼을 누르면 <b>' + esc(q) + '</b> 검색 결과가 새 창으로 열립니다. 가격·배송비·쿠폰은 각 쇼핑몰에서 바로 확인하세요.';
+
+    $('#resTitle').innerHTML = '🔍 <span class="q">' + esc(shortLabel(q, 22)) + '</span> 쇼핑몰 검색';
+    setBadge(q);
+    $('#resCnt').textContent = '22곳';
+
+    var groupsHTML = QUICK_GROUPS.map(function (g) {
+      var btns = '';
+      if (g.ids) {
+        btns = g.ids.map(function (id) {
+          var s = siteById(id);
+          if (!s) return '';
+          var badge = s.home ? '<span class="tagx">공식몰</span>' : (s.app ? '<span class="tagx">앱</span>' : '');
+          return '<a class="dlbtn" href="' + esc(mallUrl(id, q)) + '" target="_blank" rel="noopener">' +
+            '<span class="dn"><b>' + esc(s.name) + '</b>' +
+              '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>' +
+            '<span class="ds">' + (s.home || s.app ? '몰에서 검색' : '‘' + esc(shortLabel(q)) + '’ 검색') + '</span></a>';
+        }).join('');
+      } else if (g.extra) {
+        btns = g.extra.map(function (it) {
+          return '<a class="dlbtn" href="' + esc(tplUrl(it.tpl, q)) + '" target="_blank" rel="noopener">' +
+            '<span class="dn"><b>' + esc(it.name) + '</b>' +
+              '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>' +
+            '<span class="ds">‘' + esc(shortLabel(q)) + '’ 검색</span></a>';
+        }).join('');
+      }
+      return '<div class="qgroup">' +
+        '<div class="dgh">' + esc(g.title) + '<span class="n">' + esc(g.hint) + '</span></div>' +
+        '<div class="quickgrid">' + btns + '</div></div>';
+    }).join('');
+
+    $('#cards').innerHTML = groupsHTML +
+      '<button type="button" class="mallbtn allbtn" id="openMalls">쇼핑몰 ' + SITES.length + '곳 전체 보기</button>';
+
+    $('#resNote').innerHTML = '위 버튼을 누르면 <b>' + esc(q) + '</b> 검색 결과가 각 몰에서 바로 열립니다. 가격·배송비·쿠폰은 그 화면에서 확인하세요.';
+
     var om = $('#openMalls');
     if (om) om.addEventListener('click', function () {
       var panel = $('#mallPanel');
@@ -833,7 +1100,15 @@ footer a{color:var(--muted);text-decoration:underline}
     if (img) img.removeAttribute('src');
   }
 
-  async function doSearch(raw) {
+  function scrollToResult() {
+    var el = $('#resultSection');
+    if (!el || el.hidden) return;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - 68;
+    if (top < 0) top = 0;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+  }
+
+  function doSearch(raw) {
     var text = String(raw == null ? $('#q').value : raw).trim();
     if (!text) { toast('상품명이나 링크를 넣어 주세요'); $('#q').focus(); return; }
 
@@ -843,30 +1118,33 @@ footer a{color:var(--muted);text-decoration:underline}
     var siteName = info && (info.site ? (siteById(info.site) || {}).name || info.host : info.host) || '';
 
     clearPhotoPreview();
+    $('#resultSection').hidden = false;
 
-    // 링크인데 상품명을 못 찾은 경우
     if (link && !keyword) {
       state.query = '';
       state.items = [];
       state.pname = ''; state.pimg = ''; state.pemoji = '';
       $('#resTitle').textContent = '링크에서 상품명을 찾지 못했어요';
+      setBadge('');
       showEmpty('상품명을 함께 넣어 주세요',
         esc(siteName || '이 링크') + ' 주소에는 상품명이 들어 있지 않습니다. 상품 이름을 검색어로 넣으면 바로 비교할 수 있어요.',
         '<button type="button" class="primary" id="goType">상품명 입력하기</button>' +
         '<a href="' + esc(link) + '" target="_blank" rel="noopener">링크 열기</a>');
       bindGoType();
       updateShortcuts('');
+      scrollToResult();
       return;
     }
 
     var q = keyword || text;
     var demo = matchDemo(q);
-    if (demo) {
-      showDemo(demo, q);
-    } else {
-      showSearch(q);
-    }
+    if (demo) showDemo(demo, q);
+    else showSearch(q);
+
     if (link) toast((siteName || '링크') + '에서 "' + shortLabel(q) + '" 검색어를 찾았어요');
+    else if (!demo) toast('"' + shortLabel(q, 18) + '" 검색 결과를 각 몰에서 바로 엽니다');
+
+    scrollToResult();
   }
 
   function bindGoType() {
@@ -879,7 +1157,7 @@ footer a{color:var(--muted);text-decoration:underline}
     });
   }
 
-  /* ───────── 사진 ───────── */
+  /* ═════════ 사진 ═════════ */
   function onPhoto(file) {
     if (!file) return;
     if (!/^image\//.test(file.type)) { toast('이미지 파일만 넣을 수 있어요'); return; }
@@ -888,13 +1166,13 @@ footer a{color:var(--muted);text-decoration:underline}
     reader.onload = function () {
       $('#photoImg').src = String(reader.result);
       $('#photoBox').hidden = false;
+      $('#resultSection').hidden = false;
       showPhotoState();
       $('#photoBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
     reader.readAsDataURL(file);
   }
 
-  /* 사진을 올렸을 때: 미리보기를 두고, 관계없는 예시 결과는 지운다 */
   function showPhotoState() {
     $('#pcard').hidden = true;
     $('#pcard').innerHTML = '';
@@ -903,19 +1181,367 @@ footer a{color:var(--muted);text-decoration:underline}
     state.pname = '';
     state.pimg = '';
     $('#resTitle').textContent = '사진으로 상품 찾기';
+    setBadge('');
     $('#resCnt').textContent = '';
     $('#resNote').textContent = '';
     $('#cards').innerHTML = '<div class="empty"><div class="ic">📷</div><h3>사진을 불러왔어요</h3>' +
-      '<p>사진에서 상품명을 알아내지는 못해요. 구글 렌즈로 상품명을 확인한 뒤 검색어로 넣으면 23개 쇼핑몰에서 바로 비교할 수 있습니다.</p>' +
+      '<p>사진에서 상품명을 알아내지는 못해요. 구글 렌즈로 상품명을 확인한 뒤 검색어로 넣으면 쇼핑몰 33곳에서 바로 비교할 수 있습니다.</p>' +
       '<div class="row"><a class="primary" href="https://lens.google.com/" target="_blank" rel="noopener">구글 렌즈로 찾기</a>' +
       '<button type="button" id="goType">상품명 입력하기</button></div></div>';
     bindGoType();
   }
 
-  /* ───────── 초기화 ───────── */
+  /* ═════════ 항공권 ═════════ */
+  var AIRPORTS = [
+    { code: 'SEL', iata: 'ICN', label: '서울(인천·김포)', aliases: ['서울', 'seoul', 'sel', '인천', '김포', 'icn', 'gmp', '서울모든공항'] },
+    { code: 'ICN', iata: 'ICN', label: '인천', aliases: ['인천', 'incheon', 'icn'] },
+    { code: 'GMP', iata: 'GMP', label: '김포', aliases: ['김포', 'gimpo', 'gmp'] },
+    { code: 'PUS', iata: 'PUS', label: '부산', aliases: ['부산', 'busan', 'pus', '김해'] },
+    { code: 'CJU', iata: 'CJU', label: '제주', aliases: ['제주', 'jeju', 'cju', '제주도'] },
+    { code: 'TAE', iata: 'TAE', label: '대구', aliases: ['대구', 'daegu', 'tae'] },
+    { code: 'CJJ', iata: 'CJJ', label: '청주', aliases: ['청주', 'cheongju', 'cjj'] },
+    { code: 'KWJ', iata: 'KWJ', label: '광주', aliases: ['광주', 'gwangju', 'kwj'] },
+    { code: 'RSU', iata: 'RSU', label: '여수', aliases: ['여수', 'yeosu', 'rsu'] },
+    { code: 'USN', iata: 'USN', label: '울산', aliases: ['울산', 'ulsan', 'usn'] },
+    { code: 'TYO', iata: 'NRT', label: '도쿄', aliases: ['도쿄', '동경', 'tokyo', 'tyo', 'nrt', '나리타', '하네다', 'hnd'] },
+    { code: 'OSA', iata: 'KIX', label: '오사카', aliases: ['오사카', 'osaka', 'osa', 'kix', '간사이'] },
+    { code: 'FUK', iata: 'FUK', label: '후쿠오카', aliases: ['후쿠오카', 'fukuoka', 'fuk'] },
+    { code: 'CTS', iata: 'CTS', label: '삿포로', aliases: ['삿포로', 'sapporo', 'cts', '홋카이도'] },
+    { code: 'OKA', iata: 'OKA', label: '오키나와', aliases: ['오키나와', 'okinawa', 'oka', '나하'] },
+    { code: 'NGO', iata: 'NGO', label: '나고야', aliases: ['나고야', 'nagoya', 'ngo'] },
+    { code: 'BKK', iata: 'BKK', label: '방콕', aliases: ['방콕', 'bangkok', 'bkk', '수완나품'] },
+    { code: 'DAD', iata: 'DAD', label: '다낭', aliases: ['다낭', 'danang', 'da nang', 'dad'] },
+    { code: 'HAN', iata: 'HAN', label: '하노이', aliases: ['하노이', 'hanoi', 'han'] },
+    { code: 'SGN', iata: 'SGN', label: '호치민', aliases: ['호치민', 'ho chi minh', 'sgn', '사이공'] },
+    { code: 'TPE', iata: 'TPE', label: '타이베이', aliases: ['타이베이', '대만', 'taipei', 'tpe', '타오위안'] },
+    { code: 'HKG', iata: 'HKG', label: '홍콩', aliases: ['홍콩', 'hong kong', 'hkg'] },
+    { code: 'SIN', iata: 'SIN', label: '싱가포르', aliases: ['싱가포르', 'singapore', 'sin', '창이'] },
+    { code: 'KUL', iata: 'KUL', label: '쿠알라룸푸르', aliases: ['쿠알라룸푸르', 'kuala lumpur', 'kul'] },
+    { code: 'DPS', iata: 'DPS', label: '발리', aliases: ['발리', 'bali', 'dps', '덴파사르'] },
+    { code: 'MNL', iata: 'MNL', label: '마닐라', aliases: ['마닐라', 'manila', 'mnl'] },
+    { code: 'CEB', iata: 'CEB', label: '세부', aliases: ['세부', 'cebu', 'ceb'] },
+    { code: 'GUM', iata: 'GUM', label: '괌', aliases: ['괌', 'guam', 'gum'] },
+    { code: 'SPN', iata: 'SPN', label: '사이판', aliases: ['사이판', 'saipan', 'spn'] },
+    { code: 'PAR', iata: 'CDG', label: '파리', aliases: ['파리', 'paris', 'par', 'cdg', '샤를드골'] },
+    { code: 'LON', iata: 'LHR', label: '런던', aliases: ['런던', 'london', 'lon', 'lhr', '히스로'] },
+    { code: 'FRA', iata: 'FRA', label: '프랑크푸르트', aliases: ['프랑크푸르트', 'frankfurt', 'fra'] },
+    { code: 'NYC', iata: 'JFK', label: '뉴욕', aliases: ['뉴욕', 'new york', 'nyc', 'jfk', '케네디'] },
+    { code: 'LAX', iata: 'LAX', label: 'LA', aliases: ['la', '로스앤젤레스', 'los angeles', 'lax'] },
+    { code: 'SFO', iata: 'SFO', label: '샌프란시스코', aliases: ['샌프란시스코', 'san francisco', 'sfo'] },
+    { code: 'YVR', iata: 'YVR', label: '밴쿠버', aliases: ['밴쿠버', 'vancouver', 'yvr'] },
+    { code: 'HNL', iata: 'HNL', label: '호놀룰루', aliases: ['호놀룰루', '하와이', 'honolulu', 'hnl'] },
+    { code: 'SYD', iata: 'SYD', label: '시드니', aliases: ['시드니', 'sydney', 'syd'] }
+  ];
+
+  function ymd(d) {
+    var y = d.getFullYear(), m = ('0' + (d.getMonth() + 1)).slice(-2), dd = ('0' + d.getDate()).slice(-2);
+    return y + '-' + m + '-' + dd;
+  }
+  function ymdShort(d) { return ymd(d).replace(/-/g, '').slice(2); }
+  function addDays(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+  function parseYmd(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    if (!m) return null;
+    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+  function fmtDot(s) {
+    var d = parseYmd(s);
+    if (!d) return s;
+    return (d.getMonth() + 1) + '.' + d.getDate();
+  }
+
+  function findAirport(text) {
+    var raw = String(text || '').replace(/\s+/g, '').toLowerCase();
+    if (!raw) return null;
+    var i, a, j;
+    // 1) 코드/별칭 정확히 일치
+    for (i = 0; i < AIRPORTS.length; i++) {
+      a = AIRPORTS[i];
+      if (raw === a.code.toLowerCase()) return a;
+      if (raw === a.iata.toLowerCase()) return a;
+      for (j = 0; j < a.aliases.length; j++) if (raw === String(a.aliases[j]).replace(/\s+/g, '').toLowerCase()) return a;
+    }
+    // 2) 부분 일치 (긴 이름 우선)
+    var best = null, bestLen = 0;
+    for (i = 0; i < AIRPORTS.length; i++) {
+      a = AIRPORTS[i];
+      var cands = [a.label.replace(/\s+/g, '').toLowerCase()].concat(a.aliases.map(function (x) { return String(x).replace(/\s+/g, '').toLowerCase(); }));
+      for (j = 0; j < cands.length; j++) {
+        var c = cands[j];
+        if (c.length >= 2 && (raw.indexOf(c) >= 0 || c.indexOf(raw) >= 0) && c.length > bestLen) { best = a; bestLen = c.length; }
+      }
+    }
+    return best;
+  }
+
+  var flight = { trip: 'rt', from: 'SEL', to: 'TYO' };
+
+  function flightLinks(o, d, dep, ret, adults, isRound) {
+    // o/d: airport objects
+    var oc = o.code.toLowerCase(), dc = d.code.toLowerCase();
+    var links = [];
+    links.push({
+      name: '스카이스캐너', group: 'price', site: 'skyscanner',
+      href: 'https://www.skyscanner.co.kr/transport/flights/' + oc + '/' + dc + '/' + ymdShort(parseYmd(dep)) + '/' +
+        (isRound ? ymdShort(parseYmd(ret)) + '/' : '') +
+        '?adultsv2=' + adults + '&cabinclass=economy&rtn=' + (isRound ? 1 : 0)
+    });
+    links.push({
+      name: '네이버 항공권', group: 'price', site: 'naver',
+      href: 'https://flight.naver.com/flights/international/' + o.iata + '-' + d.iata + '-' + ymd(parseYmd(dep)).replace(/-/g, '') +
+        (isRound ? '/' + d.iata + '-' + o.iata + '-' + ymd(parseYmd(ret)).replace(/-/g, '') : '') +
+        '?adult=' + adults + '&child=0&infant=0&fareType=Y'
+    });
+    links.push({
+      name: '구글 플라이트', group: 'price', site: 'google',
+      href: 'https://www.google.com/travel/flights?q=' + encodeURIComponent(
+        'Flights from ' + o.iata + ' to ' + d.iata + ' on ' + dep + (isRound ? ' through ' + ret : '')) +
+        '&hl=ko&curr=KRW'
+    });
+    links.push({
+      name: '카약 KAYAK', group: 'price', site: 'kayak',
+      href: 'https://www.kayak.co.kr/flights/' + o.code + '-' + d.code + '/' + dep + (isRound ? '/' + ret : '') + '?sort=bestflight_a'
+    });
+    links.push({
+      name: '모몬도 Momondo', group: 'price', site: 'momondo',
+      href: 'https://www.momondo.co.kr/flight-search/' + o.code + '-' + d.code + '/' + dep + (isRound ? '/' + ret : '') + '?sort=bestflight_a'
+    });
+
+    links.push({
+      name: '트립닷컴', group: 'book', site: 'trip',
+      href: 'https://kr.trip.com/flights/showfarefirst?dcity=' + oc + '&acity=' + dc + '&ddate=' + dep +
+        (isRound ? '&rdate=' + ret : '') + '&triptype=' + (isRound ? 'rt' : 'ow') +
+        '&class=y&quantity=' + adults + '&locale=ko-KR&curr=KRW'
+    });
+    links.push({
+      name: '익스피디아', group: 'book', site: 'expedia',
+      href: 'https://www.expedia.co.kr/Flights-Search?trip=' + (isRound ? 'roundtrip' : 'oneway') +
+        '&leg1=from:' + o.code + ',to:' + d.code + ',departure:' + dep + 'TANYT' +
+        (isRound ? '&leg2=from:' + d.code + ',to:' + o.code + ',departure:' + ret + 'TANYT' : '') +
+        '&passengers=adults:' + adults + '&options=cabinclass:economy&mode=search'
+    });
+    links.push({ name: '마이리얼트립', group: 'book', site: 'myrealtrip', tag: '공식', href: 'https://www.myrealtrip.com/main/flights' });
+    links.push({ name: '아고다 항공', group: 'book', site: 'agoda', tag: '공식', href: 'https://www.agoda.com/flights' });
+    links.push({ name: '인터파크 투어', group: 'book', site: 'interpark', tag: '공식', href: 'https://air.interpark.com/' });
+    links.push({ name: '하나투어', group: 'book', site: 'hanatour', tag: '공식', href: 'https://www.hanatour.com/' });
+    links.push({ name: '모두투어', group: 'book', site: 'modetour', tag: '공식', href: 'https://www.modetour.com/' });
+    links.push({ name: '와이페이모어', group: 'book', site: 'ypaymore', tag: '공식', href: 'https://www.ypaymore.com/' });
+    links.push({ name: '노랑풍선', group: 'book', site: 'ybtour', tag: '공식', href: 'https://www.ybtour.co.kr/' });
+
+    var airlines = [
+      { name: '대한항공', href: 'https://www.koreanair.com/' },
+      { name: '아시아나항공', href: 'https://www.flyasiana.com/C/KR/KO/index' },
+      { name: '제주항공', href: 'https://www.jejuair.net/' },
+      { name: '진에어', href: 'https://www.jinair.com/' },
+      { name: '티웨이항공', href: 'https://www.twayair.com/' },
+      { name: '에어부산', href: 'https://www.airbusan.com/' },
+      { name: '에어서울', href: 'https://flyairseoul.com/' },
+      { name: '이스타항공', href: 'https://www.eastarjet.com/' }
+    ];
+    airlines.forEach(function (a) {
+      links.push({ name: a.name, group: 'air', site: 'air', tag: '공식', href: a.href });
+    });
+    return links;
+  }
+
+  function flightRow(it, q) {
+    var sub = it.tag ? '공식 예매 페이지' : ('‘' + esc(shortLabel(q)) + '’ 검색');
+    return '<a class="dlbtn" href="' + esc(it.href) + '" target="_blank" rel="noopener">' +
+      '<span class="dn"><b>' + esc(it.name) + '</b>' +
+        '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>' +
+      '<span class="ds">' + esc(sub) + '</span></a>';
+  }
+
+  function renderFlight(animate) {
+    var o = findAirport($('#fromCity').value) || findAirport(flight.from) || AIRPORTS[0];
+    var d = findAirport($('#toCity').value) || findAirport(flight.to) || AIRPORTS[10];
+    var depS = $('#depDate').value || ymd(addDays(new Date(), 14));
+    var retS = $('#retDate').value || ymd(addDays(new Date(), 17));
+    var isRound = flight.trip === 'rt';
+    var adults = Number($('#adults').value || 1);
+
+    var depD = parseYmd(depS);
+    var retD = parseYmd(retS);
+    if (isRound && depD && retD && retD < depD) {
+      retD = addDays(depD, 3);
+      retS = ymd(retD);
+      $('#retDate').value = retS;
+    }
+    $('#fromCity').value = o.label + ' ' + o.code;
+    $('#toCity').value = d.label + ' ' + d.code;
+    flight.from = o.code; flight.to = d.code;
+
+    var links = flightLinks(o, d, depS, retS, adults, isRound);
+    var box = $('#flightOut');
+    var qText = o.label + ' → ' + d.label;
+
+    box.innerHTML =
+      '<div class="fsum">' +
+        '<div class="fr"><span>' + esc(o.label) + '</span><span class="ar">→</span><span>' + esc(d.label) + '</span></div>' +
+        '<div class="fm"><b>' + (isRound ? '왕복' : '편도') + '</b> · ' + esc(fmtDot(depS)) +
+          (isRound ? ' – ' + esc(fmtDot(retS)) : '') + ' · 성인 ' + adults + '명' +
+          ' · ' + esc(o.code) + '–' + esc(d.code) + '</div>' +
+      '</div>' +
+      '<div class="dgroup">' +
+        '<div class="dgh">가격비교 사이트<span class="n">최저가 비교</span></div>' +
+        '<div class="fgrid">' + links.filter(function (l) { return l.group === 'price'; }).map(function (l) { return flightRow(l, qText); }).join('') + '</div>' +
+      '</div>' +
+      '<div class="dgroup">' +
+        '<div class="dgh">예약 · 여행사<span class="n">항공권 예약</span></div>' +
+        '<div class="fgrid">' + links.filter(function (l) { return l.group === 'book'; }).map(function (l) { return flightRow(l, qText); }).join('') + '</div>' +
+      '</div>' +
+      '<div class="dgroup">' +
+        '<div class="dgh">국내 항공사 공식<span class="n">공식 예매</span></div>' +
+        '<div class="fgrid">' + links.filter(function (l) { return l.group === 'air'; }).map(function (l) { return flightRow(l, qText); }).join('') + '</div>' +
+      '</div>' +
+      '<p class="note">가격비교 사이트는 <b>실시간 최저가</b>를, 항공사·여행사 버튼은 <b>공식 예매 페이지</b>를 엽니다. 실제 운임·좌석은 각 사이트에서 확인하세요.</p>';
+
+    if (animate) {
+      var top = box.getBoundingClientRect().top + window.pageYOffset - 64;
+      window.scrollTo({ top: top < 0 ? 0 : top, behavior: 'smooth' });
+    }
+  }
+
+  function renderFromChips() {
+    var box = $('#fromChips');
+    var picks = ['SEL', 'ICN', 'GMP', 'PUS', 'CJU'];
+    box.innerHTML = picks.map(function (code) {
+      return '<button type="button" class="chip' + (flight.from === code ? ' on' : '') + '" data-code="' + code + '">' +
+        esc(code) + ' ' + esc(findAirport(code).label) + '</button>';
+    }).join('');
+    $$('.chip', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        flight.from = b.getAttribute('data-code');
+        $('#fromCity').value = '';
+        renderFromChips();
+        renderFlight(false);
+      });
+    });
+  }
+
+  function renderRouteChips() {
+    var box = $('#routeChips');
+    var routes = [['SEL', 'TYO'], ['SEL', 'OSA'], ['SEL', 'FUK'], ['SEL', 'BKK'], ['SEL', 'DAD'],
+                  ['SEL', 'TPE'], ['SEL', 'CJU'], ['SEL', 'SIN'], ['SEL', 'GUM'], ['SEL', 'PAR'],
+                  ['SEL', 'LON'], ['SEL', 'NYC'], ['SEL', 'SYD']];
+    box.innerHTML = routes.map(function (r) {
+      var o = findAirport(r[0]), d = findAirport(r[1]);
+      return '<button type="button" class="chip" data-from="' + r[0] + '" data-to="' + r[1] + '">' +
+        esc(o.label) + ' → ' + esc(d.label) + '</button>';
+    }).join('');
+    $$('.chip', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        flight.from = b.getAttribute('data-from');
+        flight.to = b.getAttribute('data-to');
+        $('#fromCity').value = '';
+        $('#toCity').value = '';
+        renderFromChips();
+        renderFlight(true);
+      });
+    });
+  }
+
+  /* ═════════ 기차 · 버스 ═════════ */
+  var CITIES = [
+    { city: '서울', station: '서울역', terminal: '서울경부' },
+    { city: '부산', station: '부산역', terminal: '부산' },
+    { city: '대전', station: '대전역', terminal: '대전' },
+    { city: '대구', station: '동대구역', terminal: '동대구' },
+    { city: '광주', station: '광주송정역', terminal: '광주' },
+    { city: '강릉', station: '강릉역', terminal: '강릉' },
+    { city: '전주', station: '전주역', terminal: '전주' },
+    { city: '여수', station: '여수엑스포역', terminal: '여수' },
+    { city: '청주', station: '오송역', terminal: '청주' },
+    { city: '포항', station: '포항역', terminal: '포항' }
+  ];
+
+  function cityByName(n) {
+    for (var i = 0; i < CITIES.length; i++) if (CITIES[i].city === n) return CITIES[i];
+    return CITIES[0];
+  }
+
+  function renderTransit() {
+    var fromSel = $('#trFrom'), toSel = $('#trTo');
+    if (!fromSel || !toSel) return;
+    if (!fromSel.options.length) {
+      var opts = CITIES.map(function (c) { return '<option value="' + esc(c.city) + '">' + esc(c.city) + '</option>'; }).join('');
+      fromSel.innerHTML = opts;
+      toSel.innerHTML = opts;
+      fromSel.value = '서울';
+      toSel.value = '부산';
+      fromSel.addEventListener('change', renderTransitLinks);
+      toSel.addEventListener('change', renderTransitLinks);
+    }
+    renderTransitLinks();
+  }
+
+  function renderTransitLinks() {
+    var from = cityByName($('#trFrom').value);
+    var to = cityByName($('#trTo').value);
+    $('#trRoute').textContent = from.city + ' → ' + to.city;
+
+    $('#trainGrid').innerHTML = [
+      { name: '레츠코레일', sub: 'KTX·ITX·무궁화', href: 'https://www.letskorail.com/' },
+      { name: 'SRT', sub: '수서고속철도', href: 'https://etk.srail.kr/main.do' },
+      { name: '카카오맵', sub: from.station + ' 확인', href: 'https://map.kakao.com/?q=' + encodeURIComponent(from.station) },
+      { name: '네이버 지도', sub: '기차·대중교통 경로', href: 'https://map.naver.com/p/search/' + encodeURIComponent(from.station + ' ' + to.station + ' 기차') }
+    ].map(function (it) {
+      return '<a class="dlbtn" href="' + esc(it.href) + '" target="_blank" rel="noopener">' +
+        '<span class="dn"><b>' + esc(it.name) + '</b><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>' +
+        '<span class="ds">' + esc(it.sub) + '</span></a>';
+    }).join('');
+
+    $('#busGrid').innerHTML = [
+      { name: '고속버스 티머니', sub: '코버스 통합 예매', href: 'https://www.hticket.co.kr/' },
+      { name: '시외버스 티머니', sub: '시외버스 통합예매', href: 'https://txbus.t-money.co.kr/' },
+      { name: '버스타고', sub: '농어촌버스·시외버스', href: 'https://www.bustago.or.kr/' },
+      { name: '코레일 버스 연계', sub: 'KTX + 버스', href: 'https://www.korail.com/' }
+    ].map(function (it) {
+      return '<a class="dlbtn" href="' + esc(it.href) + '" target="_blank" rel="noopener">' +
+        '<span class="dn"><b>' + esc(it.name) + '</b><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>' +
+        '<span class="ds">' + esc(it.sub) + '</span></a>';
+    }).join('');
+
+    $('#mapGrid').innerHTML = [
+      {
+        name: '네이버 지도 길찾기',
+        sub: from.city + ' → ' + to.city,
+        href: 'https://map.naver.com/p/search/' + encodeURIComponent(from.city + ' ' + to.city + ' 대중교통')
+      },
+      {
+        name: '카카오맵 길찾기',
+        sub: from.city + ' → ' + to.city,
+        href: 'https://map.kakao.com/?q=' + encodeURIComponent(to.station)
+      },
+      {
+        name: '구글 지도 대중교통',
+        sub: from.station + ' → ' + to.station,
+        href: 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(from.station) +
+          '&destination=' + encodeURIComponent(to.station) + '&travelmode=transit'
+      },
+      {
+        name: '버스터미널 안내',
+        sub: from.terminal + '터미널',
+        href: 'https://map.kakao.com/?q=' + encodeURIComponent(from.terminal + '터미널')
+      }
+    ].map(function (it) {
+      return '<a class="dlbtn" href="' + esc(it.href) + '" target="_blank" rel="noopener">' +
+        '<span class="dn"><b>' + esc(it.name) + '</b><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>' +
+        '<span class="ds">' + esc(it.sub) + '</span></a>';
+    }).join('');
+  }
+
+  /* ═════════ 초기화 ═════════ */
   function init() {
+    /* 탭 */
+    $$('.tab').forEach(function (b) {
+      b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
+    });
+
+    /* 쇼핑 */
     renderChips();
     renderCats();
+    $('#resultSection').hidden = false;
     showDemo(DEMO[0], DEMO[0].name);
 
     $('#searchForm').addEventListener('submit', function (e) {
@@ -936,10 +1562,25 @@ footer a{color:var(--muted);text-decoration:underline}
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // 링크를 붙여넣으면 자동 인식 안내
-    $('#q').addEventListener('paste', function () {
+    /* 모바일 한글 입력: 조합 중 Enter도 한 번에 검색되도록 처리 */
+    var composing = false, pendingEnter = false;
+    var qEl = $('#q');
+    qEl.addEventListener('compositionstart', function () { composing = true; });
+    qEl.addEventListener('compositionend', function () {
+      composing = false;
+      if (pendingEnter) { pendingEnter = false; setTimeout(function () { doSearch(); }, 0); }
+    });
+    qEl.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.keyCode !== 13) return;
+      if (e.isComposing || composing) { pendingEnter = true; return; }
+      e.preventDefault();
+      doSearch();
+    });
+
+    /* 링크 붙여넣기 안내 */
+    qEl.addEventListener('paste', function () {
       setTimeout(function () {
-        var v = $('#q').value.trim();
+        var v = qEl.value.trim();
         if (isUrl(v)) {
           var inf = parseLink(v);
           var nm = inf.site ? (siteById(inf.site) || {}).name || inf.host : inf.host;
@@ -947,12 +1588,54 @@ footer a{color:var(--muted);text-decoration:underline}
         }
       }, 40);
     });
+
+    /* 항공권 */
+    var today = new Date();
+    $('#depDate').value = ymd(addDays(today, 14));
+    $('#retDate').value = ymd(addDays(today, 17));
+    $('#depDate').min = ymd(today);
+    $('#retDate').min = ymd(today);
+    $('#fromCity').value = findAirport('SEL').label + ' SEL';
+    $('#toCity').value = findAirport('TYO').label + ' TYO';
+
+    $$('#tripSeg button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        flight.trip = b.getAttribute('data-trip');
+        $$('#tripSeg button').forEach(function (x) {
+          var on = x === b;
+          x.classList.toggle('on', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        $('#retField').hidden = (flight.trip === 'ow');
+        $('#dateRow').classList.toggle('one', flight.trip === 'ow');
+        renderFlight(false);
+      });
+    });
+
+    $('#flightForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      renderFlight(true);
+      toast('항공권 검색처를 열었습니다');
+    });
+    ['#fromCity', '#toCity'].forEach(function (sel) {
+      $(sel).addEventListener('change', function () { renderFlight(false); });
+      $(sel).addEventListener('blur', function () { renderFlight(false); });
+    });
+    ['#depDate', '#retDate', '#adults'].forEach(function (sel) {
+      $(sel).addEventListener('change', function () { renderFlight(false); });
+    });
+
+    renderFromChips();
+    renderRouteChips();
+    renderFlight(false);
+
+    /* 기차·버스 */
+    renderTransit();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
-
 </script>
 </body>
 </html>
