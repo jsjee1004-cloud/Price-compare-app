@@ -220,7 +220,8 @@ h1 em{font-style:normal;color:var(--brand)}
 .mallbtn .mn b{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mallbtn .mb{font-size:9.5px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:4px;padding:1px 3px;white-space:nowrap;flex:none}
 .mallbtn .ms{font-size:10.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mallbtn.allbtn{grid-column:1/-1;text-align:center;font-size:12.5px;font-weight:700;color:var(--brand-d);background:var(--brand-t);border-color:var(--brand-t2);padding:11px}
+.quickgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.mallbtn.allbtn{display:block;width:100%;margin-top:7px;text-align:center;font-size:12.5px;font-weight:700;color:var(--brand-d);background:var(--brand-t);border-color:var(--brand-t2);padding:11px}
 
 .fine{font-size:11.5px;color:var(--muted);line-height:1.55;margin:22px 2px 0}
 .fine b{color:var(--ink2)}
@@ -676,7 +677,7 @@ footer a{color:var(--muted);text-decoration:underline}
     box.innerHTML =
       '<div class="pimg"></div>' +
       '<div class="pmeta">' +
-        '<span class="plabel">인기 상품 예시</span>' +
+        '<span class="plabel">최저가 예시</span>' +
         '<div class="pname">' + esc(name) + '</div>' +
         '<div class="pbest">최저 <strong>' + won(best.price) + '</strong><span class="pw">원</span>' +
           '<span>· ' + esc(best.mall) + ' (예시)</span></div>' +
@@ -809,12 +810,12 @@ footer a{color:var(--muted);text-decoration:underline}
     $('#pcard').innerHTML = '';
     $('#resTitle').innerHTML = '<span class="q">' + esc(shortLabel(q)) + '</span> 바로 검색';
     $('#resCnt').textContent = '6곳';
-    $('#cards').innerHTML = QUICK_MALLS.map(function (id) {
+    $('#cards').innerHTML = '<div class="quickgrid">' + QUICK_MALLS.map(function (id) {
       var s = siteById(id);
       return '<a class="mallbtn" href="' + esc(mallUrl(id, q)) + '" target="_blank" rel="noopener">' +
         '<span class="mn"><b>' + esc(s.name) + '</b></span>' +
         '<span class="ms">"' + esc(shortLabel(q)) + '" 검색 ↗</span></a>';
-    }).join('') +
+    }).join('') + '</div>' +
       '<button type="button" class="mallbtn allbtn" id="openMalls">국내 쇼핑몰 23곳 전체 보기</button>';
     $('#resNote').innerHTML = '아래 버튼을 누르면 <b>' + esc(q) + '</b> 검색 결과가 새 창으로 열립니다. 가격·배송비·쿠폰은 각 쇼핑몰에서 바로 확인하세요.';
     var om = $('#openMalls');
