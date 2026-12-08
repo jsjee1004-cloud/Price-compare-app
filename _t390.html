@@ -7,6 +7,20 @@ html,body{margin:0;background:#222;font:13px/1.4 -apple-system,'Malgun Gothic',s
 #out{white-space:pre-wrap;padding:8px 10px;background:#111;color:#8f8;font:12px/1.45 monospace}
 </style></head>
 <body>
-<iframe id="frame" src="index.html?h1" width="390" height="980"></iframe>
+<iframe id="frame" src="index.html?h2" width="390" height="980"></iframe>
 <div id="out">loading…</div>
+<script>
+// iframe 안쪽 스크롤바를 숨겨 실제 뷰포트 폭을 390px로 고정 (스크롤은 그대로 가능)
+var fr = document.getElementById('frame');
+fr.addEventListener('load', function () {
+  try {
+    var dh = fr.contentDocument.documentElement;
+    dh.style.scrollbarWidth = 'none';
+    dh.style.msOverflowStyle = 'none';
+    document.getElementById('out').textContent = 'ready · inner vw = ' + fr.contentDocument.documentElement.clientWidth;
+  } catch (e) {
+    document.getElementById('out').textContent = 'err ' + e;
+  }
+});
+</script>
 </body></html>
