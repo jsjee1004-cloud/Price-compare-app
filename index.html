@@ -1279,11 +1279,6 @@ footer a{color:var(--muted);text-decoration:underline}
     if (!m) return null;
     return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
   }
-  function fmtDot(s) {
-    var d = parseYmd(s);
-    if (!d) return s;
-    return (d.getMonth() + 1) + '.' + d.getDate();
-  }
   function fmtSlash(s) {
     var d = parseYmd(s);
     if (!d) return s;
