@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>가격비교 2.0 — 쇼핑 최저가·항공권·기차버스 한 번에</title>
-<meta name="description" content="상품명 하나로 국내 쇼핑몰 23곳·패션 전문몰·홈쇼핑·당근·아마존 검색을 한 화면에서 열고, 항공권 가격비교·예약처·항공사 공식 예매와 KTX·SRT·고속버스 예매처까지 한 번에 여는 무료 웹앱입니다. 회원가입 없이 0원으로 씁니다.">
-<meta name="keywords" content="가격비교, 최저가, 네이버쇼핑, 쿠팡, 11번가, G마켓, 다나와, 무신사, 지그재그, 29CM, 크림, 항공권 비교, 스카이스캐너, 네이버 항공권, KTX 예매, SRT, 고속버스 예매">
+<meta name="description" content="상품명 하나로 국내 쇼핑몰 33곳(종합몰·패션몰·가전리빙·뷰티·중고)과 아마존·테무 등 해외직구를 한 화면에서 검색하고, 항공권 가격비교·항공사 공식 예매, KTX·SRT·고속버스·시외버스 공식 예매처까지 한 번에 여는 무료 웹앱입니다. 회원가입 없이 0원으로 씁니다.">
+<meta name="keywords" content="가격비교, 최저가, 네이버쇼핑, 쿠팡, 11번가, G마켓, 다나와, 무신사, 지그재그, 29CM, 크림, 당근 중고, 해외직구, 아마존, 테무, 알리익스프레스, 항공권 비교, 스카이스캐너, 네이버 항공권, KTX 예매, SRT, 고속버스 예매, 시외버스 예매">
 <meta name="robots" content="index,follow">
 <meta name="author" content="jsjee1004-cloud">
 <meta name="theme-color" content="#4338ca">
@@ -13,12 +13,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="가격비교 2.0">
 <meta property="og:title" content="가격비교 2.0 — 쇼핑 최저가·항공권·기차버스 한 번에">
-<meta property="og:description" content="상품·항공권·기차·버스까지, 검색 한 번으로 공식 최저가·예매처를 여는 무료 웹앱. 회원가입 없음.">
+<meta property="og:description" content="국내 쇼핑몰 33곳·해외직구·항공권·기차·버스까지, 검색 한 번으로 공식 최저가와 예매처를 여는 무료 웹앱. 회원가입 없음.">
 <meta property="og:url" content="https://jsjee1004-cloud.github.io/Price-compare-app/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="가격비교 2.0 — 쇼핑·항공권·기차버스">
-<meta name="twitter:description" content="상품명 하나로 국내 23개 몰·패션몰·항공권·기차버스 예매처까지">
+<meta name="twitter:description" content="상품명 하나로 국내 33개 몰·패션몰·해외직구·항공권·기차버스 예매처까지">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234338ca'/%3E%3Cpath d='M20 26h24M24 34h16M28 42h8' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -29,14 +29,48 @@
   "applicationCategory": "ShoppingApplication",
   "operatingSystem": "Web",
   "inLanguage": "ko",
-  "description": "상품명·항공권·기차·버스 검색을 한 화면에서 각 공식 사이트의 검색·예매 페이지로 연결하는 무료 웹앱.",
+  "description": "상품명·항공권·기차·버스 검색을 한 화면에서 각 공식 사이트의 검색·예매 페이지로 연결하는 무료 웹앱. 국내 쇼핑몰 33곳과 해외직구까지 지원하며 회원가입과 결제 정보 입력이 필요 없습니다.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
   "featureList": [
     "통합 검색바 하나로 검색어·상품 링크·사진 입력",
-    "검색어 그대로 국내 쇼핑몰 23곳·패션 전문몰 검색 결과 열기",
+    "검색어 그대로 국내 쇼핑몰 33곳(종합몰·패션몰·가전리빙·뷰티·중고) 검색 결과 열기",
+    "아마존 US·JP, 테무, 알리익스프레스 해외직구 검색",
     "평균가 대비 5% 이상 저렴한 상품의 🔥 특가 자동 배지",
     "왕복·편도 항공권을 가격비교 사이트·예약처·항공사 공식 페이지에서 바로 검색",
     "KTX·SRT·고속버스·시외버스 공식 예매처 바로가기"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "회원가입이나 카드 정보를 넣어야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 가격비교 2.0은 회원가입도 로그인도 없고, 카드·계좌 정보를 받지 않습니다. 검색어를 각 쇼핑몰의 검색 주소에 붙여 새 탭으로 여는 역할만 하며, 결제는 각 몰의 공식 페이지에서 직접 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "화면에 보이는 가격이 실제 판매가인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "목록에 보이는 금액은 인기 상품 예시 가격으로 실제 판매가가 아닙니다. 각 몰의 가격·재고·배송비는 수시로 바뀌므로 상품 페이지에서 최종 결제 금액을 확인해야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "가장 싼 곳을 자동으로 골라 주나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "몰마다 배송비·쿠폰·카드 할인 조건이 달라 자동으로 최저가를 확정하지는 않습니다. 대신 같은 검색어로 33개 몰의 검색 결과를 한 번에 열어 주고, 이 목록 평균가보다 5% 이상 저렴한 상품에는 특가 표시를 붙입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "항공권이나 기차표도 여기서 결제되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "결제는 일어나지 않습니다. 날짜·인원·시간대를 넣으면 스카이스캐너·네이버 항공권·카약 같은 가격비교 사이트와 항공사 공식 예매 페이지가 함께 열리고, 기차·버스는 레츠코레일·SRT·고속버스 티머니 같은 공식 예매처로 연결됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "앱을 설치해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "설치가 필요 없습니다. 휴대폰이나 컴퓨터 브라우저에서 주소만 열면 바로 동작하고, 휴대폰 브라우저의 홈 화면에 추가를 쓰면 앱처럼 전체 화면으로 열 수 있습니다." }
+    }
   ]
 }
 </script>
@@ -299,6 +333,38 @@ h1 em{font-style:normal;color:var(--brand)}
 footer{margin-top:18px;padding-top:14px;border-top:1px solid var(--line2);font-size:11.5px;color:var(--muted);text-align:center;line-height:1.7}
 footer a{color:var(--muted);text-decoration:underline}
 
+/* ── 하단 안내 · 소개 ── */
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.steps li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:13px}
+.steps .n{width:22px;height:22px;border-radius:8px;background:var(--brand-t);color:var(--brand-d);font-size:11.5px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.steps b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4;margin-bottom:4px}
+.steps p{font-size:12.5px;line-height:1.65;color:var(--muted)}
+.steps p b{display:inline;font-size:inherit;color:var(--ink2);margin:0;letter-spacing:0}
+.fine2{font-size:11.5px;color:var(--muted);line-height:1.65;margin:10px 2px 0}
+
+.catlist{display:flex;flex-direction:column;gap:7px}
+.catrow{display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 13px}
+.catrow .ic{font-size:15px;line-height:1.5}
+.catrow .ct{font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.4;margin-bottom:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.catrow .ct .n{font-size:10.5px;font-weight:700;color:var(--brand-d);background:var(--brand-t);border-radius:6px;padding:1px 6px;letter-spacing:0}
+.catrow p{font-size:12.5px;line-height:1.65;color:var(--muted)}
+.catrow p b{color:var(--ink2);font-weight:700}
+
+.faqs{display:flex;flex-direction:column;gap:8px}
+.faq{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:13px}
+.faq h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.45;margin:0 0 5px;display:flex;gap:6px;align-items:flex-start}
+.faq h3 .q{color:var(--brand);font-weight:800;flex:none}
+.faq p{font-size:12.5px;line-height:1.7;color:var(--muted)}
+.faq p b{color:var(--ink2);font-weight:700}
+
+.applinks{display:flex;flex-direction:column;gap:7px}
+.applink{display:grid;grid-template-columns:26px minmax(0,1fr) 14px;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px;color:var(--ink)}
+.applink:active{border-color:var(--brand);background:var(--brand-t)}
+.applink .ai{font-size:17px;line-height:1;text-align:center}
+.applink .at b{display:block;font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.applink .at span{display:block;font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+.applink svg{width:13px;height:13px;stroke:var(--muted);fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+
 /* ── 토스트 ── */
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#101828;color:#fff;font-size:13px;font-weight:600;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.22s;z-index:60;max-width:calc(100vw - 40px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -543,7 +609,7 @@ footer a{color:var(--muted);text-decoration:underline}
         <details class="panel" id="mallPanel">
           <summary>
             <span class="t">쇼핑몰 바로가기</span>
-            <span class="c" id="mallCount">23곳</span>
+            <span class="c" id="mallCount">33곳</span>
             <svg class="arw" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
           </summary>
           <div class="pbody">
@@ -557,6 +623,149 @@ footer a{color:var(--muted);text-decoration:underline}
         <b>화면에 보이는 가격은 인기 상품 예시</b>입니다. 실제 판매가가 아니며, 각 쇼핑몰의 가격·재고·배송비는 수시로 변하니 구매 전 해당 몰에서 최종 금액을 확인하세요.
       </p>
     </div>
+
+    <!-- ══════════ 하단 안내 · 소개 ══════════ -->
+    <section class="sec" id="howto">
+      <div class="seclabel"><h2>🧭 사용 방법</h2><span>3단계면 끝</span></div>
+      <ol class="steps">
+        <li>
+          <span class="n" aria-hidden="true">1</span>
+          <div>
+            <b>상품명·링크·사진 중 하나만 넣으세요</b>
+            <p>검색창에는 <b>상품명을 그대로</b> 넣는 것이 가장 정확합니다. "무선청소기"보다 <b>"삼성 비스포크 VS20"</b>처럼 브랜드와 모델명을 함께 넣으면 엉뚱한 상품이 확 줄어듭니다. 쿠팡·네이버쇼핑에서 복사한 <b>상품 링크</b>를 붙여넣어도 주소에서 상품명을 뽑아 같은 상품을 찾고, 사진만 있으면 구글 렌즈로 이름을 확인한 뒤 그 이름으로 검색하면 됩니다.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n" aria-hidden="true">2</span>
+          <div>
+            <b>같은 검색어로 33개 몰이 한 번에 열립니다</b>
+            <p>검색을 누르면 종합몰·가격비교 사이트부터 패션몰, 가전·리빙, 뷰티, 중고, 해외직구까지 <b>같은 검색어로 검색한 결과 화면</b>이 몰별로 열립니다. 목록의 <b>🔥 특가</b> 표시는 그 목록 평균가보다 5% 이상 저렴한 상품에 자동으로 붙는 안내입니다. 필요한 몰만 골라 눌러도 되고, 쇼핑몰 바로가기에서 카테고리별로 찾아 열 수도 있습니다.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n" aria-hidden="true">3</span>
+          <div>
+            <b>최종 결제 금액은 몰에서 확인하세요</b>
+            <p>상품 가격이 같아도 <b>배송비·쿠폰·카드 할인·무료배송 조건</b>이 달라 실제 결제 금액은 달라집니다. 상품 페이지에서 배송비와 할인을 적용한 금액을 확인하고, 같은 상품이 <b>당근 중고</b>나 <b>해외직구</b>에 더 싼지도 아래 버튼으로 한 번 더 확인해 보세요.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="fine2">항공권·기차·버스는 위쪽 탭을 눌러 같은 방식으로 씁니다. 항공권은 출발지·도착지·날짜·인원과 선호 시간대를 넣으면 가격비교 사이트·예약처·항공사 공식 페이지가 함께 열리고, 기차·버스는 도시와 날짜를 고르면 공식 예매처로 바로 연결됩니다.</p>
+    </section>
+
+    <section class="sec" id="coverage">
+      <div class="seclabel"><h2>🗂️ 지원하는 쇼핑몰 · 예매처</h2><span>33곳 + 항공 · 교통</span></div>
+      <div class="catlist">
+        <div class="catrow">
+          <span class="ic" aria-hidden="true">🏬</span>
+          <div>
+            <div class="ct">종합몰 · 가격비교 <span class="n">12곳</span></div>
+            <p>네이버쇼핑, 쿠팡, 다나와, 에누리, 11번가, G마켓, 옥션, SSG닷컴, 롯데온, 현대Hmall, GS SHOP, 토스쇼핑. 같은 상품이라도 판매자와 배송 조건이 달라서 <b>여러 곳을 나란히 열어 두고 비교</b>할 때 가장 효과가 큽니다. 다나와·에누리는 여러 판매처의 가격을 모아 보여주는 가격비교 사이트라 검색어를 넣으면 최저가 후보를 빨리 좁힐 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="catrow">
+          <span class="ic" aria-hidden="true">👗</span>
+          <div>
+            <div class="ct">패션 · 의류 · 잡화 <span class="n">11곳</span></div>
+            <p>무신사, 지그재그, 29CM, W컨셉, 크림, SSF샵, 에이블리, LF몰, 트렌비, 머스트잇, 발란. 브랜드 정품과 명품·리셀까지 폭이 넓어 <b>같은 옷·가방·신발을 여러 몰에서 비교</b>하기 좋습니다. 일부 몰은 검색 주소를 넘겨주지 않아 몰 첫 화면으로 연결되므로, 열린 화면에서 같은 상품명을 한 번 더 검색하세요.</p>
+          </div>
+        </div>
+        <div class="catrow">
+          <span class="ic" aria-hidden="true">🛋️</span>
+          <div>
+            <div class="ct">가전 · 리빙 · 식료품 <span class="n">4곳</span></div>
+            <p>롯데하이마트, 오늘의집, 다이소몰, 마켓컬리. 냉장고·세탁기 같은 <b>설치가 필요한 가전</b>은 배송·설치비와 폐가전 수거 조건까지 함께 봐야 하고, 가구·생활용품은 오늘의집, 소소한 생활용품은 다이소몰, 신선식품은 마켓컬리에서 확인하면 빠릅니다.</p>
+          </div>
+        </div>
+        <div class="catrow">
+          <span class="ic" aria-hidden="true">💄</span>
+          <div>
+            <div class="ct">뷰티 <span class="n">1곳</span></div>
+            <p>올리브영. 화장품·스킨케어는 <b>정가보다 상시 할인과 쿠폰 적용가</b>가 중요하므로, 검색 결과에서 할인 적용 후 금액과 오늘드림(당일 배송) 가능 여부를 함께 확인하세요.</p>
+          </div>
+        </div>
+        <div class="catrow">
+          <span class="ic" aria-hidden="true">🥕</span>
+          <div>
+            <div class="ct">중고 <span class="n">1곳</span></div>
+            <p>당근. 새 상품을 사기 전에 <b>같은 상품의 중고 매물</b>을 먼저 보면 절반 가격에 구하는 경우가 있습니다. 다만 개인 거래라 하자·보증이 없으니 상태 설명과 거래 후기를 꼭 확인하세요.</p>
+          </div>
+        </div>
+        <div class="catrow">
+          <span class="ic" aria-hidden="true">🌏</span>
+          <div>
+            <div class="ct">해외직구 <span class="n">4곳</span></div>
+            <p>아마존 US, 아마존 JP, 테무, 알리익스프레스. 국내에 없는 모델이나 더 싼 가격을 찾을 때 씁니다. 다만 <b>관부가세·국제 배송비·배송 기간</b>이 따로 붙고, 미국발 200달러·일본발 150달러를 넘으면 세금이 붙으니 결제 전에 총액을 계산해 보세요.</p>
+          </div>
+        </div>
+        <div class="catrow">
+          <span class="ic" aria-hidden="true">✈️</span>
+          <div>
+            <div class="ct">항공권 <span class="n">비교 5 · 예약처 9 · 항공사 8</span></div>
+            <p>가격비교는 스카이스캐너, 네이버 항공권, 구글 플라이트, 카약, 모몬도에서 하고, 예약은 트립닷컴·익스피디아·마이리얼트립·아고다·인터파크 투어·하나투어·모두투어·와이페이모어·노랑풍선에서 할 수 있습니다. 대한항공·아시아나항공·제주항공·진에어·티웨이항공·에어부산·에어서울·이스타항공 <b>공식 홈페이지</b>로도 바로 갈 수 있어, 예약처 수수료 없이 직접 사는 쪽과 비교해 보기 좋습니다.</p>
+          </div>
+        </div>
+        <div class="catrow">
+          <span class="ic" aria-hidden="true">🚄</span>
+          <div>
+            <div class="ct">기차 · 버스 · 길찾기 <span class="n">공식 예매처</span></div>
+            <p>기차는 레츠코레일(KTX·ITX·무궁화)과 SRT, 버스는 고속버스 티머니·시외버스 티머니·버스타고, 연계는 코레일 버스 연계로 연결됩니다. 기차·버스 요금은 <b>어디서 사도 같고</b> 좌석만 먼저 마감되므로, 이 화면에서 날짜·시간을 고른 뒤 공식 예매처에서 남은 좌석을 바로 확인하는 것이 빠릅니다. 역·터미널까지 가는 길은 네이버 지도·카카오맵·구글 지도 대중교통 길찾기로 이어집니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="faq">
+      <div class="seclabel"><h2>❓ 자주 묻는 질문</h2><span>FAQ</span></div>
+      <div class="faqs">
+        <div class="faq">
+          <h3><span class="q" aria-hidden="true">Q.</span> 회원가입이나 카드 정보를 넣어야 하나요?</h3>
+          <p>아니요. 가격비교 2.0은 <b>회원가입도 로그인도 없고, 카드·계좌 정보를 받지 않습니다.</b> 검색어를 각 쇼핑몰의 검색 주소에 붙여 새 탭으로 여는 역할만 하며, 결제는 각 몰의 공식 페이지에서 직접 합니다.</p>
+        </div>
+        <div class="faq">
+          <h3><span class="q" aria-hidden="true">Q.</span> 화면에 보이는 가격이 실제 판매가인가요?</h3>
+          <p>목록에 보이는 금액은 <b>인기 상품 예시 가격</b>으로 실제 판매가가 아닙니다. 각 몰의 가격·재고·배송비는 수시로 바뀌므로 상품 페이지에서 최종 결제 금액을 확인해야 합니다.</p>
+        </div>
+        <div class="faq">
+          <h3><span class="q" aria-hidden="true">Q.</span> 가장 싼 곳을 자동으로 골라 주나요?</h3>
+          <p>몰마다 배송비·쿠폰·카드 할인 조건이 달라 자동으로 최저가를 확정하지는 않습니다. 대신 <b>같은 검색어로 33개 몰의 검색 결과를 한 번에</b> 열어 주고, 그 목록 평균가보다 5% 이상 저렴한 상품에는 🔥 특가 표시를 붙입니다.</p>
+        </div>
+        <div class="faq">
+          <h3><span class="q" aria-hidden="true">Q.</span> 항공권이나 기차표도 여기서 결제되나요?</h3>
+          <p>결제는 일어나지 않습니다. 날짜·인원·시간대를 넣으면 스카이스캐너·네이버 항공권·카약 같은 가격비교 사이트와 항공사 공식 예매 페이지가 함께 열리고, 기차·버스는 레츠코레일·SRT·고속버스 티머니 같은 <b>공식 예매처로 연결</b>됩니다.</p>
+        </div>
+        <div class="faq">
+          <h3><span class="q" aria-hidden="true">Q.</span> 앱을 설치해야 하나요?</h3>
+          <p>설치가 필요 없습니다. 휴대폰이나 컴퓨터 브라우저에서 주소만 열면 바로 동작하고, 휴대폰 브라우저의 <b>홈 화면에 추가</b>를 쓰면 앱처럼 전체 화면으로 열 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="more">
+      <div class="seclabel"><h2>🔗 함께 쓰면 좋은 무료 웹앱</h2><span>가입 없이 · 0원</span></div>
+      <div class="applinks">
+        <a class="applink" href="https://jsjee1004-cloud.github.io/" target="_blank" rel="noopener">
+          <span class="ai" aria-hidden="true">🏠</span>
+          <span class="at"><b>무료 웹앱 모음 (루트 허브)</b><span>가격비교·계산기·부업·숏츠 링크를 한 화면에서</span></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="applink" href="https://jsjee1004-cloud.github.io/Lifestyle-app/" target="_blank" rel="noopener">
+          <span class="ai" aria-hidden="true">🧮</span>
+          <span class="at"><b>생활 계산기</b><span>실수령액·생활비·전기·가스·퇴직금을 한 번에 계산</span></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="applink" href="https://jsjee1004-cloud.github.io/Explore-side-hustles-/" target="_blank" rel="noopener">
+          <span class="ai" aria-hidden="true">🧭</span>
+          <span class="at"><b>맞춤부업 (부업나침반)</b><span>내 생활 패턴에 맞는 합법 부업과 채용 사이트 연결</span></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="applink" href="https://jsjee1004-cloud.github.io/shorts-links/" target="_blank" rel="noopener">
+          <span class="ai" aria-hidden="true">🎬</span>
+          <span class="at"><b>숏츠 링크 모음</b><span>영상에 소개한 상품을 검색·카테고리로 찾아 바로 이동</span></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
+    </section>
 
     <footer>
       무료 · 회원가입 없음 · 광고비 없음<br>
