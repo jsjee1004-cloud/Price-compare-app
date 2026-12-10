@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>가격비교 2.0 — 쇼핑 최저가·항공권·기차버스 한 번에</title>
+<title>가격비교 2.0 — 쇼핑 33곳·항공권·기차버스 한 번에 검색</title>
 <meta name="description" content="상품명 하나로 국내 쇼핑몰 33곳(종합몰·패션몰·가전리빙·뷰티·중고)과 아마존·테무 등 해외직구를 한 화면에서 검색하고, 항공권 가격비교·항공사 공식 예매, KTX·SRT·고속버스·시외버스 공식 예매처까지 한 번에 여는 무료 웹앱입니다. 회원가입 없이 0원으로 씁니다.">
 <meta name="keywords" content="가격비교, 최저가, 네이버쇼핑, 쿠팡, 11번가, G마켓, 다나와, 무신사, 지그재그, 29CM, 크림, 당근 중고, 해외직구, 아마존, 테무, 알리익스프레스, 항공권 비교, 스카이스캐너, 네이버 항공권, KTX 예매, SRT, 고속버스 예매, 시외버스 예매">
 <meta name="robots" content="index,follow">
@@ -12,8 +12,8 @@
 <link rel="canonical" href="https://jsjee1004-cloud.github.io/Price-compare-app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="가격비교 2.0">
-<meta property="og:title" content="가격비교 2.0 — 쇼핑 최저가·항공권·기차버스 한 번에">
-<meta property="og:description" content="국내 쇼핑몰 33곳·해외직구·항공권·기차·버스까지, 검색 한 번으로 공식 최저가와 예매처를 여는 무료 웹앱. 회원가입 없음.">
+<meta property="og:title" content="가격비교 2.0 — 쇼핑 33곳·항공권·기차버스 한 번에 검색">
+<meta property="og:description" content="국내 쇼핑몰 33곳·해외직구·항공권·기차·버스 검색을 한 번에 여는 무료 웹앱. 실제 판매가는 각 쇼핑몰 화면에서 확인합니다. 회원가입 없음.">
 <meta property="og:url" content="https://jsjee1004-cloud.github.io/Price-compare-app/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
@@ -35,7 +35,7 @@
     "통합 검색바 하나로 검색어·상품 링크·사진 입력",
     "검색어 그대로 국내 쇼핑몰 33곳(종합몰·패션몰·가전리빙·뷰티·중고) 검색 결과 열기",
     "아마존 US·JP, 테무, 알리익스프레스 해외직구 검색",
-    "평균가 대비 5% 이상 저렴한 상품의 🔥 특가 자동 배지",
+    "검색어를 그대로 넣어 연 쇼핑몰 화면에서 실제 판매가·배송비 확인",
     "왕복·편도 항공권을 가격비교 사이트·예약처·항공사 공식 페이지에서 바로 검색",
     "KTX·SRT·고속버스·시외버스 공식 예매처 바로가기"
   ]
@@ -53,13 +53,13 @@
     },
     {
       "@type": "Question",
-      "name": "화면에 보이는 가격이 실제 판매가인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "목록에 보이는 금액은 인기 상품 예시 가격으로 실제 판매가가 아닙니다. 각 몰의 가격·재고·배송비는 수시로 바뀌므로 상품 페이지에서 최종 결제 금액을 확인해야 합니다." }
+      "name": "가격은 어디서 확인하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이 앱은 상품 가격을 자체적으로 표시하지 않습니다. 검색어를 넣으면 각 쇼핑몰의 실제 상품 검색 결과 페이지가 열리고, 그 화면에 나오는 실제 판매가·배송비·쿠폰 적용 금액으로 비교하시면 됩니다." }
     },
     {
       "@type": "Question",
       "name": "가장 싼 곳을 자동으로 골라 주나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "몰마다 배송비·쿠폰·카드 할인 조건이 달라 자동으로 최저가를 확정하지는 않습니다. 대신 같은 검색어로 33개 몰의 검색 결과를 한 번에 열어 주고, 이 목록 평균가보다 5% 이상 저렴한 상품에는 특가 표시를 붙입니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "몰마다 배송비·쿠폰·카드 할인 조건이 달라 자동으로 최저가를 확정하지는 않습니다. 대신 같은 검색어로 33개 몰의 검색 결과를 한 번에 열어 주므로, 열린 화면에서 가격을 나란히 비교할 수 있습니다." }
     },
     {
       "@type": "Question",
@@ -166,39 +166,7 @@ h1 em{font-style:normal;color:var(--brand)}
 .sechead .cnt{font-size:12px;color:var(--muted);flex:none}
 
 .cards{display:flex;flex-direction:column;gap:9px}
-.card{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 13px}
-.card.best{border-color:#c7cbfb;box-shadow:0 0 0 3px var(--brand-t)}
-.thumb{width:56px;height:56px;border-radius:13px;overflow:hidden;background:#fff;border:1px solid var(--line2);display:grid;place-items:center;font-size:26px;flex:none}
-.thumb img{width:100%;height:100%;object-fit:contain;padding:2px}
-
-/* ── 비교 상품 요약 ── */
-.pcard{display:grid;grid-template-columns:84px minmax(0,1fr);gap:13px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:10px}
-.pcard .pimg{width:84px;height:84px;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line2);display:grid;place-items:center;flex:none;font-size:34px}
-.pcard .pimg img{width:100%;height:100%;object-fit:contain;padding:5px}
-.pcard .pmeta{min-width:0}
-.pcard .plabel{display:inline-block;font-size:10.5px;font-weight:700;line-height:1;color:var(--brand-d);background:var(--brand-t);border-radius:5px;padding:4px 6px;margin-bottom:5px}
-.pcard .pname{font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pcard .pbest{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:5px}
-.pcard .pbest strong{font-size:15px;font-weight:800;color:var(--brand);letter-spacing:-.02em}
-.pcard .pbest .pw{font-size:11px;font-weight:700;margin-left:-2px}
-@media (min-width:420px){
-  .pcard{grid-template-columns:96px minmax(0,1fr)}
-  .pcard .pimg{width:96px;height:96px}
-}
-.info{min-width:0}
-.mall{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:1px}
-.mall .nm{font-size:13px;font-weight:700;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
 .tag{font-size:10px;font-weight:700;line-height:1;padding:3px 5px;border-radius:5px;background:var(--line2);color:var(--muted);white-space:nowrap}
-.tag.best{background:var(--brand);color:#fff}
-.tag.hot{background:var(--brand-t);color:var(--brand-d);border:1px solid var(--brand-t2);font-size:10px;padding:3px 5px;letter-spacing:-.01em}
-.tag.demo{background:#fff;border:1px solid var(--line);color:var(--muted)}
-.price{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;font-size:21px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.2;min-width:0}
-.price .pn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.price .w{font-size:13px;font-weight:700;margin-left:1px}
-.deliv{font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.buy{display:inline-flex;align-items:center;gap:3px;font-size:12.5px;font-weight:700;color:#fff;background:var(--brand);border-radius:10px;padding:9px 10px;white-space:nowrap;flex:none}
-.buy:active{background:var(--brand-d)}
-.buy svg{width:12px;height:12px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 
 .note{font-size:11.5px;color:var(--muted);line-height:1.5;margin:10px 2px 0}
 .note b{color:var(--ink2)}
@@ -369,8 +337,6 @@ footer a{color:var(--muted);text-decoration:underline}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#101828;color:#fff;font-size:13px;font-weight:600;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.22s;z-index:60;max-width:calc(100vw - 40px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (min-width:420px){
-  .card{grid-template-columns:60px minmax(0,1fr) auto}
-  .thumb{width:60px;height:60px}
   .tab{font-size:13px}
 }
 </style>
@@ -416,8 +382,8 @@ footer a{color:var(--muted);text-decoration:underline}
       </form>
       <p class="hint"><b>검색어</b> · <b>상품 링크</b> · <b>📷 사진</b> 무엇이든 하나만 넣으면 됩니다</p>
 
-      <p class="chipslbl">인기 상품 예시</p>
-      <div class="chips" id="chips" aria-label="인기 상품 예시"></div>
+      <p class="chipslbl">인기 검색어</p>
+      <div class="chips" id="chips" aria-label="인기 검색어"></div>
     </section>
 
     <!-- ══════════ 2. 항공권 ══════════ -->
@@ -544,7 +510,7 @@ footer a{color:var(--muted);text-decoration:underline}
     <!-- ══════════ 쇼핑 결과 ══════════ -->
     <section id="resultSection" class="sec" aria-live="polite" hidden>
       <div class="sechead">
-        <h2 id="resTitle">최저가 비교</h2>
+        <h2 id="resTitle">쇼핑몰 검색</h2>
         <span class="cnt" id="resCnt"></span>
       </div>
       <div class="qbadge" id="qbadge" hidden><span aria-hidden="true">🔍</span><span class="qt">검색어: <b id="qbadgeVal"></b></span></div>
@@ -562,7 +528,6 @@ footer a{color:var(--muted);text-decoration:underline}
         </div>
       </div>
 
-      <div class="pcard" id="pcard" hidden></div>
       <div class="cards" id="cards"></div>
       <p class="note" id="resNote"></p>
     </section>
@@ -620,7 +585,7 @@ footer a{color:var(--muted);text-decoration:underline}
       </section>
 
       <p class="fine" id="fine">
-        <b>화면에 보이는 가격은 인기 상품 예시</b>입니다. 실제 판매가가 아니며, 각 쇼핑몰의 가격·재고·배송비는 수시로 변하니 구매 전 해당 몰에서 최종 금액을 확인하세요.
+        <b>이 앱은 상품 가격을 자체적으로 표시하지 않습니다.</b> 검색어를 넣으면 각 쇼핑몰의 실제 상품 검색 결과가 열리고, 실제 판매가·배송비·쿠폰 적용 금액은 그 화면에서 확인할 수 있습니다.
       </p>
     </div>
 
@@ -639,7 +604,7 @@ footer a{color:var(--muted);text-decoration:underline}
           <span class="n" aria-hidden="true">2</span>
           <div>
             <b>같은 검색어로 33개 몰이 한 번에 열립니다</b>
-            <p>검색을 누르면 종합몰·가격비교 사이트부터 패션몰, 가전·리빙, 뷰티, 중고, 해외직구까지 <b>같은 검색어로 검색한 결과 화면</b>이 몰별로 열립니다. 목록의 <b>🔥 특가</b> 표시는 그 목록 평균가보다 5% 이상 저렴한 상품에 자동으로 붙는 안내입니다. 필요한 몰만 골라 눌러도 되고, 쇼핑몰 바로가기에서 카테고리별로 찾아 열 수도 있습니다.</p>
+            <p>검색을 누르면 종합몰·가격비교 사이트부터 패션몰, 가전·리빙, 뷰티, 중고, 해외직구까지 <b>같은 검색어로 검색한 실제 결과 화면</b>이 몰별로 열립니다. 그 화면에 표시되는 가격이 지금 실제로 판매 중인 가격입니다. 필요한 몰만 골라 눌러도 되고, 쇼핑몰 바로가기에서 카테고리별로 찾아 열 수도 있습니다.</p>
           </div>
         </li>
         <li>
@@ -723,12 +688,12 @@ footer a{color:var(--muted);text-decoration:underline}
           <p>아니요. 가격비교 2.0은 <b>회원가입도 로그인도 없고, 카드·계좌 정보를 받지 않습니다.</b> 검색어를 각 쇼핑몰의 검색 주소에 붙여 새 탭으로 여는 역할만 하며, 결제는 각 몰의 공식 페이지에서 직접 합니다.</p>
         </div>
         <div class="faq">
-          <h3><span class="q" aria-hidden="true">Q.</span> 화면에 보이는 가격이 실제 판매가인가요?</h3>
-          <p>목록에 보이는 금액은 <b>인기 상품 예시 가격</b>으로 실제 판매가가 아닙니다. 각 몰의 가격·재고·배송비는 수시로 바뀌므로 상품 페이지에서 최종 결제 금액을 확인해야 합니다.</p>
+          <h3><span class="q" aria-hidden="true">Q.</span> 가격은 어디서 확인하나요?</h3>
+          <p>이 앱은 상품 가격을 자체적으로 표시하지 않습니다. 검색어를 넣으면 <b>각 쇼핑몰의 실제 상품 검색 결과 페이지</b>가 열리고, 그 화면에 나오는 실제 판매가·배송비·쿠폰 적용 금액으로 비교하시면 됩니다.</p>
         </div>
         <div class="faq">
           <h3><span class="q" aria-hidden="true">Q.</span> 가장 싼 곳을 자동으로 골라 주나요?</h3>
-          <p>몰마다 배송비·쿠폰·카드 할인 조건이 달라 자동으로 최저가를 확정하지는 않습니다. 대신 <b>같은 검색어로 33개 몰의 검색 결과를 한 번에</b> 열어 주고, 그 목록 평균가보다 5% 이상 저렴한 상품에는 🔥 특가 표시를 붙입니다.</p>
+          <p>몰마다 배송비·쿠폰·카드 할인 조건이 달라 자동으로 최저가를 확정하지는 않습니다. 대신 <b>같은 검색어로 33개 몰의 검색 결과를 한 번에</b> 열어 주므로, 열린 화면에서 가격을 나란히 비교할 수 있습니다.</p>
         </div>
         <div class="faq">
           <h3><span class="q" aria-hidden="true">Q.</span> 항공권이나 기차표도 여기서 결제되나요?</h3>
@@ -905,73 +870,15 @@ footer a{color:var(--muted);text-decoration:underline}
     }
   ];
 
-  /* ═════════ 인기 상품 예시 ═════════ */
-  var DEMO = [
-    {
-      keys: ['에어팟프로2', '에어팟프로2세대', 'airpodspro2', '에어팟'],
-      name: '에어팟 프로 2세대 (USB-C)',
-      short: '에어팟 프로 2',
-      emoji: '🎧',
-      img: 'assets/airpods-pro-2.png',
-      items: [
-        { mall: '11번가', price: 282900, ship: 2500 },
-        { mall: '다나와', price: 309000, ship: 0 },
-        { mall: 'G마켓', price: 312000, ship: 3000 },
-        { mall: '쿠팡', price: 319000, ship: 0 },
-        { mall: '네이버쇼핑', price: 322000, ship: 0 }
-      ]
-    },
-    {
-      keys: ['로보락s8', 'roborocks8', '로보락'],
-      name: '로보락 S8 로봇청소기',
-      short: '로보락 S8',
-      emoji: '🤖',
-      img: 'assets/roborock-s8.png',
-      items: [
-        { mall: '11번가', price: 352000, ship: 3000 },
-        { mall: '네이버쇼핑', price: 389000, ship: 0 },
-        { mall: '다나와', price: 392000, ship: 0 },
-        { mall: '쿠팡', price: 399000, ship: 0 },
-        { mall: '롯데하이마트', price: 419000, ship: 0 }
-      ]
-    },
-    {
-      keys: ['버즈3프로', '갤럭시버즈3', 'buds3pro', '버즈'],
-      name: '갤럭시 버즈3 프로',
-      short: '갤럭시 버즈3',
-      emoji: '🎵',
-      img: 'assets/galaxy-buds3-pro.png',
-      items: [
-        { mall: '11번가', price: 152000, ship: 2500 },
-        { mall: 'G마켓', price: 175000, ship: 3000 },
-        { mall: '네이버쇼핑', price: 174500, ship: 0 },
-        { mall: '쿠팡', price: 179000, ship: 0 }
-      ]
-    },
-    {
-      keys: ['다이슨에어랩', '에어랩', 'dysonairwrap'],
-      name: '다이슨 에어랩 멀티 스타일러',
-      short: '다이슨 에어랩',
-      emoji: '💨',
-      img: 'assets/dyson-airwrap.png',
-      items: [
-        { mall: '네이버쇼핑', price: 559000, ship: 0 },
-        { mall: '롯데온', price: 569000, ship: 2500 },
-        { mall: 'SSG닷컴', price: 579000, ship: 0 },
-        { mall: '쿠팡', price: 589000, ship: 0 }
-      ]
-    }
+  /* ═════════ 인기 검색어 (가격 데이터 아님 — 누르면 그 검색어로 바로 검색) ═════════ */
+  var POPULAR = [
+    '에어팟 프로 2', '갤럭시 버즈3 프로', '로보락 S8', '다이슨 에어랩',
+    '무선청소기', '공기청정기', '제습기', '캡슐세탁세제', '차량용 방향제', '전기요'
   ];
 
   /* ═════════ 상태 ═════════ */
-  var state = { query: '', items: [], pname: '', pimg: '', pemoji: '' };
+  var state = { query: '' };
 
-  function norm(s) {
-    return String(s || '').toLowerCase()
-      .replace(/\(주\)|주식회사/g, '')
-      .replace(/[\s()\[\]{}·・,.\-_/\\+'"]/g, '');
-  }
-  function won(n) { return Math.round(n).toLocaleString('ko-KR'); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -1033,11 +940,11 @@ footer a{color:var(--muted);text-decoration:underline}
     return s || String(q).slice(0, 12);
   }
 
-  /* ═════════ 렌더: 인기 상품 칩 ═════════ */
+  /* ═════════ 렌더: 인기 검색어 칩 ═════════ */
   function renderChips() {
     var box = $('#chips');
-    box.innerHTML = DEMO.map(function (d) {
-      return '<button type="button" class="chip" data-q="' + esc(d.name) + '">' + esc(d.short || d.name) + '</button>';
+    box.innerHTML = POPULAR.map(function (q) {
+      return '<button type="button" class="chip" data-q="' + esc(q) + '">' + esc(q) + '</button>';
     }).join('');
     $$('.chip', box).forEach(function (b) {
       b.addEventListener('click', function () {
@@ -1131,100 +1038,7 @@ footer a{color:var(--muted);text-decoration:underline}
     renderUsed(q);
   }
 
-  /* ═════════ 렌더: 결과 ═════════ */
-  function thumbHTML(item) {
-    if (item.image && /^(https?:\/\/|assets\/)/i.test(item.image)) {
-      return '<img src="' + esc(item.image) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">';
-    }
-    return '<span aria-hidden="true">' + (item.emoji || '🛍️') + '</span>';
-  }
-
-  function renderProductCard() {
-    var box = $('#pcard');
-    if (!box) return;
-    var items = state.items || [];
-    if (!items.length) { box.hidden = true; box.innerHTML = ''; return; }
-
-    var byTotal = items.every(function (i) { return typeof i.ship === 'number'; });
-    var best = items.slice().sort(function (a, b) {
-      return (byTotal ? a.price + a.ship : a.price) - (byTotal ? b.price + b.ship : b.price);
-    })[0];
-    var img = state.pimg || (best && best.image) || '';
-    var name = state.pname || state.query || (best && best.title) || '';
-
-    box.hidden = false;
-    box.innerHTML =
-      '<div class="pimg"></div>' +
-      '<div class="pmeta">' +
-        '<span class="plabel">최저가 예시</span>' +
-        '<div class="pname">' + esc(name) + '</div>' +
-        '<div class="pbest">최저 <strong>' + won(best.price) + '</strong><span class="pw">원</span>' +
-          '<span>· ' + esc(best.mall) + ' (예시)</span></div>' +
-      '</div>';
-
-    var slot = box.querySelector('.pimg');
-    if (img) {
-      var im = document.createElement('img');
-      im.alt = name ? (name + ' 상품 이미지') : '상품 이미지';
-      im.loading = 'eager';
-      im.referrerPolicy = 'no-referrer';
-      im.onerror = function () { slot.textContent = state.pemoji || '🛍️'; };
-      im.src = img;
-      slot.appendChild(im);
-    } else {
-      slot.textContent = state.pemoji || '🛍️';
-    }
-  }
-
-  function renderResults() {
-    var box = $('#cards');
-    var items = state.items;
-
-    renderProductCard();
-
-    if (!items.length) { box.innerHTML = ''; return; }
-
-    var byTotal = items.every(function (i) { return typeof i.ship === 'number'; });
-    var sorted = items.slice().sort(function (a, b) {
-      return (byTotal ? a.price + a.ship : a.price) - (byTotal ? b.price + b.ship : b.price);
-    });
-
-    var basis = sorted.map(function (it) { return byTotal ? it.price + it.ship : it.price; });
-    var sum = basis.reduce(function (a, b) { return a + b; }, 0);
-    var avg = basis.length ? sum / basis.length : 0;
-    var hotCut = avg * 0.95;
-
-    box.innerHTML = sorted.map(function (it, i) {
-      var best = i === 0;
-      var hot = basis.length > 1 && basis[i] > 0 && basis[i] <= hotCut;
-      var deliv = typeof it.ship === 'number'
-        ? (it.ship === 0 ? '배송비 무료' : ('배송비 ' + won(it.ship) + '원 · 총 ' + won(it.price + it.ship) + '원'))
-        : '배송비 몰에서 확인';
-      return '<article class="card' + (best ? ' best' : '') + '">' +
-        '<div class="thumb">' + thumbHTML(it) + '</div>' +
-        '<div class="info">' +
-          '<div class="mall"><span class="nm">' + esc(it.mall) + '</span>' +
-            (best ? '<span class="tag best">최저가</span>' : '') +
-            '<span class="tag demo">예시</span>' +
-          '</div>' +
-          '<div class="price"><span class="pn">' + won(it.price) + '<span class="w">원</span></span>' +
-            (hot ? '<span class="tag hot">🔥 특가</span>' : '') +
-          '</div>' +
-          '<div class="deliv">' + esc(deliv) + '</div>' +
-        '</div>' +
-        '<a class="buy" href="' + esc(it.link) + '" target="_blank" rel="noopener nofollow sponsored">몰 열기' +
-          '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>' +
-      '</article>';
-    }).join('');
-
-    var legend = ' · <b>🔥 특가</b>는 이 목록 평균가보다 5% 이상 저렴한 상품에 자동으로 붙습니다.';
-    $('#resCnt').textContent = sorted.length + '곳 · 예시';
-    $('#resNote').innerHTML = '표시된 가격은 <b>화면 확인용 예시</b>이며 실제 판매가가 아닙니다. 실제 가격은 각 쇼핑몰에서 확인하세요.' + legend;
-  }
-
   function showEmpty(title, desc, actionsHTML) {
-    $('#pcard').hidden = true;
-    $('#pcard').innerHTML = '';
     $('#cards').innerHTML =
       '<div class="empty"><div class="ic">🔎</div><h3>' + esc(title) + '</h3><p>' + desc + '</p>' +
       (actionsHTML ? '<div class="row">' + actionsHTML + '</div>' : '') + '</div>';
@@ -1240,64 +1054,13 @@ footer a{color:var(--muted);text-decoration:underline}
     b.hidden = false;
   }
 
-  /* ═════════ 검색 결과: 인기 상품 예시 / 바로 검색 ═════════ */
-  function matchDemo(q) {
-    var n = norm(q);
-    if (!n) return null;
-    var best = null, bestLen = 0;
-    DEMO.forEach(function (d) {
-      d.keys.forEach(function (k) {
-        var nk = norm(k);
-        if (nk && (n.indexOf(nk) >= 0 || nk.indexOf(n) >= 0) && nk.length > bestLen) {
-          best = d; bestLen = nk.length;
-        }
-      });
-    });
-    return best;
-  }
-
-  function demoItems(d, q) {
-    return d.items.map(function (it) {
-      var site = siteById(guessSiteId(it.mall));
-      return {
-        mall: it.mall,
-        price: it.price,
-        ship: it.ship,
-        emoji: d.emoji,
-        image: d.img || '',
-        link: mallUrl(site ? site.id : 'naver', q || d.name)
-      };
-    });
-  }
-  function guessSiteId(name) {
-    var map = { '네이버쇼핑': 'naver', '쿠팡': 'coupang', '11번가': '11st', 'G마켓': 'gmarket', '다나와': 'danawa', '롯데하이마트': 'himart', '롯데온': 'lotteon', 'SSG닷컴': 'ssg', '당근': 'daangn' };
-    return map[name] || 'naver';
-  }
-
-  function showDemo(demo, q) {
-    var kw = String(q || demo.name).replace(/\s+/g, ' ').trim();
-    state.query = demo.name;
-    state.items = demoItems(demo, kw);
-    state.pname = demo.name;
-    state.pimg = demo.img || '';
-    state.pemoji = demo.emoji || '';
-    $('#resTitle').innerHTML = '<span class="q">' + esc(shortLabel(kw, 22)) + '</span> 최저가 예시';
-    setBadge(kw);
-    renderResults();
-    updateShortcuts(kw);
-  }
-
-  /* 예시에 없는 검색어: 가격을 지어내지 않고, 그 검색어로 바로 여는 버튼만 보여준다 */
+  /* 가격은 지어내지 않고, 그 검색어로 각 몰의 실제 검색 결과를 열어 주는 화면 */
   function showSearch(q) {
     state.query = q;
-    state.items = [];
-    state.pname = ''; state.pimg = ''; state.pemoji = '';
-    $('#pcard').hidden = true;
-    $('#pcard').innerHTML = '';
 
     $('#resTitle').innerHTML = '🔍 <span class="q">' + esc(shortLabel(q, 22)) + '</span> 쇼핑몰 검색';
     setBadge(q);
-    $('#resCnt').textContent = '22곳';
+    $('#resCnt').textContent = SITES.length + '곳';
 
     var groupsHTML = QUICK_GROUPS.map(function (g) {
       var btns = '';
@@ -1366,8 +1129,6 @@ footer a{color:var(--muted);text-decoration:underline}
 
     if (link && !keyword) {
       state.query = '';
-      state.items = [];
-      state.pname = ''; state.pimg = ''; state.pemoji = '';
       $('#resTitle').textContent = '링크에서 상품명을 찾지 못했어요';
       setBadge('');
       showEmpty('상품명을 함께 넣어 주세요',
@@ -1381,12 +1142,10 @@ footer a{color:var(--muted);text-decoration:underline}
     }
 
     var q = keyword || text;
-    var demo = matchDemo(q);
-    if (demo) showDemo(demo, q);
-    else showSearch(q);
+    showSearch(q);
 
     if (link) toast((siteName || '링크') + '에서 "' + shortLabel(q) + '" 검색어를 찾았어요');
-    else if (!demo) toast('"' + shortLabel(q, 18) + '" 검색 결과를 각 몰에서 바로 엽니다');
+    else toast('"' + shortLabel(q, 18) + '" 검색 결과를 각 몰에서 바로 엽니다');
 
     scrollToResult();
   }
@@ -1418,12 +1177,7 @@ footer a{color:var(--muted);text-decoration:underline}
   }
 
   function showPhotoState() {
-    $('#pcard').hidden = true;
-    $('#pcard').innerHTML = '';
     state.query = '';
-    state.items = [];
-    state.pname = '';
-    state.pimg = '';
     $('#resTitle').textContent = '사진으로 상품 찾기';
     setBadge('');
     $('#resCnt').textContent = '';
@@ -1839,8 +1593,6 @@ footer a{color:var(--muted);text-decoration:underline}
     /* 쇼핑 */
     renderChips();
     renderCats();
-    $('#resultSection').hidden = false;
-    showDemo(DEMO[0], DEMO[0].name);
 
     $('#searchForm').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -1853,7 +1605,7 @@ footer a{color:var(--muted);text-decoration:underline}
     });
     $('#photoDel').addEventListener('click', function () {
       clearPhotoPreview();
-      showDemo(DEMO[0], DEMO[0].name);
+      $('#resultSection').hidden = true;
     });
     $('#photoName').addEventListener('click', function () {
       $('#q').focus();
